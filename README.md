@@ -213,5 +213,5 @@ restore is allowed only after verification.
 ## Roadmap status
 
 The application is intended for development, testing, and end-to-end verification with JSON
-storage. The production MySQL adapter has not been implemented. Security and performance hardening
+storage. The production PostgreSql adapter has not been implemented. Security and performance hardening
 and the production database adapter remain separate planned work.
