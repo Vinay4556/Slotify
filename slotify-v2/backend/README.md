@@ -104,6 +104,34 @@ lab room type. A project with an explicitly required room type uses that type in
 classroom. Divisions may share a home room when their sessions do not overlap; blocked home-room
 sessions are reported with the division, subject, and room/time reason rather than moved elsewhere.
 
+## API Endpoints
+
+### Timetable Export
+
+**Excel Export:**
+```
+GET /api/timetable/versions/:id/export/excel
+```
+
+Exports a timetable version as an Excel workbook with three sheets:
+- **Class Timetable**: Day, time, subject, section, faculty, room, component, batch
+- **Faculty Schedule**: Faculty name, session count, weekly hours, teaching days
+- **Instructions**: Term info, department, version status, export date, usage notes
+
+**Security:**
+- Requires `timetable.view_drafts` permission
+- STUDENT and FACULTY roles are rejected (403 Forbidden)
+- COORDINATOR role scoped to own department only
+- ADMIN role can access all departments
+- Formula injection protection applied to all user-provided fields
+- Negative numbers preserved as numeric values
+
+**Response Headers:**
+```
+Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Content-Disposition: attachment; filename="timetable_v{id}.xlsx"
+```
+
 ## Backend commands
 
 Run these from `backend/`:
@@ -119,6 +147,13 @@ npm run create-admin -- ./data
 `init-data.ts` creates missing empty table files and does not overwrite existing data. The backup
 command writes a verified copy under `backups/`. `create-admin` interactively creates the initial
 Coordinator account.
+
+**Run specific tests:**
+```powershell
+npx tsx --test tests/excelGeneration.test.ts
+npx tsx --test tests/excelExport.integration.test.ts
+npx tsx --test tests/breakConstraints-regression.test.ts
+```
 
 ## Frontend checks
 
