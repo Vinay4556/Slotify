@@ -1,217 +1,150 @@
 # Slotify
 
-Slotify is an academic timetable management application. It combines a React + TypeScript web
-client with a Node.js + TypeScript API. The application supports academic setup, room and faculty
-management, curriculum and student imports, teaching preferences and allocations, readiness checks,
-timetable generation and editing, approvals, publication, audit history, and reports.
+Slotify is an academic timetable application with a React + TypeScript frontend and a Node.js +
+TypeScript API. It supports academic setup, room and faculty management, curriculum imports,
+teaching allocations, timetable readiness and generation, draft editing, approval, publication,
+and reports.
 
-This workspace contains the application, its design and requirements documentation, imported
-department test materials, and an archived earlier snapshot. The application itself is in
-[`slotify-v2/`](./slotify-v2/).
+## PostgreSQL Setup
 
-## Project status
+The server uses PostgreSQL when `DATABASE_URL` is set, and falls back to the JSON file store when it is not.
 
-The current CSE test workspace is configured for academic year **2026-27**, Odd term, Semesters
-III, V, and VII, across 12 divisions. Its imported test dataset includes 11 rooms, 25 faculty,
-26 subjects, 22 curriculum lines, and 48 students.
-
-**Version 1 is a saved draft, not a published timetable.** All 256 of 256 classes were placed, and
-the saved version has no hard validation violations. Generation reported 20 same-subject-twice-in-
-one-day warnings and one case where the same subject appears three or more times consecutively.
-The department's weekday window is 08:00-17:00, with 60-minute periods, a 10:00 morning break,
-and lunch from 12:30-13:30. Since the final full period ends at 16:30, the remaining 30 minutes
-are unusable. Saturday teaching ends at 12:30.
-
-This is test data: faculty assignments are provisional and based on an unconfirmed reference
-matrix; the Semester VII elective alternatives are synthetic; and three zero-hour curriculum lines
-were excluded from generation only. Review and confirm these assumptions and the quality warnings
-before any production use. Keep this draft unpublished.
-
-The imported records and saved draft are local workspace data. They are not recreated by the
-development commands and may not be present in a fresh checkout. Back up persistent data before
-resetting, replacing, or seeding it.
-
-## Roles
-
-The display names are intentionally swapped from the internal role keys:
-
-| Internal key | Display name | Default role summary |
-|---|---|---|
-| `ADMIN` | Coordinator | Cross-department administration, users and roles, and approval/publication |
-| `COORDINATOR` | Administrator | Department-scoped setup, allocation, and timetable generation |
-| `FACULTY` | Faculty | Own preferences and published timetable |
-| `STUDENT` | Student | Published timetable for the student's division |
-
-Permissions are configurable. In the current CSE test workspace, `timetable.generate` was
-explicitly granted to the Coordinator account for the approved test workflow; this is a
-workspace-specific permission grant, not the default grant for the internal `ADMIN` role.
-
-## Requirements
-
-- Node.js 20 or newer
-- npm
-- Windows PowerShell examples below assume commands are started from this workspace directory.
-
-## Run the application locally
-
-Install dependencies and start the API in one terminal:
+**Install PostgreSQL and create a database:**
 
 ```powershell
-Set-Location .\slotify-v2\backend
+createdb slotify
+Configure the connection:
+
+Copy .env.example to .env and set DATABASE_URL to your Postgres connection string:
+
+
+DATABASE_URL=postgresql://user:password@localhost:5432/slotify
+Migrate existing JSON data into Postgres:
+
+powershell
+
+cd backend
+npm run migrate-to-pg
+This reads every JSON table file from data/ and inserts the rows into Postgres in FK dependency order. Rows that already exist (by primary key) are skipped. After migration, integer-pk sequences are reset to avoid collisions with existing ids.
+
+Start the server:
+
+powershell
+
+npm start
+Without DATABASE_URL set the server falls back to the JSON file store (data/ directory), which is suitable for local development without a Postgres installation.
+
+Run locally
+Use Node.js 20 or newer. Install dependencies in each package directory, then run the API and frontend in separate terminals:
+
+powershell
+
+cd backend
 npm ci
 npm run start
-```
+powershell
 
-By default, the API listens on port 4000 and stores its JSON tables under `backend\data`. Set
-`SLOTIFY_DATA` before starting the API if you need to use a different data directory. The server
-also accepts `PORT` to change its port.
-
-In a second terminal, start the frontend:
-
-```powershell
-Set-Location .\slotify-v2\frontend
+cd frontend
 npm ci
 npm run dev
-```
+The API listens on port 4000 by default. The Vite development server listens on port 5173 and proxies /api requests to the API. Open the URL printed by Vite.
 
-Open the local URL printed by Vite (port 5173 by default). Vite proxies `/api` requests to
-`http://localhost:4000`. The frontend and backend are separate npm packages, each with its own
-`package.json` and lockfile.
+Roles
+The application-facing role names differ from the internal role keys:
 
-To build the frontend for a non-development run:
+Internal key	Display name	Default scope and permissions
+ADMIN	Coordinator	Cross-department administration, user and role management, and approval/publishing
+COORDINATOR	Administrator	Department-scoped setup, allocation, and timetable generation
+FACULTY	Faculty	Own preferences and published timetable
+STUDENT	Student	Published timetable for the student's division
+Permissions are stored as role grants and can be changed in the app. In the CSE test workspace, timetable.generate was explicitly granted to the Coordinator account to support the approved test workflow; this is a workspace-specific grant, not the default ADMIN grant.
 
-```powershell
-Set-Location .\slotify-v2\frontend
-npm run build
-```
+Current CSE test-workspace status
+The imported test dataset covers academic year 2026–27, Odd term, Semesters III, V, and VII, with 12 divisions. It contains 11 rooms, 25 faculty, 26 subjects, 22 curriculum lines, and 48 students. The timetable was generated from provisional faculty assignments and includes synthetic Semester VII elective alternatives. Three zero-hour curriculum lines were excluded from generation only.
 
-The backend serves the built frontend from `frontend\dist` by default when running outside the
-Vite development server.
+Version 1 is saved as a draft with 256 of 256 classes placed and no hard validation violations. Generation reported 20 same-subject-twice-in-one-day warnings and one case of the same subject appearing three or more times consecutively. Weekday teaching periods run 08:00–16:30 within the configured 08:00–17:00 window, leaving a 30-minute unusable gap; Saturday teaching ends at 12:30. The schedule uses 60-minute periods, a 10:00 morning break, and weekday lunch from 12:30 to 13:30.
 
-## Test and maintenance commands
+The faculty-subject reference matrix was not confirmed, and the synthetic elective options are test data. Keep this version unpublished and do not treat its allocations as production-approved. The imported records and saved draft are workspace data; they are not created by the commands below and may not exist in a fresh checkout.
 
-Backend commands (run from `slotify-v2\backend`):
+During timetable generation, each division's active HOME_ROOM assignment is a hard constraint for classroom-based theory, tutorial, and project sessions. If no assignment applies to the term, the generator derives a balanced home-room assignment; test runs do not save it, while saving a draft stores it as a dated, audited division-room assignment. Labs continue to use their required lab room type. A project with an explicitly required room type uses that type instead of the home classroom. Divisions may share a home room when their sessions do not overlap; blocked home-room sessions are reported with the division, subject, and room/time reason rather than moved elsewhere.
 
-```powershell
+API Endpoints
+Timetable Export
+Excel Export:
+
+
+GET /api/timetable/versions/:id/export/excel
+Exports a timetable version as an Excel workbook with three sheets:
+
+Class Timetable: Day, time, subject, section, faculty, room, component, batch
+Faculty Schedule: Faculty name, session count, weekly hours, teaching days
+Instructions: Term info, department, version status, export date, usage notes
+Security:
+
+Requires timetable.view_drafts permission
+STUDENT and FACULTY roles are rejected (403 Forbidden)
+COORDINATOR role scoped to own department only
+ADMIN role can access all departments
+Formula injection protection applied to all user-provided fields
+Negative numbers preserved as numeric values
+Response Headers:
+
+
+Content-Type: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Content-Disposition: attachment; filename="timetable_v{id}.xlsx"
+Backend commands
+Run these from backend/:
+
+powershell
+
 npm run typecheck
 npm test
 npx tsx scripts/init-data.ts
 npx tsx scripts/backup-data.ts
 npm run create-admin -- ./data
-```
+init-data.ts creates missing empty table files and does not overwrite existing data. The backup command writes a verified copy under backups/. create-admin interactively creates the initial Coordinator account.
 
-`init-data.ts` creates missing empty table files without overwriting existing ones.
-`backup-data.ts` writes a verified backup under `backups`. `create-admin` interactively creates an
-initial Coordinator account.
+Run specific tests:
 
-Frontend commands (run from `slotify-v2\frontend`):
+powershell
 
-```powershell
+npx tsx --test tests/excelGeneration.test.ts
+npx tsx --test tests/excelExport.integration.test.ts
+npx tsx --test tests/breakConstraints-regression.test.ts
+Frontend checks
+Run these from frontend/:
+
+powershell
+
 npm run typecheck
 npm test
 npm run build
-```
+Implementation and data
+Development storage is a virtual database with one JSON file per table under the backend's active data directory. It is intended for development, testing, and end-to-end verification; the production MySQL adapter remains a roadmap item. Back up persistent data before moving or replacing it. Every write goes through store.transaction(...).
 
-The backend test suite uses Node's test runner through `tsx`. The frontend suite uses Vitest; its
-`npm test` command also runs the API-contract and login-layout checks in `slotify-v2\scripts`.
 
-The backend also includes `npm run seed-demo` and `npm run seed-cs`. These commands write seed
-records; use them only with a disposable or backed-up data directory.
+schema.ts
+ declares table fields, types, references, and unique keys.
 
-## Data and production readiness
+validate.ts
+ validates records against their declarations.
 
-Development storage is a virtual database implemented as JSON files, one file per table. Its
-location is selected by `SLOTIFY_DATA` and defaults to `backend\data`. It is for development,
-testing, and end-to-end verification; the production MySQL adapter remains a roadmap item. The
-backend `.gitignore` excludes local `data`, `backups`, and temporary files.
+jsonStore.ts
+ implements atomic transactions and integrity checks.
 
-Do not store credentials or production records in source control. Imported faculty logins may
-require an administrator reset before sign-in. Do not copy test passwords into this README.
+integrity.ts
+ checks the full dataset, including after restore.
 
-## Repository and workspace map
+upgrade.ts
+ handles data-format checks and upgrades.
 
-```text
-.
-├── README.md                         Overall workspace guide
-├── .vscode/                          Workspace editor settings
-├── slotify-v2/                       Main application
-│   ├── backend/                      Node.js + TypeScript API
-│   │   ├── src/
-│   │   │   ├── academic/             Years, terms, departments, academic context
-│   │   │   ├── allocation/           Teaching eligibility, allocation, optimization
-│   │   │   ├── audit/                Audit records
-│   │   │   ├── backup/               JSON data backup and restore
-│   │   │   ├── cli/                  Command-line support
-│   │   │   ├── curriculum/           Curriculum, offerings, electives, hour suggestions
-│   │   │   ├── faculty/              Faculty records and teaching rules
-│   │   │   ├── http/                 API application and route handlers
-│   │   │   ├── identity/             Authentication, users, roles, permissions
-│   │   │   ├── import/               CSV/Excel import and parsing
-│   │   │   ├── preferences/          Faculty preferences and review
-│   │   │   ├── readiness/            Timetable readiness checks
-│   │   │   ├── reports/              Report generation
-│   │   │   ├── rooms/                Rooms, room types, availability
-│   │   │   ├── security/             Permission catalogue and access checks
-│   │   │   ├── store/                JSON database schema, transactions, validation
-│   │   │   ├── timetable/            Generation, editing, validation, publication
-│   │   │   ├── index.ts              Backend exports
-│   │   │   └── server.ts             API startup
-│   │   ├── scripts/                  Init, backup, seed, and account utilities
-│   │   ├── tests/                    Backend unit and API integration tests
-│   │   ├── package.json              Backend commands and dependencies
-│   │   ├── tsconfig.json             Backend TypeScript configuration
-│   │   └── README.md                 Backend-specific notes
-│   ├── frontend/                     React + TypeScript web client
-│   │   ├── public/                   Static assets
-│   │   ├── src/
-│   │   │   ├── api/                  API client
-│   │   │   ├── components/           Shared layout, session, and UI components
-│   │   │   ├── pages/                Setup, allocation, generation, reports, and user screens
-│   │   │   ├── test/                 Frontend tests and test setup
-│   │   │   ├── App.tsx               Application routes
-│   │   │   └── main.tsx              Frontend entry point
-│   │   ├── index.html                Vite HTML entry
-│   │   ├── package.json              Frontend commands and dependencies
-│   │   └── vite.config.ts            Vite and API proxy configuration
-│   ├── docs/                         Product, requirements, design, and technical docs
-│   │   ├── *.md                      Phase, UI redesign, and implementation reports
-│   │   ├── phases/                   Master plan, requirements, phases, amendments
-│   │   ├── sheet-formats/            Import formats and example sheets
-│   │   └── ui-redesign-screenshots/  UI reference and before/after screenshots
-│   └── scripts/                      API contract, login layout, and asset utilities
-├── handover/                         Current handoff and source data material
-│   ├── 1_code_changes/patches/       Patch files
-│   ├── 2_department_sheets/          Corrected, original, reference, and template sheets
-│   ├── 3_faculty_data/original/      Faculty source materials
-│   ├── 4_end_to_end_test/            Test run materials
-│   └── 5_odd_sem_run/                Odd-term test data and reports
-└── archive/
-    └── Slotify-Claude_archived_2026-11-23/
-                                      Archived earlier project snapshot
-```
+audit.ts
+ records audit entries in the same transaction as each change.
 
-Additional generated or local-only directories may appear after installing dependencies or running
-the app, such as `node_modules`, `frontend\dist`, `backend\data`, and `backend\backups`. They are
-not the source of truth for application code.
-
-## Backend implementation
-
-The backend is organized around these areas:
-
-- Academic structure, identity and permissions, faculty, rooms, curriculum, and imports.
-- Faculty preferences, teaching eligibility and allocation, and readiness checks.
-- Timetable generation, editing, validation, approval, and publication.
-- Reports, audit history, and verified JSON data backup and restore.
-
-The JSON store uses one file per table. `schema.ts` declares table fields, types, references, and
-unique keys; `validate.ts` checks records against those declarations; and `jsonStore.ts` provides
-atomic transactions and reference/unique checks. Writes go through `store.transaction(...)`.
-`integrity.ts` checks the full dataset, `upgrade.ts` handles data-format checks and upgrades, and
-audit entries are written in the same transaction as changes. Backup manifests use SHA-256, and a
-restore is allowed only after verification.
-
-## Roadmap status
-
-The application is intended for development, testing, and end-to-end verification with JSON
-storage. The production PostgreSql adapter has not been implemented. Security and performance hardening
-and the production database adapter remain separate planned work.
+backup.ts
+ verifies backups using a SHA-256 manifest before restore.
+See 
+the master plan
+ and 
+requirements status
+ for roadmap status and open decisions. Security/performance hardening and the production database adapter remain separate planned phases.
