@@ -1,0 +1,851 @@
+diff -ruN a/backend/src/http/importRoutes.ts b/backend/src/http/importRoutes.ts
+--- a/backend/src/http/importRoutes.ts	2026-11-15 08:45:16.135229421 +0000
++++ b/backend/src/http/importRoutes.ts	2026-11-15 09:12:53.498175580 +0000
+@@ -2,6 +2,7 @@
+ import { z } from 'zod';
+ import { JsonStore } from '../index.js';
+ import { requirePermission, AuthedRequest } from './middleware.js';
++import type { Permission } from '../security/permissions.js';
+ import { HttpError, notFound } from './errors.js';
+ import * as imp from '../import/service.js';
+ import * as cur from '../import/curriculumService.js';
+@@ -31,75 +32,81 @@
+ 
+ export function importRouter(store: JsonStore): Router {
+   const router = Router();
+-  const manage = requirePermission(store, 'rooms.manage');
++  // Each import category needs the same permission as entering that data by hand, plus users.manage where
++  // the import creates sign-in accounts. Every import service also requires the ADMIN role (unchanged).
++  const need = (...permissions: Permission[]) => permissions.map(p => requirePermission(store, p));
++  const roomsImport = need('rooms.manage');                      // rooms, home-room suggestions, room mapping templates
++  const facultyImport = need('faculty.manage', 'users.manage');  // faculty profiles + linked Faculty logins
++  const curriculumImport = need('academic.write');               // subject catalogue, curriculum, elective choices
++  const studentImport = need('academic.write', 'users.manage');  // student profiles + student logins
+   // Uploads are larger than ordinary requests; the file itself is capped in the reader (5 MB).
+   const big = express.json({ limit: '8mb' });
+   // Every import route parses its own body (the global 100 kB limit skips /api/import).
+   router.use(big);
+ 
+-  router.post('/rooms/uploads', manage, wrap(req => {
++  router.post('/rooms/uploads', roomsImport, wrap(req => {
+     const b = parse(upload, req.body);
+     return imp.createRoomUpload(store, req.auth!.user, { filename: b.filename, contentBase64: b.content_base64, sheetName: b.sheet_name, deptId: b.dept_id ?? null });
+   }));
+-  router.get('/rooms/uploads/:id', manage, wrap(req => imp.getUpload(store, req.auth!.user, pid(req.params.id))));
+-  router.put('/rooms/uploads/:id/mapping', manage, wrap(req => imp.setMapping(store, req.auth!.user, pid(req.params.id),
++  router.get('/rooms/uploads/:id', roomsImport, wrap(req => imp.getUpload(store, req.auth!.user, pid(req.params.id))));
++  router.put('/rooms/uploads/:id/mapping', roomsImport, wrap(req => imp.setMapping(store, req.auth!.user, pid(req.params.id),
+     parse(z.object({ columns: z.record(z.string(), z.string()), save_template: z.boolean().optional() }).strict(), req.body))));
+-  router.post('/rooms/uploads/:id/apply', manage, wrap(req => imp.applyRoomUpload(store, req.auth!.user, pid(req.params.id),
++  router.post('/rooms/uploads/:id/apply', roomsImport, wrap(req => imp.applyRoomUpload(store, req.auth!.user, pid(req.params.id),
+     parse(z.object({ create_new: z.boolean(), change_ids: z.array(z.number().int().positive()).max(2000) }).strict(), req.body))));
+-  router.get('/rooms/mapping-templates', manage, wrap(req => imp.listTemplates(store, req.auth!.user)));
++  router.get('/rooms/mapping-templates', roomsImport, wrap(req => imp.listTemplates(store, req.auth!.user)));
+ 
+-  router.post('/curriculum/uploads', manage, wrap(req => {
++  router.post('/curriculum/uploads', curriculumImport, wrap(req => {
+     const b = parse(upload.extend({ semester_id: z.number().int().positive(), printed_notation: z.enum(['CREDIT_UNITS', 'HOURS']) }).strict(), req.body);
+     return cur.createCurriculumUpload(store, req.auth!.user, { filename: b.filename, contentBase64: b.content_base64, sheetName: b.sheet_name,
+       semesterId: b.semester_id, printedNotation: b.printed_notation });
+   }));
+-  router.post('/faculty/uploads', manage, wrap(req => {
++  router.post('/faculty/uploads', facultyImport, wrap(req => {
+     const b = parse(upload.extend({ dept_id: z.number().int().positive() }).strict(), req.body);
+     return fac.createFacultyUpload(store, req.auth!.user, { filename: b.filename, contentBase64: b.content_base64, sheetName: b.sheet_name, deptId: b.dept_id });
+   }));
+-  router.get('/faculty/uploads/:id', manage, wrap(req => fac.getFacultyUpload(store, req.auth!.user, pid(req.params.id))));
+-  router.put('/faculty/uploads/:id/mapping', manage, wrap(req => fac.setFacultyMapping(store, req.auth!.user, pid(req.params.id),
++  router.get('/faculty/uploads/:id', facultyImport, wrap(req => fac.getFacultyUpload(store, req.auth!.user, pid(req.params.id))));
++  router.put('/faculty/uploads/:id/mapping', facultyImport, wrap(req => fac.setFacultyMapping(store, req.auth!.user, pid(req.params.id),
+     parse(z.object({ columns: z.record(z.string(), z.string()), save_template: z.boolean().optional() }).strict(), req.body))));
+-  router.post('/faculty/uploads/:id/apply', manage, wrap(req => fac.applyFacultyUpload(store, req.auth!.user, pid(req.params.id),
++  router.post('/faculty/uploads/:id/apply', facultyImport, wrap(req => fac.applyFacultyUpload(store, req.auth!.user, pid(req.params.id),
+     parse(z.object({ create_new: z.boolean(), change_ids: z.array(z.number().int().positive()).max(2000) }).strict(), req.body))));
+-  router.post('/students/uploads', manage, wrap(req => {
++  router.post('/students/uploads', studentImport, wrap(req => {
+     const b = parse(upload.extend({ term_id: z.number().int().positive(), semester_id: z.number().int().positive() }).strict(), req.body);
+     return stu.createStudentUpload(store, req.auth!.user, { filename: b.filename, contentBase64: b.content_base64, sheetName: b.sheet_name, termId: b.term_id, semesterId: b.semester_id });
+   }));
+-  router.get('/students/uploads/:id', manage, wrap(req => stu.getStudentUpload(store, req.auth!.user, pid(req.params.id))));
+-  router.put('/students/uploads/:id/mapping', manage, wrap(req => stu.setStudentMapping(store, req.auth!.user, pid(req.params.id),
++  router.get('/students/uploads/:id', studentImport, wrap(req => stu.getStudentUpload(store, req.auth!.user, pid(req.params.id))));
++  router.put('/students/uploads/:id/mapping', studentImport, wrap(req => stu.setStudentMapping(store, req.auth!.user, pid(req.params.id),
+     parse(z.object({ columns: z.record(z.string(), z.string()), save_template: z.boolean().optional() }).strict(), req.body))));
+-  router.post('/students/uploads/:id/apply', manage, wrap(req => stu.applyStudentUpload(store, req.auth!.user, pid(req.params.id),
++  router.post('/students/uploads/:id/apply', studentImport, wrap(req => stu.applyStudentUpload(store, req.auth!.user, pid(req.params.id),
+     parse(z.object({ create_new: z.boolean(), change_ids: z.array(z.number().int().positive()).max(2000) }).strict(), req.body))));
+-  router.post('/subjects/uploads', manage, wrap(req => {
++  router.post('/subjects/uploads', curriculumImport, wrap(req => {
+     const b = parse(upload.extend({ dept_id: z.number().int().positive() }).strict(), req.body);
+     return sub.createSubjectUpload(store, req.auth!.user, { filename: b.filename, contentBase64: b.content_base64, sheetName: b.sheet_name, deptId: b.dept_id });
+   }));
+-  router.get('/subjects/uploads/:id', manage, wrap(req => sub.getSubjectUpload(store, req.auth!.user, pid(req.params.id))));
+-  router.put('/subjects/uploads/:id/mapping', manage, wrap(req => sub.setSubjectMapping(store, req.auth!.user, pid(req.params.id),
++  router.get('/subjects/uploads/:id', curriculumImport, wrap(req => sub.getSubjectUpload(store, req.auth!.user, pid(req.params.id))));
++  router.put('/subjects/uploads/:id/mapping', curriculumImport, wrap(req => sub.setSubjectMapping(store, req.auth!.user, pid(req.params.id),
+     parse(z.object({ columns: z.record(z.string(), z.string()), save_template: z.boolean().optional() }).strict(), req.body))));
+-  router.post('/subjects/uploads/:id/apply', manage, wrap(req => sub.applySubjectUpload(store, req.auth!.user, pid(req.params.id),
++  router.post('/subjects/uploads/:id/apply', curriculumImport, wrap(req => sub.applySubjectUpload(store, req.auth!.user, pid(req.params.id),
+     parse(z.object({ create_new: z.boolean(), change_ids: z.array(z.number().int().positive()).max(2000) }).strict(), req.body))));
+-  router.post('/electives/uploads', manage, wrap(req => {
++  router.post('/electives/uploads', curriculumImport, wrap(req => {
+     const b = parse(upload.extend({ term_id: z.number().int().positive(), semester_id: z.number().int().positive() }).strict(), req.body);
+     return el.createChoiceUpload(store, req.auth!.user, { filename: b.filename, contentBase64: b.content_base64, sheetName: b.sheet_name, termId: b.term_id, semesterId: b.semester_id });
+   }));
+-  router.get('/electives/uploads/:id', manage, wrap(req => el.getChoiceUpload(store, req.auth!.user, pid(req.params.id))));
+-  router.put('/electives/uploads/:id/mapping', manage, wrap(req => el.setChoiceMapping(store, req.auth!.user, pid(req.params.id),
++  router.get('/electives/uploads/:id', curriculumImport, wrap(req => el.getChoiceUpload(store, req.auth!.user, pid(req.params.id))));
++  router.put('/electives/uploads/:id/mapping', curriculumImport, wrap(req => el.setChoiceMapping(store, req.auth!.user, pid(req.params.id),
+     parse(z.object({ columns: z.record(z.string(), z.string()), save_template: z.boolean().optional() }).strict(), req.body))));
+-  router.post('/electives/uploads/:id/apply', manage, wrap(req => el.applyChoiceUpload(store, req.auth!.user, pid(req.params.id))));
+-  router.get('/curriculum/uploads/:id', manage, wrap(req => cur.getCurriculumUpload(store, req.auth!.user, pid(req.params.id))));
+-  router.put('/curriculum/uploads/:id/mapping', manage, wrap(req => cur.setCurriculumMapping(store, req.auth!.user, pid(req.params.id),
++  router.post('/electives/uploads/:id/apply', curriculumImport, wrap(req => el.applyChoiceUpload(store, req.auth!.user, pid(req.params.id))));
++  router.get('/curriculum/uploads/:id', curriculumImport, wrap(req => cur.getCurriculumUpload(store, req.auth!.user, pid(req.params.id))));
++  router.put('/curriculum/uploads/:id/mapping', curriculumImport, wrap(req => cur.setCurriculumMapping(store, req.auth!.user, pid(req.params.id),
+     parse(z.object({ columns: z.record(z.string(), z.string()), save_template: z.boolean().optional() }).strict(), req.body))));
+-  router.post('/curriculum/uploads/:id/apply', manage, wrap(req => cur.applyCurriculumUpload(store, req.auth!.user, pid(req.params.id),
++  router.post('/curriculum/uploads/:id/apply', curriculumImport, wrap(req => cur.applyCurriculumUpload(store, req.auth!.user, pid(req.params.id),
+     parse(z.object({ create_new: z.boolean(), change_ids: z.array(z.number().int().positive()).max(2000) }).strict(), req.body))));
+ 
+-  router.post('/timetable/suggest-home-rooms', manage, wrap(req => {
++  router.post('/timetable/suggest-home-rooms', roomsImport, wrap(req => {
+     const b = parse(upload.extend({ term_id: z.number().int().positive(), semester_id: z.number().int().positive() }).strict(), req.body);
+     return imp.suggestTimetableHomeRooms(store, req.auth!.user, { term_id: b.term_id, semester_id: b.semester_id,
+       filename: b.filename, contentBase64: b.content_base64 });
+   }));
+-  router.post('/timetable/confirm-home-rooms', manage, wrap(req => imp.confirmTimetableHomeRooms(store, req.auth!.user,
++  router.post('/timetable/confirm-home-rooms', roomsImport, wrap(req => imp.confirmTimetableHomeRooms(store, req.auth!.user,
+     parse(z.object({ term_id: z.number().int().positive(),
+       accepted: z.array(z.object({ section_id: z.number().int().positive(), room_id: z.number().int().positive() })).max(500) }).strict(), req.body))));
+   return router;
+diff -ruN a/backend/src/import/service.ts b/backend/src/import/service.ts
+--- a/backend/src/import/service.ts	2026-11-15 08:45:16.136641787 +0000
++++ b/backend/src/import/service.ts	2026-11-15 09:12:53.498752675 +0000
+@@ -93,14 +93,14 @@
+ export async function getUpload(store: JsonStore, actor: PublicUser, id: number) {
+   adminOnly(actor);
+   const batch = await store.get('import_batches', id);
+-  if (!batch) throw new HttpError(404, 'NOT_FOUND', 'Upload not found');
++  if (!batch || batch.kind !== 'ROOMS') throw new HttpError(404, 'NOT_FOUND', 'Upload not found');
+   return viewOf(batch);
+ }
+ 
+ export async function setMapping(store: JsonStore, actor: PublicUser, id: number, input: { columns: Record<string, string>; save_template?: boolean }) {
+   adminOnly(actor);
+   const batch = await store.get('import_batches', id);
+-  if (!batch) throw new HttpError(404, 'NOT_FOUND', 'Upload not found');
++  if (!batch || batch.kind !== 'ROOMS') throw new HttpError(404, 'NOT_FOUND', 'Upload not found');
+   if (batch.status !== 'PREVIEW') throw new HttpError(409, 'NOT_EDITABLE', 'This upload is already applied or cancelled');
+   const mapping: Mapping = { columns: input.columns as Mapping['columns'] };
+   const headers = batch.headers as string[];
+@@ -130,7 +130,7 @@
+   adminOnly(actor);
+   return store.transaction(async tx => {
+     const batch = await tx.get('import_batches', id);
+-    if (!batch) throw new HttpError(404, 'NOT_FOUND', 'Upload not found');
++    if (!batch || batch.kind !== 'ROOMS') throw new HttpError(404, 'NOT_FOUND', 'Upload not found');
+     if (batch.status !== 'PREVIEW') throw new HttpError(409, 'ALREADY_APPLIED', 'This upload was already applied');
+     const lookup = await lookupFor(store);
+     const fresh = await buildRoomPreview(batch.headers as string[], (batch.rows as string[][]).slice(1), batch.mapping as Mapping, lookup);
+diff -ruN a/backend/src/readiness/service.ts b/backend/src/readiness/service.ts
+--- a/backend/src/readiness/service.ts	2026-11-15 08:45:16.137473585 +0000
++++ b/backend/src/readiness/service.ts	2026-11-15 09:11:10.627177761 +0000
+@@ -25,9 +25,13 @@
+   'faculty_engagements', 'sections', 'batches', 'faculty_profiles'];
+ 
+ async function timetableRules(store: JsonStore, termId: number, departmentId: number | null): Promise<{ rules: RuleResult[]; covered: boolean }> {
+-  const versions = (await store.list('timetable_versions')).filter(v => Number(v.term_id) === termId);
++  // A department-scoped reader sees only its own department's versions; historical term-wide versions
++  // (dept_id null) span departments and are shown only to the administrator.
++  const versions = (await store.list('timetable_versions')).filter(v => Number(v.term_id) === termId &&
++    (departmentId == null || (v.dept_id != null && Number(v.dept_id) === departmentId)));
+   if (versions.length === 0) return { rules: [], covered: false };
+-  const latest = versions.reduce((a, b) => (Number(b.version_no) > Number(a.version_no) ? b : a));
++  const latest = versions.reduce((a, b) => (Number(b.version_no) > Number(a.version_no) ||
++    (Number(b.version_no) === Number(a.version_no) && Number(b.id) > Number(a.id)) ? b : a));
+   const created = String(latest.created_at);
+   let lastChange = '';
+   for (const table of DEPENDS_ON) {
+@@ -149,6 +153,7 @@
+   for (const fid of loads.keys()) {
+     const prof = await store.get('faculty_profiles', fid);
+     if (!prof) continue;
++    if (scoped(actor) && Number(prof.dept_id) !== actor.department_id) continue;
+     if (prof.designation_id == null) fdata.push({ severity: 'WARNING', message: `${prof.name}: no designation recorded` });
+   }
+   rules.push(fromMessages('FACULTY-DATA', 'Faculty: designation', fdata));
+diff -ruN a/backend/src/timetable/crossDepartment.ts b/backend/src/timetable/crossDepartment.ts
+--- a/backend/src/timetable/crossDepartment.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/backend/src/timetable/crossDepartment.ts	2026-11-15 09:09:40.597917360 +0000
+@@ -0,0 +1,83 @@
++/**
++ * Rooms shared between departments (rooms with no owning department) are scheduled by each department
++ * separately. This module tells one department which shared-room times other departments have already
++ * committed, so the generator, the validator, submission, approval and publication can all refuse a
++ * double booking.
++ *
++ * A booking counts as committed when its version is SUBMITTED, APPROVED or PUBLISHED. Drafts are not
++ * reservations: two departments may draft into the same room, and whichever submits first keeps it.
++ * For each other department the latest PUBLISHED version counts (it is what is in force), together with any
++ * newer SUBMITTED or APPROVED version that will replace it, so a room stays reserved until the replacement
++ * is published. Historical term-wide versions (dept_id null) are read session by session; sessions of the
++ * department being checked are ignored, because a department never conflicts with itself here.
++ *
++ * Only the room and time are exposed. Messages built from these bookings must not name the other
++ * department, its teachers or its subjects (department isolation).
++ */
++import type { JsonStore, Row, Tx } from '../index.js';
++import { deptOfSemester } from '../academic/structure.js';
++
++export interface ExternalBooking { room_id: number; day_name: string; start: string; end: string }
++
++const COMMITTED = new Set(['SUBMITTED', 'APPROVED', 'PUBLISHED']);
++const hm = (v: unknown) => String(v).slice(0, 5);
++
++/** Times overlap when one starts before the other ends (HH:MM strings compare correctly). */
++export const timesOverlap = (aStart: string, aEnd: string, bStart: string, bEnd: string) => aStart < bEnd && bStart < aEnd;
++
++/** The versions of other departments whose sessions currently hold rooms in this term. */
++function committedVersionIds(versions: Row[], termId: number, departmentId: number): Set<number> {
++  const byOwner = new Map<string, Row[]>();
++  for (const v of versions) {
++    if (Number(v.term_id) !== termId || !COMMITTED.has(String(v.status))) continue;
++    if (v.dept_id != null && Number(v.dept_id) === departmentId) continue;
++    const owner = v.dept_id == null ? 'legacy' : String(v.dept_id);
++    byOwner.set(owner, [...(byOwner.get(owner) ?? []), v]);
++  }
++  const ids = new Set<number>();
++  for (const list of byOwner.values()) {
++    const published = list.filter(v => v.status === 'PUBLISHED').sort((a, b) => Number(b.version_no) - Number(a.version_no))[0];
++    if (published) ids.add(Number(published.id));
++    const floor = published ? Number(published.version_no) : -1;
++    for (const v of list) if (v.status !== 'PUBLISHED' && Number(v.version_no) > floor) ids.add(Number(v.id));
++  }
++  return ids;
++}
++
++/** Room times held by other departments' committed timetables in a term. */
++export async function otherDepartmentRoomBookings(store: JsonStore | Tx, termId: number, departmentId: number): Promise<ExternalBooking[]> {
++  const ids = committedVersionIds(await store.list('timetable_versions'), termId, departmentId);
++  if (ids.size === 0) return [];
++  const legacyIds = new Set((await store.list('timetable_versions')).filter(v => ids.has(Number(v.id)) && v.dept_id == null).map(v => Number(v.id)));
++  let deptOfSection: Map<number, number | null> | null = null;
++  if (legacyIds.size) {
++    const schemes = await store.list('curriculum_schemes');
++    const programs = await store.list('programs');
++    const semesters = new Map((await store.list('semesters')).map(s => [Number(s.id), s]));
++    deptOfSection = new Map((await store.list('sections')).map(s => {
++      const sem = semesters.get(Number(s.semester_id));
++      return [Number(s.id), sem ? deptOfSemester({ schemes, programs }, Number(sem.scheme_id)) : null];
++    }));
++  }
++  return (await store.list('timetable_sessions'))
++    .filter(s => ids.has(Number(s.version_id)))
++    .filter(s => !legacyIds.has(Number(s.version_id)) || deptOfSection!.get(Number(s.section_id)) !== departmentId)
++    .map(s => ({ room_id: Number(s.room_id), day_name: String(s.day_name), start: hm(s.start_time), end: hm(s.end_time) }));
++}
++
++/** Sessions of a version that sit in a room another department holds at an overlapping time. */
++export function externalRoomConflicts(
++  sessions: Array<{ key: string; room_id: number; day_name: string; start: string; end: string; subject_code?: string }>,
++  bookings: ExternalBooking[],
++  roomCode: (roomId: number) => string,
++): Array<{ rule: string; message: string; keys: string[] }> {
++  const out: Array<{ rule: string; message: string; keys: string[] }> = [];
++  for (const s of sessions) {
++    const clash = bookings.find(b => b.room_id === s.room_id && b.day_name === s.day_name && timesOverlap(s.start, s.end, b.start, b.end));
++    if (clash) {
++      out.push({ rule: 'H2', keys: [s.key],
++        message: `${s.subject_code ? `${s.subject_code}: ` : ''}room ${roomCode(s.room_id)} is already used by another department's timetable on ${s.day_name} ${clash.start}-${clash.end}` });
++    }
++  }
++  return out;
++}
+diff -ruN a/backend/src/timetable/edit.ts b/backend/src/timetable/edit.ts
+--- a/backend/src/timetable/edit.ts	2026-11-15 08:45:16.138527542 +0000
++++ b/backend/src/timetable/edit.ts	2026-11-15 09:09:55.822009652 +0000
+@@ -7,6 +7,7 @@
+ import { deptOfSemester } from '../academic/structure.js';
+ import { validate, VSession, VContext, VRoom, FacultySchedulingRule, Violation, VQuality } from './validate.js';
+ import type { RoomFacts, AvailabilityFact, OutageFact } from '../rooms/fit.js';
++import { otherDepartmentRoomBookings } from './crossDepartment.js';
+ 
+ const scoped = (u: PublicUser) => DEPARTMENT_SCOPED_ROLES.includes(u.role);
+ const d10 = (v: unknown) => (v == null ? null : String(v).slice(0, 10));
+@@ -72,6 +73,7 @@
+   return {
+     slots, slotsByDay: Object.keys(slotsByDay).length ? slotsByDay : undefined, teachingDays, rooms, facultyRules, date: termStart,
+     dayEnd: () => latest,
++    externalRoomBookings: await otherDepartmentRoomBookings(store, termId, departmentId),
+   };
+ }
+ 
+diff -ruN a/backend/src/timetable/engine.ts b/backend/src/timetable/engine.ts
+--- a/backend/src/timetable/engine.ts	2026-11-15 08:45:16.138669891 +0000
++++ b/backend/src/timetable/engine.ts	2026-11-15 09:09:55.820994410 +0000
+@@ -8,7 +8,8 @@
+  *
+  * Hard rules (never broken; a session that cannot be placed is reported with its reason):
+  *   H1 a teacher is in one place at a time
+- *   H2 a room hosts one class at a time (a lab room hosts up to its batch capacity of batches)
++ *   H2 a room hosts one class at a time (a lab room hosts up to its batch capacity of batches); a shared room
++ *      already held by another department's committed timetable is not offered at overlapping times
+  *   H3 a division and its batches have no clashes (a whole-division session excludes its batches and
+  *      vice versa; batches of one division may run in parallel)
+  *   H4 sessions use consecutive teaching slots that finish by the department's latest end
+@@ -69,6 +70,8 @@
+   date: string | null;               // date for outages
+   budget: number;                    // fixed search steps
+   seed?: number;                     // tie-break seed for restarts (default 0)
++  /** Shared-room times already held by other departments' committed timetables (H2 across departments). */
++  external?: Array<{ room_id: number; day_name: string; start: string; end: string }>;
+ }
+ 
+ export interface Placement { key: string; day: string; start: string; end: string; room_id: number; slot_from: number; slot_to: number; penalty: number; q1: number; q2: number }
+@@ -119,6 +122,11 @@
+             for (const b of blocked) note(s.key, `ROOM_${b}`);
+             continue;
+           }
++          // H2 across departments: a shared room held by another department at an overlapping time.
++          if (input.external?.some(b => b.room_id === room.facts.id && b.day_name === day && first.start < b.end && b.start < last.end)) {
++            note(s.key, 'ROOM_TAKEN_BY_OTHER_DEPARTMENT');
++            continue;
++          }
+           list.push({ day, from: i, to: i + s.span - 1, room, penalty: 0 });
+           taken++;
+         }
+diff -ruN a/backend/src/timetable/publish.ts b/backend/src/timetable/publish.ts
+--- a/backend/src/timetable/publish.ts	2026-11-15 08:45:16.138773675 +0000
++++ b/backend/src/timetable/publish.ts	2026-11-15 09:10:12.349088030 +0000
+@@ -5,6 +5,8 @@
+ import { DEPARTMENT_SCOPED_ROLES } from '../security/permissions.js';
+ import { deptOfSemester } from '../academic/structure.js';
+ import { validateVersionSnapshot } from './edit.js';
++import { otherDepartmentRoomBookings, externalRoomConflicts } from './crossDepartment.js';
++import type { Tx } from '../index.js';
+ 
+ const PUBLISH_DEPENDENCIES = ['faculty_assignments', 'faculty_service_periods', 'faculty_profiles', 'faculty_engagements',
+   'rooms', 'room_types', 'room_availability', 'room_service_periods', 'time_slots',
+@@ -22,6 +24,30 @@
+   return v;
+ }
+ 
++/**
++ * Refuses a version whose classes sit in a shared room that another department's committed timetable already
++ * holds at an overlapping time. Runs inside the transaction, so two departments submitting at once are
++ * serialised and only the first keeps the room. The message names the room and time, never the other
++ * department's teachers or subjects.
++ */
++async function assertNoSharedRoomConflict(tx: Tx, v: Row): Promise<void> {
++  if (v.dept_id == null) return; // historical term-wide versions are not department-scoped
++  const bookings = await otherDepartmentRoomBookings(tx, Number(v.term_id), Number(v.dept_id));
++  if (bookings.length === 0) return;
++  const rooms = new Map((await tx.list('rooms')).map(r => [Number(r.id), String(r.room_code)]));
++  const subjects = new Map((await tx.list('subjects')).map(x => [Number(x.id), String(x.course_code)]));
++  const mine = (await tx.list('timetable_sessions')).filter(s => Number(s.version_id) === Number(v.id)).map(s => ({
++    key: String(s.session_key), room_id: Number(s.room_id), day_name: String(s.day_name),
++    start: String(s.start_time).slice(0, 5), end: String(s.end_time).slice(0, 5), subject_code: subjects.get(Number(s.subject_id)),
++  }));
++  const conflicts = externalRoomConflicts(mine, bookings, id => rooms.get(id) ?? String(id));
++  if (conflicts.length) {
++    throw new HttpError(409, 'ROOM_CONFLICT_OTHER_DEPARTMENT',
++      `${conflicts.length} class(es) use a shared room that another department's timetable already holds; generate again or move them`,
++      { conflicts: conflicts.map(c => c.message) });
++  }
++}
++
+ /** Coordinator sends a draft for approval. */
+ export async function submit(store: JsonStore, actor: PublicUser, id: number) {
+   if (actor.role !== 'COORDINATOR') throw forbidden('Only the coordinator submits a timetable for approval');
+@@ -29,6 +55,9 @@
+   if (v.dept_id != null && Number(v.dept_id) !== actor.department_id) throw notFound();
+   if (v.status !== 'DRAFT') throw new HttpError(409, 'NOT_DRAFT', `This version is ${String(v.status).toLowerCase()}; only a draft can be submitted`);
+   return store.transaction(async tx => {
++    const current = await tx.get('timetable_versions', id);
++    if (!current || current.status !== 'DRAFT') throw new HttpError(409, 'NOT_DRAFT', 'Only a draft can be submitted');
++    await assertNoSharedRoomConflict(tx, current);
+     const row = await tx.update('timetable_versions', id, { status: 'SUBMITTED', submitted_by: actor.id, review_remarks: null });
+     await audit(tx, actor.id, 'TIMETABLE_SUBMITTED', 'timetable_versions', id, null);
+     return row;
+@@ -42,6 +71,11 @@
+   if (v.status !== 'SUBMITTED') throw new HttpError(409, 'NOT_SUBMITTED', 'Only a submitted version can be approved or returned');
+   if (decision === 'RETURN' && (!remarks || remarks.trim().length < 3)) throw new HttpError(422, 'REMARKS_REQUIRED', 'Give a reason when returning a timetable');
+   return store.transaction(async tx => {
++    if (decision === 'APPROVE') {
++      const current = await tx.get('timetable_versions', id);
++      if (!current || current.status !== 'SUBMITTED') throw new HttpError(409, 'NOT_SUBMITTED', 'Only a submitted version can be approved or returned');
++      await assertNoSharedRoomConflict(tx, current);
++    }
+     const row = decision === 'APPROVE'
+       ? await tx.update('timetable_versions', id, { status: 'APPROVED', approved_by: actor.id, review_remarks: null })
+       : await tx.update('timetable_versions', id, { status: 'DRAFT', review_remarks: remarks!.trim() });
+diff -ruN a/backend/src/timetable/service.ts b/backend/src/timetable/service.ts
+--- a/backend/src/timetable/service.ts	2026-11-15 08:45:16.138894993 +0000
++++ b/backend/src/timetable/service.ts	2026-11-15 09:09:55.821375042 +0000
+@@ -12,6 +12,7 @@
+ import { requiredRoleFor } from '../allocation/service.js';
+ import type { RoomFacts, AvailabilityFact, OutageFact } from '../rooms/fit.js';
+ import { semesterMatchesParity, TermParity } from '../academic/semesterMapping.js';
++import { otherDepartmentRoomBookings } from './crossDepartment.js';
+ 
+ export const SEARCH_BUDGET = 20000;
+ export const RESTARTS = 5;
+@@ -157,8 +158,10 @@
+     };
+   });
+ 
++  // Shared rooms already held by other departments' committed timetables in this term.
++  const external = await otherDepartmentRoomBookings(store, termId, departmentId);
+   const input: EngineInput = {
+-    sessions, slots, slotsByDay, days: orderedDays, rooms, date: termStart, budget: SEARCH_BUDGET,
++    sessions, slots, slotsByDay, days: orderedDays, rooms, date: termStart, budget: SEARCH_BUDGET, external,
+     // Every division uses the same department latest-end boundary. Divisions that have fewer
+     // sessions placed on a day simply finish earlier — no manual per-division override is applied.
+     dayEnd: () => latestEnd,
+diff -ruN a/backend/src/timetable/validate.ts b/backend/src/timetable/validate.ts
+--- a/backend/src/timetable/validate.ts	2026-11-15 08:45:16.138979837 +0000
++++ b/backend/src/timetable/validate.ts	2026-11-15 09:09:55.821694377 +0000
+@@ -3,6 +3,7 @@
+  * sessions (a saved version, or a version with a change applied). Returns violations and the quality counts.
+  */
+ import { fitRoom, RoomFacts, AvailabilityFact, OutageFact } from '../rooms/fit.js';
++import { externalRoomConflicts, ExternalBooking } from './crossDepartment.js';
+ 
+ export interface VSession {
+   key: string; section_id: number; batch_id: number | null; subject_id: number; subject_code: string;
+@@ -19,6 +20,8 @@
+   rooms: Map<number, VRoom>;
+   facultyRules: Map<number, FacultySchedulingRule>;
+   date: string | null;
++  /** Shared-room times held by other departments' committed timetables in the same term. */
++  externalRoomBookings?: ExternalBooking[];
+ }
+ export interface Violation { rule: string; message: string; keys: string[] }
+ export interface VQuality { q1: number; q2: number; q3: number; q4: number }
+@@ -101,6 +104,12 @@
+     if (whole.length > 0 || sameBatchClash) add('H3', `A division or batch has two classes at ${k.split('|')[1]} ${k.split('|')[2]}`, keys);
+   }
+ 
++  // H2 across departments: shared rooms already held by another department's committed timetable.
++  if (ctx.externalRoomBookings?.length) {
++    for (const v of externalRoomConflicts(sessions.map(s => ({ key: s.key, room_id: s.room_id, day_name: s.day_name, start: s.start, end: s.end, subject_code: s.subject_code })),
++      ctx.externalRoomBookings, id => ctx.rooms.get(id)?.facts.room_code ?? String(id))) out.push(v);
++  }
++
+   // H6: guest lecturers within their day limit.
+   const daysByTeacher = new Map<number, Set<string>>();
+   for (const s of sessions) daysByTeacher.set(s.faculty_id, new Set([...(daysByTeacher.get(s.faculty_id) ?? []), s.day_name]));
+diff -ruN a/backend/tests/importPermissions.test.ts b/backend/tests/importPermissions.test.ts
+--- a/backend/tests/importPermissions.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/backend/tests/importPermissions.test.ts	2026-11-15 09:12:37.185927856 +0000
+@@ -0,0 +1,127 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { freshApp, signIn, ADMIN_PASSWORD, Client } from './helpers.js';
++import { DEFAULT_GRANTS } from '../src/security/permissions.js';
++
++const b64 = (text: string) => Buffer.from(text, 'utf8').toString('base64');
++
++async function setup(label: string) {
++  const app = await freshApp(label);
++  const admin = await signIn(app.base, 'admin', ADMIN_PASSWORD);
++  const dept = (await admin.post('/api/academic/departments', { code: 'CS', name: 'CS Department' })).body.data;
++  const year = (await admin.post('/api/academic/years', { label: '2026-27', start_date: '2026-07-01', end_date: '2027-06-30' })).body.data;
++  const term = (await admin.post('/api/academic/terms', { year_id: year.id, parity: 'ODD', start_date: '2026-07-01', end_date: '2026-12-31' })).body.data;
++  const prog = (await admin.post('/api/academic/programs', { dept_id: dept.id, program_code: 'BE', program_name: 'BE CS' })).body.data;
++  const sch = (await admin.post('/api/academic/schemes', { program_id: prog.id, scheme_code: 'CS24', effective_from: '2024-07-01', notation: 'CREDIT_UNITS' })).body.data;
++  const sem = (await admin.post('/api/academic/semesters', { scheme_id: sch.id, semester_no: 5 })).body.data;
++  await admin.post('/api/academic/term-semesters', { term_id: term.id, semester_id: sem.id });
++  await admin.post('/api/academic/sections', { term_id: term.id, semester_id: sem.id, section_name: 'A' });
++  await admin.post('/api/rooms/room-types', { type_code: 'CLASSROOM', type_name: 'Classroom' });
++  return { ...app, admin, dept, term, sem };
++}
++
++type W = Awaited<ReturnType<typeof setup>>;
++
++/** One upload per import category, as the Import Centre sends it. */
++const CATEGORIES: Record<string, (w: W) => [string, Record<string, unknown>]> = {
++  rooms: w => ['/api/import/rooms/uploads', { filename: 'rooms.csv', content_base64: b64('room_code,room_type\nR1,Classroom\n'), dept_id: w.dept.id }],
++  faculty: w => ['/api/import/faculty/uploads', { filename: 'faculty.csv', dept_id: w.dept.id,
++    content_base64: b64('Staff Code,Faculty Name,Designation,College Email ID\nEX-001,Example Faculty One,Assistant Professor,example.one@kletech.ac.in\n') }],
++  subjects: w => ['/api/import/subjects/uploads', { filename: 'subjects.csv', content_base64: b64('course_code,course_name\nCS501,Compilers\n'), dept_id: w.dept.id }],
++  curriculum: w => ['/api/import/curriculum/uploads', { filename: 'curr.csv', content_base64: b64('course_code,course_name\nCS501,Compilers\n'),
++    semester_id: w.sem.id, printed_notation: 'CREDIT_UNITS' }],
++  students: w => ['/api/import/students/uploads', { filename: 'students.csv', content_base64: b64('roll_no,name,division\nEXAMPLE001,Example Student,A\n'),
++    term_id: w.term.id, semester_id: w.sem.id }],
++  electives: w => ['/api/import/electives/uploads', { filename: 'choices.csv', content_base64: b64('timestamp,roll_no,option_code\n2026-08-01 10:00:00,EXAMPLE001,CS551\n'),
++    term_id: w.term.id, semester_id: w.sem.id }],
++  homeRooms: w => ['/api/import/timetable/suggest-home-rooms', { filename: 'tt.csv', content_base64: b64('Class: V Semester, B.E. - A DIV.\nLecture Hall No. R1\n'),
++    term_id: w.term.id, semester_id: w.sem.id }],
++};
++
++/** The permissions each category needs (besides being an administrator). */
++const NEEDS: Record<string, string[]> = {
++  rooms: ['rooms.manage'],
++  homeRooms: ['rooms.manage'],
++  faculty: ['faculty.manage', 'users.manage'],
++  subjects: ['academic.write'],
++  curriculum: ['academic.write'],
++  electives: ['academic.write'],
++  students: ['academic.write', 'users.manage'],
++};
++
++async function statusOf(client: Client, w: W, category: string) {
++  const [url, body] = CATEGORIES[category](w);
++  return (await client.post(url, body)).status;
++}
++
++async function adminWithout(w: W, removed: string) {
++  const grants = DEFAULT_GRANTS.ADMIN.filter(p => p !== removed);
++  const r = await w.admin.put('/api/admin/roles/ADMIN', { permissions: grants });
++  assert.equal(r.status, 200, JSON.stringify(r.body));
++}
++
++test('import permissions: an administrator with default grants can use every import category', async () => {
++  const w = await setup('impperm0');
++  for (const c of Object.keys(CATEGORIES)) {
++    const s = await statusOf(w.admin, w, c);
++    assert.notEqual(s, 403, `${c} must be allowed for the administrator`);
++    assert.notEqual(s, 401, c);
++  }
++});
++
++for (const removed of ['rooms.manage', 'faculty.manage', 'academic.write']) {
++  test(`import permissions: removing ${removed} from administrators blocks exactly the categories that need it`, async () => {
++    const w = await setup(`impperm-${removed.replace('.', '')}`);
++    await adminWithout(w, removed);
++    for (const c of Object.keys(CATEGORIES)) {
++      const s = await statusOf(w.admin, w, c);
++      if (NEEDS[c].includes(removed)) assert.equal(s, 403, `${c} needs ${removed}`);
++      else assert.notEqual(s, 403, `${c} does not need ${removed} (got ${s})`);
++    }
++  });
++}
++
++test('import permissions: coordinators, faculty and students cannot import, even when granted the matching permissions', async () => {
++  const w = await setup('impperm-roles');
++  const mk = async (username: string, role: string) => {
++    const u = (await w.admin.post('/api/admin/users', { username, display_name: username, role, department_id: w.dept.id })).body.data;
++    return signIn(w.base, username, u.temporaryPassword);
++  };
++  const coord = await mk('coord.cs', 'COORDINATOR');
++  const fac = await mk('fac.cs', 'FACULTY');
++  const stu = await mk('stu.cs', 'STUDENT');
++  for (const [who, client] of [['coordinator', coord], ['faculty', fac], ['student', stu]] as const) {
++    for (const c of Object.keys(CATEGORIES)) assert.equal(await statusOf(client, w, c), 403, `${who} must not import ${c}`);
++  }
++  // Grant the coordinator every permission an import needs: imports stay an administrator task.
++  const grants = [...DEFAULT_GRANTS.COORDINATOR, 'rooms.manage', 'faculty.manage', 'academic.write', 'users.manage'];
++  assert.equal((await w.admin.put('/api/admin/roles/COORDINATOR', { permissions: grants })).status, 200);
++  for (const c of Object.keys(CATEGORIES)) assert.equal(await statusOf(coord, w, c), 403, `coordinator still must not import ${c}`);
++});
++
++test('import permissions: an upload can only be read, mapped or applied through its own category', async () => {
++  const w = await setup('impperm-kind');
++  const [url, body] = CATEGORIES.faculty(w);
++  const facultyUpload = (await w.admin.post(url, body)).body.data;
++  const viaRooms = await w.admin.get(`/api/import/rooms/uploads/${facultyUpload.id}`);
++  assert.equal(viaRooms.status, 404, 'a faculty upload (with emails) must not be readable through the rooms endpoint');
++  assert.ok(!JSON.stringify(viaRooms.body).includes('kletech.ac.in'));
++  const mapViaRooms = await w.admin.put(`/api/import/rooms/uploads/${facultyUpload.id}/mapping`, { columns: { 0: 'room_code', 1: 'room_type' } });
++  assert.equal(mapViaRooms.status, 404);
++  const applyViaRooms = await w.admin.post(`/api/import/rooms/uploads/${facultyUpload.id}/apply`, { create_new: true, change_ids: [] });
++  assert.equal(applyViaRooms.status, 404);
++  // The rooms upload is still readable through its own endpoint.
++  const [rurl, rbody] = CATEGORIES.rooms(w);
++  const roomUpload = (await w.admin.post(rurl, rbody)).body.data;
++  assert.equal((await w.admin.get(`/api/import/rooms/uploads/${roomUpload.id}`)).status, 200);
++  assert.equal((await w.admin.get(`/api/import/faculty/uploads/${roomUpload.id}`)).status, 404);
++});
++
++test('import permissions: reading an upload needs the same permission as creating it', async () => {
++  const w = await setup('impperm-read');
++  const [url, body] = CATEGORIES.faculty(w);
++  const up = (await w.admin.post(url, body)).body.data;
++  await adminWithout(w, 'faculty.manage');
++  assert.equal((await w.admin.get(`/api/import/faculty/uploads/${up.id}`)).status, 403);
++  assert.equal((await w.admin.post(`/api/import/faculty/uploads/${up.id}/apply`, { create_new: true, change_ids: [] })).status, 403);
++});
+diff -ruN a/backend/tests/readinessIsolation.test.ts b/backend/tests/readinessIsolation.test.ts
+--- a/backend/tests/readinessIsolation.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/backend/tests/readinessIsolation.test.ts	2026-11-15 09:11:41.341924537 +0000
+@@ -0,0 +1,84 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { twoDepartments, saveDraft } from './support/twoDepartments.js';
++
++const ruleOf = (rep: any, id: string) => rep.rules.find((r: any) => r.rule_id === id);
++// Anything that identifies the CS department's data. None of it may appear in the EC coordinator's report.
++const CS_MARKERS = ['CS501', 'CS Teacher Alpha', 'CS Teacher Gamma', 'CS Department', 'BE-CS', 'CS24'];
++
++test('readiness: a coordinator sees only their own department\'s timetable status', async () => {
++  const w = await twoDepartments({ sharedRooms: 2, label: 'rdy1' });
++  // CS saves three versions; EC saves one. EC's status must describe EC's version 1 only.
++  for (let i = 0; i < 3; i++) await saveDraft(w.cs.coord, w.term.id);
++  const ecDraft = await saveDraft(w.ec.coord, w.term.id);
++  assert.equal(ecDraft.version_no, 1);
++
++  const ec = await w.ec.coord.get(`/api/readiness/terms/${w.term.id}`);
++  assert.equal(ec.status, 200);
++  const current = ruleOf(ec.body.data, 'TIMETABLE-CURRENT');
++  assert.ok(current, 'EC has a saved version, so its timetable rules are reported');
++  assert.deepEqual(current.messages, ['Version 1 is current'], JSON.stringify(current));
++
++  // CS sees its own latest version (3), not EC's.
++  const cs = (await w.cs.coord.get(`/api/readiness/terms/${w.term.id}`)).body.data;
++  assert.deepEqual(ruleOf(cs, 'TIMETABLE-CURRENT').messages, ['Version 3 is current']);
++});
++
++test('readiness: a coordinator with no saved version is not shown another department\'s version', async () => {
++  const w = await twoDepartments({ sharedRooms: 2, label: 'rdy2' });
++  await saveDraft(w.cs.coord, w.term.id);
++  const ec = (await w.ec.coord.get(`/api/readiness/terms/${w.term.id}`)).body.data;
++  assert.equal(ruleOf(ec, 'TIMETABLE-CURRENT'), undefined, 'no EC version exists, so no timetable status is reported');
++  assert.equal(ruleOf(ec, 'H1').status, 'NOT_CHECKED');
++});
++
++test('readiness: another department\'s faculty names never appear in a coordinator\'s report', async () => {
++  const w = await twoDepartments({ sharedRooms: 2, label: 'rdy3' });
++  // A CS teacher with no designation produces a FACULTY-DATA warning for CS.
++  await w.store.transaction(tx => tx.update('faculty_profiles', w.cs.teacher.id, { designation_id: null }));
++  await saveDraft(w.cs.coord, w.term.id);
++
++  const ec = await w.ec.coord.get(`/api/readiness/terms/${w.term.id}`);
++  const text = JSON.stringify(ec.body);
++  for (const m of CS_MARKERS) assert.ok(!text.includes(m), `EC report leaks "${m}": ${text}`);
++
++  // CS still gets its own warning, and the administrator sees everything.
++  const cs = (await w.cs.coord.get(`/api/readiness/terms/${w.term.id}`)).body.data;
++  assert.ok(ruleOf(cs, 'FACULTY-DATA').messages.some((m: string) => m.includes('CS Teacher Alpha')));
++  const admin = (await w.admin.get(`/api/readiness/terms/${w.term.id}`)).body.data;
++  assert.ok(ruleOf(admin, 'FACULTY-DATA').messages.some((m: string) => m.includes('CS Teacher Alpha')));
++});
++
++test('readiness: the generator gate of one department is not affected by another department\'s unplaced sessions', async () => {
++  const w = await twoDepartments({ sharedRooms: 1, label: 'rdy4' });
++  // CS takes the only room; EC's saved draft cannot place anything.
++  const csDraft = await saveDraft(w.cs.coord, w.term.id);
++  await w.cs.coord.post(`/api/timetable/versions/${csDraft.version_id}/submit`);
++  const ecDraft = await saveDraft(w.ec.coord, w.term.id);
++  assert.equal(ecDraft.placed, 0);
++  const cs = (await w.cs.coord.get(`/api/readiness/terms/${w.term.id}`)).body.data;
++  assert.equal(ruleOf(cs, 'TIMETABLE-HARD').status, 'PASSED', 'CS readiness must describe CS\'s version, not EC\'s');
++  const ec = (await w.ec.coord.get(`/api/readiness/terms/${w.term.id}`)).body.data;
++  assert.equal(ruleOf(ec, 'TIMETABLE-HARD').status, 'BLOCKER');
++});
++
++test('readiness: students and faculty cannot read the readiness report', async () => {
++  const w = await twoDepartments({ sharedRooms: 1, label: 'rdy5' });
++  const u = (await w.admin.post('/api/admin/users', { username: 'fac.ec', display_name: 'EC Faculty', role: 'FACULTY', department_id: w.ec.dept.id })).body.data;
++  const { signIn } = await import('./helpers.js');
++  const fac = await signIn(w.base, 'fac.ec', u.temporaryPassword);
++  const r = await fac.get(`/api/readiness/terms/${w.term.id}`);
++  assert.equal(r.status, 403);
++});
++
++test('dashboard readiness APIs: a coordinator cannot read another department\'s allocation readiness or versions', async () => {
++  const w = await twoDepartments({ sharedRooms: 2, label: 'rdy6' });
++  const csDraft = await saveDraft(w.cs.coord, w.term.id);
++  const own = await w.ec.coord.get(`/api/allocation/terms/${w.term.id}/readiness`);
++  assert.equal(own.status, 200);
++  assert.ok(!JSON.stringify(own.body).includes('CS501'), 'EC allocation readiness lists only EC demand');
++  const other = await w.ec.coord.get(`/api/allocation/terms/${w.term.id}/readiness?department_id=${w.cs.dept.id}`);
++  assert.equal(other.status, 404, 'asking for another department is refused in the backend');
++  const versions = (await w.ec.coord.get(`/api/timetable/terms/${w.term.id}/versions`)).body.data;
++  assert.ok(!versions.some((v: any) => v.id === csDraft.version_id), 'CS versions are not listed to EC');
++});
+diff -ruN a/backend/tests/sharedRooms.test.ts b/backend/tests/sharedRooms.test.ts
+--- a/backend/tests/sharedRooms.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/backend/tests/sharedRooms.test.ts	2026-11-15 09:09:11.777915646 +0000
+@@ -0,0 +1,108 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { twoDepartments, saveDraft, publishVersion, overlaps } from './support/twoDepartments.js';
++
++async function sessionsOf(client: any, versionId: number) {
++  const r = await client.get(`/api/timetable/versions/${versionId}/sessions`);
++  assert.equal(r.status, 200);
++  return r.body.data as any[];
++}
++
++test('shared room: a second department cannot be generated into a room another department has published', async () => {
++  const w = await twoDepartments({ sharedRooms: 1, label: 'shared1' });
++  const csDraft = await saveDraft(w.cs.coord, w.term.id);
++  assert.equal(csDraft.placed, 3, 'CS fills the only shared room for the whole day');
++  await publishVersion(w, w.cs.coord, csDraft.version_id);
++
++  const ec = (await w.ec.coord.post(`/api/timetable/terms/${w.term.id}/generate`, { save: false })).body.data;
++  assert.equal(ec.placed, 0, 'EC must not be placed on top of the CS timetable');
++  assert.equal(ec.unplaced.length, 3);
++  for (const u of ec.unplaced) assert.ok(u.reasons.includes('ROOM_TAKEN_BY_OTHER_DEPARTMENT'), JSON.stringify(u));
++});
++
++test('shared room: with two shared rooms the second department uses the free room, never an overlapping one', async () => {
++  const w = await twoDepartments({ sharedRooms: 2, label: 'shared2' });
++  const csDraft = await saveDraft(w.cs.coord, w.term.id);
++  await publishVersion(w, w.cs.coord, csDraft.version_id);
++  const csSessions = await sessionsOf(w.admin, csDraft.version_id);
++
++  const ecDraft = await saveDraft(w.ec.coord, w.term.id);
++  assert.equal(ecDraft.placed, 3);
++  assert.equal(ecDraft.unplaced.length, 0);
++  for (const e of ecDraft.sessions) {
++    for (const c of csSessions) {
++      if (e.room_id === c.room_id) assert.ok(!overlaps(e, c), `room ${e.room_id} double-booked at ${e.day_name} ${e.start_time}`);
++    }
++  }
++  // The EC version also publishes cleanly: there is no conflict to report.
++  await publishVersion(w, w.ec.coord, ecDraft.version_id);
++});
++
++test('shared room: a draft made before the other department committed is refused at submit and at publish', async () => {
++  const w = await twoDepartments({ sharedRooms: 1, label: 'shared3' });
++  // Both departments generate while nothing is committed, so both drafts use the same room and times.
++  const csDraft = await saveDraft(w.cs.coord, w.term.id);
++  const ecDraft = await saveDraft(w.ec.coord, w.term.id);
++  assert.equal(csDraft.placed, 3);
++  assert.equal(ecDraft.placed, 3, 'drafts are not reservations, so EC could still draft into the room');
++
++  // CS submits first: that reserves the room.
++  const csSubmit = await w.cs.coord.post(`/api/timetable/versions/${csDraft.version_id}/submit`);
++  assert.equal(csSubmit.status, 200);
++
++  // EC's stale draft now conflicts; submitting it is refused.
++  const ecSubmit = await w.ec.coord.post(`/api/timetable/versions/${ecDraft.version_id}/submit`);
++  assert.equal(ecSubmit.status, 409);
++  assert.equal(ecSubmit.body.error.code, 'ROOM_CONFLICT_OTHER_DEPARTMENT');
++  // The message names the shared room and time only, never the other department's teacher or subject.
++  const text = JSON.stringify(ecSubmit.body);
++  assert.ok(!text.includes('CS501') && !text.includes('CS Teacher Alpha') && !text.includes('CS Department'), text);
++
++  // Validation of the EC draft reports the room conflict.
++  const v = (await w.ec.coord.get(`/api/timetable/versions/${ecDraft.version_id}/validation`)).body.data;
++  assert.ok(v.violations.some((x: any) => x.rule === 'H2' && /another department/.test(x.message)), JSON.stringify(v.violations));
++
++  // A coordinator still cannot read the other department's sessions.
++  const peek = await sessionsOf(w.ec.coord, csDraft.version_id);
++  assert.equal(peek.length, 0);
++
++  // Even if an EC version reached the administrator by another path, publication refuses it.
++  await w.admin.post(`/api/timetable/versions/${csDraft.version_id}/review`, { decision: 'APPROVE' });
++  await w.admin.post(`/api/timetable/versions/${csDraft.version_id}/publish`, { effective_from: '2026-07-01' });
++  await w.store.transaction(tx => tx.update('timetable_versions', ecDraft.version_id, { status: 'APPROVED' }));
++  const pub = await w.admin.post(`/api/timetable/versions/${ecDraft.version_id}/publish`, { effective_from: '2026-07-01' });
++  assert.equal(pub.status, 409);
++  assert.equal(pub.body.error.code, 'INVALID_TIMETABLE');
++});
++
++test('shared room: approving a submitted version re-checks other departments', async () => {
++  const w = await twoDepartments({ sharedRooms: 1, label: 'shared4' });
++  const csDraft = await saveDraft(w.cs.coord, w.term.id);
++  const ecDraft = await saveDraft(w.ec.coord, w.term.id);
++  // Simulate two submissions that both passed before the other existed (e.g. data from an older build).
++  await w.store.transaction(async tx => {
++    await tx.update('timetable_versions', csDraft.version_id, { status: 'SUBMITTED' });
++    await tx.update('timetable_versions', ecDraft.version_id, { status: 'SUBMITTED' });
++  });
++  const first = await w.admin.post(`/api/timetable/versions/${csDraft.version_id}/review`, { decision: 'APPROVE' });
++  assert.equal(first.status, 409, 'the conflicting submission of the other department blocks approval');
++  assert.equal(first.body.error.code, 'ROOM_CONFLICT_OTHER_DEPARTMENT');
++  // Returning one of them clears the conflict for the other.
++  const ret = await w.admin.post(`/api/timetable/versions/${ecDraft.version_id}/review`, { decision: 'RETURN', remarks: 'Room clash with another department' });
++  assert.equal(ret.status, 200);
++  const again = await w.admin.post(`/api/timetable/versions/${csDraft.version_id}/review`, { decision: 'APPROVE' });
++  assert.equal(again.status, 200);
++});
++
++test('department-owned rooms are unaffected by another department\'s bookings', async () => {
++  const w = await twoDepartments({ sharedRooms: 1, label: 'shared5' });
++  const csDraft = await saveDraft(w.cs.coord, w.term.id);
++  await publishVersion(w, w.cs.coord, csDraft.version_id);
++  // EC gets its own room; it then uses only its own rooms (existing rule) and is placed fully.
++  const rt = (await w.admin.get('/api/rooms/room-types')).body.data[0];
++  const own = (await w.admin.post('/api/rooms/rooms', { room_code: 'EC201', room_type_id: rt.id, capacity: 70, owner_dept_id: w.ec.dept.id })).body.data;
++  await w.admin.put(`/api/rooms/rooms/${own.id}/availability`, { term_id: w.term.id, windows: [{ day_name: 'MON', start_time: '08:00', end_time: '11:00', status: 'AVAILABLE' }] });
++  const ec = (await w.ec.coord.post(`/api/timetable/terms/${w.term.id}/generate`, { save: false })).body.data;
++  assert.equal(ec.placed, 3);
++  assert.ok(ec.sessions.every((s: any) => s.room_id === own.id));
++});
+diff -ruN a/backend/tests/support/twoDepartments.ts b/backend/tests/support/twoDepartments.ts
+--- a/backend/tests/support/twoDepartments.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/backend/tests/support/twoDepartments.ts	2026-11-15 09:08:44.789914042 +0000
+@@ -0,0 +1,78 @@
++import { freshApp, signIn, ADMIN_PASSWORD, Client } from '../helpers.js';
++
++/**
++ * Two departments (CS and EC) in one ODD term. Neither department owns a room, so both schedule into the
++ * same shared rooms (owner_dept = null). Each department has one division, one subject with three
++ * one-hour theory sessions, one teacher and a coordinator. The day is MON 08:00-11:00 (three periods),
++ * so with one shared room the two departments cannot both be placed.
++ */
++export interface Dept {
++  dept: any; sem: any; section: any; subject: any; teacher: any; coord: Client; coordUser: any;
++}
++
++export async function twoDepartments(options: { sharedRooms?: number; label?: string } = {}) {
++  const app = await freshApp(options.label ?? 'xdept');
++  const admin = await signIn(app.base, 'admin', ADMIN_PASSWORD);
++  const year = (await admin.post('/api/academic/years', { label: '2026-27', start_date: '2026-07-01', end_date: '2027-06-30' })).body.data;
++  const term = (await admin.post('/api/academic/terms', { year_id: year.id, parity: 'ODD', start_date: '2026-07-01', end_date: '2026-12-31' })).body.data;
++  const rtC = (await admin.post('/api/rooms/room-types', { type_code: 'CLASSROOM', type_name: 'Classroom' })).body.data;
++  const desig = (await admin.post('/api/faculty/designations', { code: 'ASST_PROF', name: 'Assistant Professor' })).body.data;
++  const rooms: any[] = [];
++  for (let i = 0; i < (options.sharedRooms ?? 1); i++) {
++    const room = (await admin.post('/api/rooms/rooms', { room_code: `SH${101 + i}`, room_type_id: rtC.id, capacity: 70 })).body.data;
++    await admin.put(`/api/rooms/rooms/${room.id}/availability`, { term_id: term.id, windows: [{ day_name: 'MON', start_time: '08:00', end_time: '11:00', status: 'AVAILABLE' }] });
++    rooms.push(room);
++  }
++
++  async function department(code: string, subjectCode: string, teacherName: string): Promise<Dept> {
++    const dept = (await admin.post('/api/academic/departments', { code, name: `${code} Department` })).body.data;
++    const prog = (await admin.post('/api/academic/programs', { dept_id: dept.id, program_code: `BE-${code}`, program_name: `BE ${code}` })).body.data;
++    const sch = (await admin.post('/api/academic/schemes', { program_id: prog.id, scheme_code: `${code}24`, effective_from: '2024-07-01', notation: 'CREDIT_UNITS' })).body.data;
++    const sem = (await admin.post('/api/academic/semesters', { scheme_id: sch.id, semester_no: 5 })).body.data;
++    await admin.post('/api/academic/term-semesters', { term_id: term.id, semester_id: sem.id });
++    await admin.put(`/api/academic/departments/${dept.id}/time-policy`, {
++      day_start: '08:00', latest_end: '11:00', period_minutes: 60, working_days: ['MON'], unavailable_windows: [],
++    });
++    await admin.post(`/api/academic/departments/${dept.id}/terms/${term.id}/slots/generate`);
++    const section = (await admin.post('/api/academic/sections', { term_id: term.id, semester_id: sem.id, section_name: 'A', strength: 50 })).body.data;
++    const subject = (await admin.post('/api/curriculum/subjects', { dept_id: dept.id, course_code: subjectCode, course_name: `${code} Subject` })).body.data;
++    const line = (await admin.post('/api/curriculum/lines', { semester_id: sem.id, subject_id: subject.id })).body.data;
++    const theory = (await admin.post('/api/curriculum/components', { curriculum_line_id: line.id, component_type: 'THEORY', weekly_hours: 3, session_minutes: 60, batch_mode: 'NONE' })).body.data.component;
++    await admin.patch(`/api/curriculum/lines/${line.id}`, { verification: 'VERIFIED' });
++    const off = (await admin.post('/api/curriculum/offerings', { term_id: term.id, component_id: theory.id })).body.data;
++    const aud = (await admin.post('/api/curriculum/audiences', { offering_id: off.id, section_id: section.id })).body.data;
++    const teacher = (await admin.post('/api/faculty/profiles', { dept_id: dept.id, name: teacherName, designation_id: desig.id })).body.data;
++    const assigned = await admin.post('/api/allocation/assignments', { audience_id: aud.id, faculty_id: teacher.id, override_reason: 'Assigned for this test' });
++    if (assigned.status !== 200) throw new Error(`assignment failed: ${JSON.stringify(assigned.body)}`);
++    const coordUser = (await admin.post('/api/admin/users', { username: `coord.${code.toLowerCase()}`, display_name: `${code} Coordinator`, role: 'COORDINATOR', department_id: dept.id })).body.data;
++    const coord = await signIn(app.base, `coord.${code.toLowerCase()}`, coordUser.temporaryPassword);
++    const fin = await coord.post(`/api/allocation/terms/${term.id}/finalize`);
++    if (fin.status !== 200) throw new Error(`finalize failed: ${JSON.stringify(fin.body)}`);
++    return { dept, sem, section, subject, teacher, coord, coordUser };
++  }
++
++  const cs = await department('CS', 'CS501', 'CS Teacher Alpha');
++  const ec = await department('EC', 'EC501', 'EC Teacher Beta');
++  return { ...app, admin, year, term, rooms, cs, ec };
++}
++
++/** Generates and saves a draft for a department; returns the saved result. */
++export async function saveDraft(coord: Client, termId: number) {
++  const r = await coord.post(`/api/timetable/terms/${termId}/generate`, { save: true });
++  if (r.status !== 200) throw new Error(`generate failed: ${JSON.stringify(r.body)}`);
++  return r.body.data;
++}
++
++/** Submit, approve and publish a version from the term start. */
++export async function publishVersion(world: { admin: Client; term: any }, coord: Client, versionId: number) {
++  const s = await coord.post(`/api/timetable/versions/${versionId}/submit`);
++  if (s.status !== 200) throw new Error(`submit failed: ${JSON.stringify(s.body)}`);
++  const a = await world.admin.post(`/api/timetable/versions/${versionId}/review`, { decision: 'APPROVE' });
++  if (a.status !== 200) throw new Error(`approve failed: ${JSON.stringify(a.body)}`);
++  const p = await world.admin.post(`/api/timetable/versions/${versionId}/publish`, { effective_from: '2026-07-01' });
++  if (p.status !== 200) throw new Error(`publish failed: ${JSON.stringify(p.body)}`);
++  return p.body.data;
++}
++
++export const overlaps = (a: { day_name: string; start_time: string; end_time: string }, b: { day_name: string; start_time: string; end_time: string }) =>
++  a.day_name === b.day_name && a.start_time < b.end_time && b.start_time < a.end_time;

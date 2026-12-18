@@ -1,0 +1,52 @@
+{
+  "format": 1,
+  "table": "sessions",
+  "seq": 4,
+  "rows": {
+    "2": {
+      "token_hash": "4495fbca9237c4a661391ca124f82f325b7e3ad89ecb1f4e59221de6718e9165",
+      "user_id": 1,
+      "expires_at": "2026-11-24T11:47:53.147Z",
+      "absolute_until": "2026-11-24T21:44:23.330Z",
+      "year_id": 1,
+      "term_id": 1,
+      "department_id": 2,
+      "semester_id": null,
+      "section_id": null,
+      "id": 2,
+      "version": 91,
+      "created_at": "2026-11-24T09:44:23.387Z",
+      "updated_at": "2026-11-24T09:47:53.161Z"
+    },
+    "3": {
+      "token_hash": "ecb9ce7384ffe61b81e60500187eeacc3bf8da6f152d243e5ad12ad39f722027",
+      "user_id": 1,
+      "expires_at": "2026-11-24T16:35:26.039Z",
+      "absolute_until": "2026-11-25T02:34:17.130Z",
+      "year_id": 1,
+      "term_id": 1,
+      "department_id": 2,
+      "semester_id": null,
+      "section_id": null,
+      "id": 3,
+      "version": 6,
+      "created_at": "2026-11-24T14:34:17.181Z",
+      "updated_at": "2026-11-24T14:35:26.051Z"
+    },
+    "4": {
+      "token_hash": "270f020c35609ec536dac488b04ebb5fb94c34233e623e4233eaae890d8d3b4d",
+      "user_id": 1,
+      "expires_at": "2026-11-24T17:06:22.965Z",
+      "absolute_until": "2026-11-25T02:41:37.145Z",
+      "year_id": 1,
+      "term_id": 1,
+      "department_id": 2,
+      "semester_id": null,
+      "section_id": null,
+      "id": 4,
+      "version": 7,
+      "created_at": "2026-11-24T14:41:37.218Z",
+      "updated_at": "2026-11-24T15:06:22.988Z"
+    }
+  }
+}

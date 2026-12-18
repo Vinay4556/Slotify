@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "table": "academic_years",
+  "seq": 1,
+  "rows": {
+    "1": {
+      "label": "2026-27",
+      "start_date": "2026-09-15",
+      "end_date": "2026-12-29",
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-24T06:56:27.301Z",
+      "updated_at": "2026-11-24T06:56:27.301Z"
+    }
+  }
+}

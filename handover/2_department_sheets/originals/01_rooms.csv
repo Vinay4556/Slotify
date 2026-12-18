@@ -1,0 +1,12 @@
+﻿room_code,room_name,room_type,capacity,location,owner_dept,equipment,practical_approved
+MB104,Classroom MB104,Classroom,65,Main Block,CS,Projector; Whiteboard,no
+MB105,Classroom MB105,Classroom,65,Main Block,CS,Projector; Whiteboard,no
+MB106,Classroom MB106,Classroom,65,Main Block,CS,Projector; Whiteboard,no
+MB107,Classroom MB107,Classroom,65,Main Block,CS,Projector; Whiteboard,no
+MB204,Classroom MB204,Classroom,65,Main Block,CS,Projector; Whiteboard,no
+MB205,Classroom MB205,Classroom,65,Main Block,CS,Projector; Whiteboard,no
+MB206,Classroom MB206,Classroom,65,Main Block,CS,Projector; Whiteboard,no
+MB207,Classroom MB207,Classroom,65,Main Block,CS,Projector; Whiteboard,no
+LAB1,Computer Laboratory 1,Laboratory,60,Main Block,CS,Computers; Projector,yes
+LAB2,Computer Laboratory 2,Laboratory,60,Main Block,CS,Computers; Projector,yes
+LAB3,Computer Laboratory 3,Laboratory,60,Main Block,CS,Computers; Projector,yes

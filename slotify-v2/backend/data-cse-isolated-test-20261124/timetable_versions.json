@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "table": "timetable_versions",
+  "seq": 1,
+  "rows": {
+    "1": {
+      "term_id": 1,
+      "dept_id": 1,
+      "version_no": 1,
+      "status": "PUBLISHED",
+      "created_by": 507,
+      "steps_used": 481,
+      "budget_reached": false,
+      "placed_count": 240,
+      "unplaced_count": 0,
+      "quality": {
+        "q1_violations": 18,
+        "q2_violations": 1,
+        "penalty": 3180
+      },
+      "submitted_by": 507,
+      "approved_by": 1,
+      "published_by": 1,
+      "published_at": "2026-11-24T10:51:56.544Z",
+      "effective_from": "2026-11-24",
+      "review_remarks": null,
+      "cancelled_count": null,
+      "parent_id": null,
+      "edit_log": null,
+      "id": 1,
+      "version": 4,
+      "created_at": "2026-11-24T10:17:57.501Z",
+      "updated_at": "2026-11-24T10:51:56.551Z"
+    }
+  }
+}

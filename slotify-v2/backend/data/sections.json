@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "table": "sections",
+  "seq": 12,
+  "rows": {
+    "1": {
+      "term_id": 1,
+      "semester_id": 1,
+      "section_name": "A",
+      "division_category_id": 1,
+      "strength": 4,
+      "is_active": true,
+      "id": 1,
+      "version": 2,
+      "created_at": "2026-11-24T15:22:18.627Z",
+      "updated_at": "2026-11-24T15:32:30.807Z"
+    },
+    "2": {
+      "term_id": 1,
+      "semester_id": 1,
+      "section_name": "B",
+      "division_category_id": 1,
+      "strength": 4,
+      "is_active": true,
+      "id": 2,
+      "version": 2,
+      "created_at": "2026-11-24T15:22:18.659Z",
+      "updated_at": "2026-11-24T15:32:30.909Z"
+    },
+    "3": {
+      "term_id": 1,
+      "semester_id": 1,
+      "section_name": "C",
+      "division_category_id": 1,
+      "strength": 4,
+      "is_active": true,
+      "id": 3,
+      "version": 2,
+      "created_at": "2026-11-24T15:22:18.688Z",
+      "updated_at": "2026-11-24T15:32:31.013Z"
+    },
+    "4": {
+      "term_id": 1,
+      "semester_id": 1,
+      "section_name": "D",
+      "division_category_id": 1,
+      "strength": 4,
+      "is_active": true,
+      "id": 4,
+      "version": 2,
+      "created_at": "2026-11-24T15:22:18.723Z",
+      "updated_at": "2026-11-24T15:32:31.116Z"
+    },
+    "5": {
+      "term_id": 1,
+      "semester_id": 2,
+      "section_name": "A",
+      "division_category_id": 1,
+      "strength": 4,
+      "is_active": true,
+      "id": 5,
+      "version": 2,
+      "created_at": "2026-11-24T15:22:18.758Z",
+      "updated_at": "2026-11-24T15:32:30.840Z"
+    },
+    "6": {
+      "term_id": 1,
+      "semester_id": 2,
+      "section_name": "B",
+      "division_category_id": 1,
+      "strength": 4,
+      "is_active": true,
+      "id": 6,
+      "version": 2,
+      "created_at": "2026-11-24T15:22:18.797Z",
+      "updated_at": "2026-11-24T15:32:30.941Z"
+    },
+    "7": {
+      "term_id": 1,
+      "semester_id": 2,
+      "section_name": "C",
+      "division_category_id": 1,
+      "strength": 4,
+      "is_active": true,
+      "id": 7,
+      "version": 2,
+      "created_at": "2026-11-24T15:22:18.828Z",
+      "updated_at": "2026-11-24T15:32:31.045Z"
+    },
+    "8": {
+      "term_id": 1,
+      "semester_id": 2,
+      "section_name": "D",
+      "division_category_id": 1,
+      "strength": 4,
+      "is_active": true,
+      "id": 8,
+      "version": 2,
+      "created_at": "2026-11-24T15:22:18.860Z",
+      "updated_at": "2026-11-24T15:32:31.151Z"
+    },
+    "9": {
+      "term_id": 1,
+      "semester_id": 3,
+      "section_name": "A",
+      "division_category_id": 1,
+      "strength": 4,
+      "is_active": true,
+      "id": 9,
+      "version": 2,
+      "created_at": "2026-11-24T15:22:18.893Z",
+      "updated_at": "2026-11-24T15:32:30.872Z"
+    },
+    "10": {
+      "term_id": 1,
+      "semester_id": 3,
+      "section_name": "B",
+      "division_category_id": 1,
+      "strength": 4,
+      "is_active": true,
+      "id": 10,
+      "version": 2,
+      "created_at": "2026-11-24T15:22:18.927Z",
+      "updated_at": "2026-11-24T15:32:30.982Z"
+    },
+    "11": {
+      "term_id": 1,
+      "semester_id": 3,
+      "section_name": "C",
+      "division_category_id": 1,
+      "strength": 4,
+      "is_active": true,
+      "id": 11,
+      "version": 2,
+      "created_at": "2026-11-24T15:22:18.965Z",
+      "updated_at": "2026-11-24T15:32:31.079Z"
+    },
+    "12": {
+      "term_id": 1,
+      "semester_id": 3,
+      "section_name": "D",
+      "division_category_id": 1,
+      "strength": 4,
+      "is_active": true,
+      "id": 12,
+      "version": 2,
+      "created_at": "2026-11-24T15:22:19.001Z",
+      "updated_at": "2026-11-24T15:32:31.181Z"
+    }
+  }
+}

@@ -1,0 +1,830 @@
+// Slotify PostgreSQL schema (generated from the live database). Paste into https://dbdiagram.io
+
+Table "academic_years" {
+  "id" integer [pk]
+  "label" varchar(20) [unique, not null]
+  "start_date" date [not null]
+  "end_date" date [not null]
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "allocation_previews" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "department_id" integer [not null]
+  "created_by" integer [not null]
+  "status" text [not null]
+  "semester_ids" jsonb [not null]
+  "search_budget" integer [not null]
+  "optimizer_status" text [not null]
+  "optimal" boolean [not null]
+  "input_fingerprint" varchar(64) [not null]
+  "result_hash" varchar(64) [not null]
+  "settings" jsonb [not null]
+  "result" jsonb [not null]
+  "applied_by" integer
+  "applied_at" varchar(40)
+  "applied_assignment_ids" jsonb
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "audit_log" {
+  "id" integer [pk]
+  "actor_id" integer
+  "action" varchar(80) [not null]
+  "table_name" varchar(60) [not null]
+  "record_id" varchar(60) [not null]
+  "summary" jsonb
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "batches" {
+  "id" integer [pk]
+  "section_id" integer [not null]
+  "batch_name" varchar(20) [not null]
+  "strength" integer
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "course_offerings" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "component_id" integer [not null]
+  "status" text [not null]
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "curriculum_lines" {
+  "id" integer [pk]
+  "semester_id" integer [not null]
+  "subject_id" integer [not null]
+  "course_code" varchar(30) [not null]
+  "course_name" varchar(200) [not null]
+  "category" varchar(30)
+  "credits" numeric
+  "serial_no" integer
+  "elective_group" varchar(30)
+  "printed_structure" varchar(120)
+  "verification" text [not null]
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "curriculum_schemes" {
+  "id" integer [pk]
+  "program_id" integer [not null]
+  "scheme_code" varchar(30) [not null]
+  "effective_from" date [not null]
+  "effective_to" date
+  "is_active" boolean
+  "notation" text
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "department_term_scheduling_policies" {
+  "dept_id" integer [pk]
+  "day_start" time [not null]
+  "latest_end" time [not null]
+  "period_minutes" integer [not null]
+  "working_days" jsonb [not null]
+  "unavailable_windows" jsonb [not null]
+  "morning_break_start" time
+  "lunch_start" time
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "departments" {
+  "id" integer [pk]
+  "code" varchar(20) [unique, not null]
+  "name" varchar(150) [not null]
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "designations" {
+  "id" integer [pk]
+  "code" varchar(30) [unique, not null]
+  "name" varchar(80) [not null]
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "division_categories" {
+  "id" integer [pk]
+  "category_code" varchar(30) [unique, not null]
+  "category_name" varchar(80) [not null]
+  "allotment_note_label" varchar(60)
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "duty_types" {
+  "id" integer [pk]
+  "code" varchar(40) [unique, not null]
+  "name" varchar(120) [not null]
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "elective_assignments" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "semester_id" integer [not null]
+  "elective_group" varchar(30) [not null]
+  "student_id" integer [not null]
+  "option_id" integer [not null]
+  "submitted_at" varchar(40) [not null]
+  "batch_id" integer
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "elective_options" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "semester_id" integer [not null]
+  "elective_group" varchar(30) [not null]
+  "subject_id" integer [not null]
+  "seats" integer
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "faculty_assignments" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "audience_id" integer [not null]
+  "faculty_id" integer [not null]
+  "role" text [not null]
+  "weekly_hours" numeric [not null]
+  "source" text [not null]
+  "override_reason" varchar(255)
+  "subject_limit_override_reason" varchar(255)
+  "status" text [not null]
+  "effective_from" date
+  "effective_to" date
+  "replaces_id" integer
+  "change_reason" varchar(255)
+  "allocation_preview_id" integer
+  "is_locked" boolean
+  "locked_by" integer
+  "locked_at" varchar(40)
+  "lock_reason" varchar(255)
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "faculty_availability" {
+  "id" integer [pk]
+  "faculty_id" integer [not null]
+  "term_id" integer [not null]
+  "day_name" text [not null]
+  "start_time" time [not null]
+  "end_time" time [not null]
+  "status" text [not null]
+  "source" text [not null]
+  "reason" varchar(255)
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "faculty_duties" {
+  "id" integer [pk]
+  "faculty_id" integer [not null]
+  "year_id" integer [not null]
+  "duty_type_id" integer [not null]
+  "weekly_hours" numeric [not null]
+  "note" varchar(255)
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "faculty_engagements" {
+  "id" integer [pk]
+  "faculty_id" integer [not null]
+  "min_weekly_hours" numeric
+  "max_weekly_hours" numeric
+  "max_teaching_days" integer
+  "morning_until" time
+  "effective_from" date
+  "effective_to" date
+  "reason" varchar(255)
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "faculty_form_periods" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "dept_id" integer [not null]
+  "status" text [not null]
+  "opened_by" integer
+  "opened_at" varchar(40)
+  "closed_by" integer
+  "closed_at" varchar(40)
+  "note" varchar(500)
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "faculty_preference_submissions" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "faculty_id" integer [not null]
+  "revision" integer [not null]
+  "status" text [not null]
+  "picks" jsonb [not null]
+  "submitted_at" varchar(40)
+  "reviewed_at" varchar(40)
+  "reviewed_by" integer
+  "feedback" varchar(500)
+  "form_version" integer
+  "future_picks" jsonb
+  "confirmed_capability" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "faculty_preferences" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "faculty_id" integer [not null]
+  "rank" integer [not null]
+  "subject_id" integer [not null]
+  "semester_id" integer [not null]
+  "status" text [not null]
+  "remarks" varchar(500)
+  "submitted_at" varchar(40) [not null]
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "faculty_profiles" {
+  "id" integer [pk]
+  "dept_id" integer [not null]
+  "name" varchar(120) [not null]
+  "short_name" varchar(60)
+  "staff_code" varchar(40) [unique]
+  "email" varchar(254) [unique]
+  "designation_id" integer
+  "teaching_role" text
+  "user_id" integer [unique]
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "faculty_service_periods" {
+  "id" integer [pk]
+  "faculty_id" integer [not null]
+  "status" text [not null]
+  "effective_from" date [not null]
+  "effective_to" date
+  "reason" varchar(255)
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "faculty_subject_eligibility" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "dept_id" integer [not null]
+  "faculty_id" integer [not null]
+  "subject_id" integer [not null]
+  "semester_id" integer [not null]
+  "status" text [not null]
+  "source" text [not null]
+  "submission_id" integer
+  "submission_revision" integer
+  "reviewed_by" integer
+  "reviewed_at" varchar(40)
+  "remarks" varchar(500)
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "import_batches" {
+  "id" integer [pk]
+  "kind" text [not null]
+  "dept_id" integer
+  "term_id" integer
+  "semester_id" integer
+  "printed_notation" text
+  "filename" varchar(200) [not null]
+  "uploaded_by" integer [not null]
+  "content_sha256" varchar(64) [not null]
+  "status" text [not null]
+  "sheet_name" varchar(120) [not null]
+  "headers" jsonb [not null]
+  "rows" jsonb [not null]
+  "mapping" jsonb [not null]
+  "preview" jsonb [not null]
+  "applied_at" varchar(40)
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "import_mappings" {
+  "id" integer [pk]
+  "kind" text [not null]
+  "dept_id" integer
+  "signature" varchar(500) [not null]
+  "mapping" jsonb [not null]
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "notifications" {
+  "id" integer [pk]
+  "user_id" integer [not null]
+  "kind" varchar(60) [not null]
+  "message" varchar(500) [not null]
+  "read" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "offering_audiences" {
+  "id" integer [pk]
+  "offering_id" integer [not null]
+  "section_id" integer [not null]
+  "batch_id" integer
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "permission_catalogue" {
+  "id" integer [pk]
+  "permission" varchar(80) [unique, not null]
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "programs" {
+  "id" integer [pk]
+  "dept_id" integer [not null]
+  "program_code" varchar(30) [not null]
+  "program_name" varchar(150) [not null]
+  "degree_label" varchar(20)
+  "course_level" varchar(10)
+  "is_active" boolean
+  "max_semesters" integer
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "reference_timetable_imports" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "dept_id" integer [not null]
+  "title" varchar(160) [not null]
+  "source_filename" varchar(200) [not null]
+  "entry_count" integer [not null]
+  "entries" jsonb [not null]
+  "created_by" integer [not null]
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "role_permissions" {
+  "id" integer [pk]
+  "role" text [not null]
+  "permission" varchar(80) [not null]
+  "granted" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "room_availability" {
+  "id" integer [pk]
+  "room_id" integer [not null]
+  "term_id" integer [not null]
+  "day_name" text [not null]
+  "start_time" time [not null]
+  "end_time" time [not null]
+  "status" text [not null]
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "room_service_periods" {
+  "id" integer [pk]
+  "room_id" integer [not null]
+  "status" text [not null]
+  "effective_from" date [not null]
+  "effective_to" date
+  "reason" varchar(255) [not null]
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "room_types" {
+  "id" integer [pk]
+  "type_code" varchar(30) [unique, not null]
+  "type_name" varchar(80) [not null]
+  "supports_practical" boolean
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "rooms" {
+  "id" integer [pk]
+  "room_code" varchar(30) [unique, not null]
+  "room_name" varchar(120)
+  "room_type_id" integer [not null]
+  "capacity" integer
+  "batch_capacity" integer
+  "equipment" jsonb
+  "location" varchar(150)
+  "owner_dept_id" integer
+  "practical_approved" boolean
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "section_room_assignments" {
+  "id" integer [pk]
+  "section_id" integer [not null]
+  "room_id" integer [not null]
+  "purpose" text [not null]
+  "effective_from" date
+  "effective_to" date
+  "reason" varchar(255)
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "sections" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "semester_id" integer [not null]
+  "section_name" varchar(20) [not null]
+  "division_category_id" integer
+  "strength" integer
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "semesters" {
+  "id" integer [pk]
+  "scheme_id" integer [not null]
+  "semester_no" integer [not null]
+  "parity" text
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "sessions" {
+  "id" integer [pk]
+  "token_hash" varchar(128) [unique, not null]
+  "user_id" integer [not null]
+  "expires_at" varchar(40) [not null]
+  "absolute_until" varchar(40) [not null]
+  "year_id" integer
+  "term_id" integer
+  "department_id" integer
+  "semester_id" integer
+  "section_id" integer
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "student_profiles" {
+  "id" integer [pk]
+  "dept_id" integer [not null]
+  "roll_no" varchar(40) [unique, not null]
+  "name" varchar(120) [not null]
+  "semester_id" integer
+  "section_id" integer
+  "user_id" integer [unique]
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "subject_components" {
+  "id" integer [pk]
+  "curriculum_line_id" integer [not null]
+  "component_type" text [not null]
+  "weekly_hours" numeric [not null]
+  "session_minutes" integer [not null]
+  "must_be_consecutive" boolean
+  "required_room_type_id" integer
+  "batch_mode" text [not null]
+  "batches_per_division" integer
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "subjects" {
+  "id" integer [pk]
+  "dept_id" integer [not null]
+  "course_code" varchar(30) [not null]
+  "course_name" varchar(200) [not null]
+  "short_name" varchar(30)
+  "category" varchar(30)
+  "credits" numeric
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "term_preference_rules" {
+  "term_id" integer [pk]
+  "max_faculty_per_subject" integer [not null]
+  "max_picks_per_faculty" integer [not null]
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "term_program_semesters" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "semester_id" integer [not null]
+  "planned_division_count" integer
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "terms" {
+  "id" integer [pk]
+  "year_id" integer [not null]
+  "parity" text [not null]
+  "start_date" date [not null]
+  "end_date" date [not null]
+  "is_active" boolean
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "time_slots" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "start_time" time [not null]
+  "end_time" time [not null]
+  "slot_type" text [not null]
+  "dept_id" integer
+  "day_name" text
+  "label" varchar(40)
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "timetable_sessions" {
+  "id" integer [pk]
+  "version_id" integer [not null]
+  "term_id" integer [not null]
+  "session_key" varchar(120) [not null]
+  "section_id" integer [not null]
+  "batch_id" integer
+  "subject_id" integer [not null]
+  "component" text [not null]
+  "faculty_id" integer [not null]
+  "day_name" text [not null]
+  "start_time" time [not null]
+  "end_time" time [not null]
+  "room_id" integer [not null]
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "timetable_versions" {
+  "id" integer [pk]
+  "term_id" integer [not null]
+  "dept_id" integer
+  "version_no" integer [not null]
+  "status" text [not null]
+  "created_by" integer [not null]
+  "submitted_by" integer
+  "approved_by" integer
+  "published_by" integer
+  "published_at" varchar(40)
+  "effective_from" date
+  "publish_override_reason" varchar(500)
+  "publish_override_count" integer
+  "publish_override_rules" jsonb
+  "review_remarks" varchar(500)
+  "steps_used" integer [not null]
+  "budget_reached" boolean [not null]
+  "placed_count" integer [not null]
+  "unplaced_count" integer [not null]
+  "cancelled_count" integer
+  "quality" jsonb [not null]
+  "parent_id" integer
+  "edit_log" jsonb
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "users" {
+  "id" integer [pk]
+  "username" varchar(254) [unique, not null]
+  "display_name" varchar(120) [not null]
+  "role" text [not null]
+  "password_hash" text
+  "must_change_password" boolean
+  "is_active" boolean
+  "department_id" integer
+  "failed_logins" integer
+  "locked_until" varchar(40)
+  "last_login_at" varchar(40)
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Table "workload_rules" {
+  "id" integer [pk]
+  "designation_id" integer [not null]
+  "year_id" integer [not null]
+  "max_weekly_hours" numeric
+  "tolerance_hours" numeric
+  "status" text [not null]
+  "version" integer [not null]
+  "created_at" timestamptz
+  "updated_at" timestamptz
+}
+
+Ref: users.department_id > departments.id
+Ref: terms.year_id > academic_years.id
+Ref: programs.dept_id > departments.id
+Ref: department_term_scheduling_policies.dept_id > departments.id
+Ref: rooms.room_type_id > room_types.id
+Ref: rooms.owner_dept_id > departments.id
+Ref: import_mappings.dept_id > departments.id
+Ref: workload_rules.designation_id > designations.id
+Ref: workload_rules.year_id > academic_years.id
+Ref: subjects.dept_id > departments.id
+Ref: time_slots.term_id > terms.id
+Ref: time_slots.dept_id > departments.id
+Ref: curriculum_schemes.program_id > programs.id
+Ref: room_availability.room_id > rooms.id
+Ref: room_availability.term_id > terms.id
+Ref: room_service_periods.room_id > rooms.id
+Ref: faculty_profiles.dept_id > departments.id
+Ref: faculty_profiles.designation_id > designations.id
+Ref: faculty_profiles.user_id > users.id
+Ref: term_preference_rules.term_id > terms.id
+Ref: faculty_form_periods.term_id > terms.id
+Ref: faculty_form_periods.dept_id > departments.id
+Ref: faculty_form_periods.opened_by > users.id
+Ref: faculty_form_periods.closed_by > users.id
+Ref: allocation_previews.term_id > terms.id
+Ref: allocation_previews.department_id > departments.id
+Ref: allocation_previews.created_by > users.id
+Ref: allocation_previews.applied_by > users.id
+Ref: notifications.user_id > users.id
+Ref: timetable_versions.term_id > terms.id
+Ref: timetable_versions.dept_id > departments.id
+Ref: timetable_versions.created_by > users.id
+Ref: timetable_versions.submitted_by > users.id
+Ref: timetable_versions.approved_by > users.id
+Ref: timetable_versions.published_by > users.id
+Ref: timetable_versions.parent_id > timetable_versions.id
+Ref: reference_timetable_imports.term_id > terms.id
+Ref: reference_timetable_imports.dept_id > departments.id
+Ref: reference_timetable_imports.created_by > users.id
+Ref: audit_log.actor_id > users.id
+Ref: semesters.scheme_id > curriculum_schemes.id
+Ref: faculty_service_periods.faculty_id > faculty_profiles.id
+Ref: faculty_engagements.faculty_id > faculty_profiles.id
+Ref: faculty_duties.faculty_id > faculty_profiles.id
+Ref: faculty_duties.year_id > academic_years.id
+Ref: faculty_duties.duty_type_id > duty_types.id
+Ref: faculty_availability.faculty_id > faculty_profiles.id
+Ref: faculty_availability.term_id > terms.id
+Ref: faculty_preference_submissions.term_id > terms.id
+Ref: faculty_preference_submissions.faculty_id > faculty_profiles.id
+Ref: faculty_preference_submissions.reviewed_by > users.id
+Ref: term_program_semesters.term_id > terms.id
+Ref: term_program_semesters.semester_id > semesters.id
+Ref: sections.term_id > terms.id
+Ref: sections.semester_id > semesters.id
+Ref: sections.division_category_id > division_categories.id
+Ref: elective_options.term_id > terms.id
+Ref: import_batches.dept_id > departments.id
+Ref: import_batches.term_id > terms.id
+Ref: import_batches.semester_id > semesters.id
+Ref: import_batches.uploaded_by > users.id
+Ref: curriculum_lines.semester_id > semesters.id
+Ref: curriculum_lines.subject_id > subjects.id
+Ref: elective_options.semester_id > semesters.id
+Ref: elective_options.subject_id > subjects.id
+Ref: faculty_preferences.term_id > terms.id
+Ref: faculty_preferences.faculty_id > faculty_profiles.id
+Ref: faculty_preferences.subject_id > subjects.id
+Ref: faculty_preferences.semester_id > semesters.id
+Ref: faculty_subject_eligibility.term_id > terms.id
+Ref: faculty_subject_eligibility.dept_id > departments.id
+Ref: faculty_subject_eligibility.faculty_id > faculty_profiles.id
+Ref: faculty_subject_eligibility.subject_id > subjects.id
+Ref: faculty_subject_eligibility.semester_id > semesters.id
+Ref: faculty_subject_eligibility.submission_id > faculty_preference_submissions.id
+Ref: faculty_subject_eligibility.reviewed_by > users.id
+Ref: sessions.user_id > users.id
+Ref: sessions.year_id > academic_years.id
+Ref: sessions.term_id > terms.id
+Ref: sessions.department_id > departments.id
+Ref: sessions.semester_id > semesters.id
+Ref: sessions.section_id > sections.id
+Ref: batches.section_id > sections.id
+Ref: section_room_assignments.section_id > sections.id
+Ref: section_room_assignments.room_id > rooms.id
+Ref: subject_components.curriculum_line_id > curriculum_lines.id
+Ref: subject_components.required_room_type_id > room_types.id
+Ref: student_profiles.dept_id > departments.id
+Ref: student_profiles.semester_id > semesters.id
+Ref: student_profiles.section_id > sections.id
+Ref: student_profiles.user_id > users.id
+Ref: course_offerings.term_id > terms.id
+Ref: course_offerings.component_id > subject_components.id
+Ref: elective_assignments.term_id > terms.id
+Ref: elective_assignments.semester_id > semesters.id
+Ref: elective_assignments.student_id > student_profiles.id
+Ref: elective_assignments.option_id > elective_options.id
+Ref: elective_assignments.batch_id > import_batches.id
+Ref: timetable_sessions.version_id > timetable_versions.id
+Ref: timetable_sessions.term_id > terms.id
+Ref: timetable_sessions.section_id > sections.id
+Ref: timetable_sessions.batch_id > batches.id
+Ref: timetable_sessions.subject_id > subjects.id
+Ref: timetable_sessions.faculty_id > faculty_profiles.id
+Ref: timetable_sessions.room_id > rooms.id
+Ref: offering_audiences.offering_id > course_offerings.id
+Ref: offering_audiences.section_id > sections.id
+Ref: offering_audiences.batch_id > batches.id
+Ref: faculty_assignments.term_id > terms.id
+Ref: faculty_assignments.audience_id > offering_audiences.id
+Ref: faculty_assignments.faculty_id > faculty_profiles.id
+Ref: faculty_assignments.replaces_id > faculty_assignments.id
+Ref: faculty_assignments.allocation_preview_id > allocation_previews.id
+Ref: faculty_assignments.locked_by > users.id

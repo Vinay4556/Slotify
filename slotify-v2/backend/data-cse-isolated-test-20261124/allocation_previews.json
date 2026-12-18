@@ -1,0 +1,2560 @@
+{
+  "format": 1,
+  "table": "allocation_previews",
+  "seq": 1,
+  "rows": {
+    "1": {
+      "term_id": 1,
+      "department_id": 1,
+      "created_by": 1,
+      "status": "APPLIED",
+      "semester_ids": [
+        1,
+        2,
+        3
+      ],
+      "search_budget": 100000,
+      "optimizer_status": "BUDGET_EXHAUSTED",
+      "optimal": false,
+      "input_fingerprint": "1522bd85331fca3b9d81db79e0bf218d39864e2d3273555abf093308fb6ee0df",
+      "result_hash": "82ed0bf349a755399c2a6b04540ba39cec3566e35c8a4999e39584a17ee48d3d",
+      "settings": {
+        "department_id": 1,
+        "semester_ids": [
+          1,
+          2,
+          3
+        ],
+        "audience_ids": null,
+        "override_reason": null,
+        "search_budget": 100000
+      },
+      "result": {
+        "status": "BUDGET_EXHAUSTED",
+        "optimal": false,
+        "coverage_complete": true,
+        "nodes_visited": 100000,
+        "assignments": [
+          {
+            "requirement_id": 41,
+            "audience_id": 41,
+            "semester_id": 1,
+            "subject_id": 20,
+            "role": "LECTURER",
+            "faculty_id": 11,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 42,
+            "audience_id": 42,
+            "semester_id": 1,
+            "subject_id": 20,
+            "role": "LECTURER",
+            "faculty_id": 19,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 43,
+            "audience_id": 43,
+            "semester_id": 1,
+            "subject_id": 20,
+            "role": "LECTURER",
+            "faculty_id": 11,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 44,
+            "audience_id": 44,
+            "semester_id": 1,
+            "subject_id": 20,
+            "role": "LECTURER",
+            "faculty_id": 19,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 53,
+            "audience_id": 53,
+            "semester_id": 2,
+            "subject_id": 22,
+            "role": "LECTURER",
+            "faculty_id": 11,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 54,
+            "audience_id": 54,
+            "semester_id": 2,
+            "subject_id": 22,
+            "role": "LECTURER",
+            "faculty_id": 19,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 55,
+            "audience_id": 55,
+            "semester_id": 2,
+            "subject_id": 22,
+            "role": "LECTURER",
+            "faculty_id": 11,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 56,
+            "audience_id": 56,
+            "semester_id": 2,
+            "subject_id": 22,
+            "role": "LECTURER",
+            "faculty_id": 19,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 57,
+            "audience_id": 57,
+            "semester_id": 2,
+            "subject_id": 22,
+            "role": "LAB_LEAD",
+            "faculty_id": 11,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 58,
+            "audience_id": 58,
+            "semester_id": 2,
+            "subject_id": 22,
+            "role": "LAB_LEAD",
+            "faculty_id": 19,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 59,
+            "audience_id": 59,
+            "semester_id": 2,
+            "subject_id": 22,
+            "role": "LAB_LEAD",
+            "faculty_id": 11,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 60,
+            "audience_id": 60,
+            "semester_id": 2,
+            "subject_id": 22,
+            "role": "LAB_LEAD",
+            "faculty_id": 19,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 10,
+            "audience_id": 10,
+            "semester_id": 1,
+            "subject_id": 14,
+            "role": "LECTURER",
+            "faculty_id": 6,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 11,
+            "audience_id": 11,
+            "semester_id": 1,
+            "subject_id": 14,
+            "role": "LECTURER",
+            "faculty_id": 14,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 12,
+            "audience_id": 12,
+            "semester_id": 1,
+            "subject_id": 14,
+            "role": "LECTURER",
+            "faculty_id": 22,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 17,
+            "audience_id": 17,
+            "semester_id": 1,
+            "subject_id": 16,
+            "role": "LECTURER",
+            "faculty_id": 7,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 18,
+            "audience_id": 18,
+            "semester_id": 1,
+            "subject_id": 16,
+            "role": "LECTURER",
+            "faculty_id": 15,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 19,
+            "audience_id": 19,
+            "semester_id": 1,
+            "subject_id": 16,
+            "role": "LECTURER",
+            "faculty_id": 23,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 20,
+            "audience_id": 20,
+            "semester_id": 1,
+            "subject_id": 16,
+            "role": "LECTURER",
+            "faculty_id": 7,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 69,
+            "audience_id": 69,
+            "semester_id": 2,
+            "subject_id": 24,
+            "role": "LECTURER",
+            "faculty_id": 5,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 70,
+            "audience_id": 70,
+            "semester_id": 2,
+            "subject_id": 24,
+            "role": "LECTURER",
+            "faculty_id": 13,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 71,
+            "audience_id": 71,
+            "semester_id": 2,
+            "subject_id": 24,
+            "role": "LECTURER",
+            "faculty_id": 21,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 72,
+            "audience_id": 72,
+            "semester_id": 2,
+            "subject_id": 24,
+            "role": "LECTURER",
+            "faculty_id": 5,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 9,
+            "audience_id": 9,
+            "semester_id": 1,
+            "subject_id": 14,
+            "role": "LECTURER",
+            "faculty_id": 6,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 93,
+            "audience_id": 93,
+            "semester_id": 3,
+            "subject_id": 29,
+            "role": "LAB_LEAD",
+            "faculty_id": 9,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 94,
+            "audience_id": 94,
+            "semester_id": 3,
+            "subject_id": 29,
+            "role": "LAB_LEAD",
+            "faculty_id": 9,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 95,
+            "audience_id": 95,
+            "semester_id": 3,
+            "subject_id": 29,
+            "role": "LAB_LEAD",
+            "faculty_id": 15,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 96,
+            "audience_id": 96,
+            "semester_id": 3,
+            "subject_id": 29,
+            "role": "LAB_LEAD",
+            "faculty_id": 21,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 1,
+            "audience_id": 1,
+            "semester_id": 1,
+            "subject_id": 13,
+            "role": "LECTURER",
+            "faculty_id": 4,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 2,
+            "audience_id": 2,
+            "semester_id": 1,
+            "subject_id": 13,
+            "role": "LECTURER",
+            "faculty_id": 12,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 25,
+            "audience_id": 25,
+            "semester_id": 1,
+            "subject_id": 17,
+            "role": "LECTURER",
+            "faculty_id": 13,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 26,
+            "audience_id": 26,
+            "semester_id": 1,
+            "subject_id": 17,
+            "role": "LECTURER",
+            "faculty_id": 13,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 27,
+            "audience_id": 27,
+            "semester_id": 1,
+            "subject_id": 17,
+            "role": "LECTURER",
+            "faculty_id": 5,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 28,
+            "audience_id": 28,
+            "semester_id": 1,
+            "subject_id": 17,
+            "role": "LECTURER",
+            "faculty_id": 21,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 3,
+            "audience_id": 3,
+            "semester_id": 1,
+            "subject_id": 13,
+            "role": "LECTURER",
+            "faculty_id": 20,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 33,
+            "audience_id": 33,
+            "semester_id": 1,
+            "subject_id": 18,
+            "role": "LAB_LEAD",
+            "faculty_id": 2,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 34,
+            "audience_id": 34,
+            "semester_id": 1,
+            "subject_id": 18,
+            "role": "LAB_LEAD",
+            "faculty_id": 10,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 35,
+            "audience_id": 35,
+            "semester_id": 1,
+            "subject_id": 18,
+            "role": "LAB_LEAD",
+            "faculty_id": 18,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 36,
+            "audience_id": 36,
+            "semester_id": 1,
+            "subject_id": 18,
+            "role": "LAB_LEAD",
+            "faculty_id": 2,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 37,
+            "audience_id": 37,
+            "semester_id": 1,
+            "subject_id": 19,
+            "role": "LAB_LEAD",
+            "faculty_id": 8,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 38,
+            "audience_id": 38,
+            "semester_id": 1,
+            "subject_id": 19,
+            "role": "LAB_LEAD",
+            "faculty_id": 16,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 39,
+            "audience_id": 39,
+            "semester_id": 1,
+            "subject_id": 19,
+            "role": "LAB_LEAD",
+            "faculty_id": 24,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 4,
+            "audience_id": 4,
+            "semester_id": 1,
+            "subject_id": 13,
+            "role": "LECTURER",
+            "faculty_id": 4,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 40,
+            "audience_id": 40,
+            "semester_id": 1,
+            "subject_id": 19,
+            "role": "LAB_LEAD",
+            "faculty_id": 8,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 45,
+            "audience_id": 45,
+            "semester_id": 2,
+            "subject_id": 21,
+            "role": "LECTURER",
+            "faculty_id": 10,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 46,
+            "audience_id": 46,
+            "semester_id": 2,
+            "subject_id": 21,
+            "role": "LECTURER",
+            "faculty_id": 18,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 47,
+            "audience_id": 47,
+            "semester_id": 2,
+            "subject_id": 21,
+            "role": "LECTURER",
+            "faculty_id": 10,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 48,
+            "audience_id": 48,
+            "semester_id": 2,
+            "subject_id": 21,
+            "role": "LECTURER",
+            "faculty_id": 18,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 61,
+            "audience_id": 61,
+            "semester_id": 2,
+            "subject_id": 23,
+            "role": "LECTURER",
+            "faculty_id": 14,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 62,
+            "audience_id": 62,
+            "semester_id": 2,
+            "subject_id": 23,
+            "role": "LECTURER",
+            "faculty_id": 22,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 63,
+            "audience_id": 63,
+            "semester_id": 2,
+            "subject_id": 23,
+            "role": "LECTURER",
+            "faculty_id": 14,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 64,
+            "audience_id": 64,
+            "semester_id": 2,
+            "subject_id": 23,
+            "role": "LECTURER",
+            "faculty_id": 22,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 73,
+            "audience_id": 73,
+            "semester_id": 2,
+            "subject_id": 25,
+            "role": "LECTURER",
+            "faculty_id": 12,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 74,
+            "audience_id": 74,
+            "semester_id": 2,
+            "subject_id": 25,
+            "role": "LECTURER",
+            "faculty_id": 20,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 75,
+            "audience_id": 75,
+            "semester_id": 2,
+            "subject_id": 25,
+            "role": "LECTURER",
+            "faculty_id": 12,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 76,
+            "audience_id": 76,
+            "semester_id": 2,
+            "subject_id": 25,
+            "role": "LECTURER",
+            "faculty_id": 20,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 77,
+            "audience_id": 77,
+            "semester_id": 2,
+            "subject_id": 26,
+            "role": "LAB_LEAD",
+            "faculty_id": 23,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 78,
+            "audience_id": 78,
+            "semester_id": 2,
+            "subject_id": 26,
+            "role": "LAB_LEAD",
+            "faculty_id": 23,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 79,
+            "audience_id": 79,
+            "semester_id": 2,
+            "subject_id": 26,
+            "role": "LAB_LEAD",
+            "faculty_id": 7,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 80,
+            "audience_id": 80,
+            "semester_id": 2,
+            "subject_id": 26,
+            "role": "LAB_LEAD",
+            "faculty_id": 15,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 81,
+            "audience_id": 81,
+            "semester_id": 2,
+            "subject_id": 27,
+            "role": "LECTURER",
+            "faculty_id": 16,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 82,
+            "audience_id": 82,
+            "semester_id": 2,
+            "subject_id": 27,
+            "role": "LECTURER",
+            "faculty_id": 24,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 83,
+            "audience_id": 83,
+            "semester_id": 2,
+            "subject_id": 27,
+            "role": "LECTURER",
+            "faculty_id": 16,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 84,
+            "audience_id": 84,
+            "semester_id": 2,
+            "subject_id": 27,
+            "role": "LECTURER",
+            "faculty_id": 24,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 21,
+            "audience_id": 21,
+            "semester_id": 1,
+            "subject_id": 16,
+            "role": "LAB_LEAD",
+            "faculty_id": 23,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 22,
+            "audience_id": 22,
+            "semester_id": 1,
+            "subject_id": 16,
+            "role": "LAB_LEAD",
+            "faculty_id": 7,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 23,
+            "audience_id": 23,
+            "semester_id": 1,
+            "subject_id": 16,
+            "role": "LAB_LEAD",
+            "faculty_id": 15,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 24,
+            "audience_id": 24,
+            "semester_id": 1,
+            "subject_id": 16,
+            "role": "LAB_LEAD",
+            "faculty_id": 23,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 49,
+            "audience_id": 49,
+            "semester_id": 2,
+            "subject_id": 21,
+            "role": "LAB_LEAD",
+            "faculty_id": 2,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 50,
+            "audience_id": 50,
+            "semester_id": 2,
+            "subject_id": 21,
+            "role": "LAB_LEAD",
+            "faculty_id": 2,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 51,
+            "audience_id": 51,
+            "semester_id": 2,
+            "subject_id": 21,
+            "role": "LAB_LEAD",
+            "faculty_id": 10,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 52,
+            "audience_id": 52,
+            "semester_id": 2,
+            "subject_id": 21,
+            "role": "LAB_LEAD",
+            "faculty_id": 18,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 65,
+            "audience_id": 65,
+            "semester_id": 2,
+            "subject_id": 23,
+            "role": "LAB_LEAD",
+            "faculty_id": 6,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 66,
+            "audience_id": 66,
+            "semester_id": 2,
+            "subject_id": 23,
+            "role": "LAB_LEAD",
+            "faculty_id": 6,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 67,
+            "audience_id": 67,
+            "semester_id": 2,
+            "subject_id": 23,
+            "role": "LAB_LEAD",
+            "faculty_id": 14,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 68,
+            "audience_id": 68,
+            "semester_id": 2,
+            "subject_id": 23,
+            "role": "LAB_LEAD",
+            "faculty_id": 22,
+            "weekly_hours": 2,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 29,
+            "audience_id": 29,
+            "semester_id": 1,
+            "subject_id": 17,
+            "role": "TUTOR",
+            "faculty_id": 13,
+            "weekly_hours": 1,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 30,
+            "audience_id": 30,
+            "semester_id": 1,
+            "subject_id": 17,
+            "role": "TUTOR",
+            "faculty_id": 5,
+            "weekly_hours": 1,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 31,
+            "audience_id": 31,
+            "semester_id": 1,
+            "subject_id": 17,
+            "role": "TUTOR",
+            "faculty_id": 13,
+            "weekly_hours": 1,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 32,
+            "audience_id": 32,
+            "semester_id": 1,
+            "subject_id": 17,
+            "role": "TUTOR",
+            "faculty_id": 21,
+            "weekly_hours": 1,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 5,
+            "audience_id": 5,
+            "semester_id": 1,
+            "subject_id": 13,
+            "role": "TUTOR",
+            "faculty_id": 4,
+            "weekly_hours": 1,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 6,
+            "audience_id": 6,
+            "semester_id": 1,
+            "subject_id": 13,
+            "role": "TUTOR",
+            "faculty_id": 4,
+            "weekly_hours": 1,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 7,
+            "audience_id": 7,
+            "semester_id": 1,
+            "subject_id": 13,
+            "role": "TUTOR",
+            "faculty_id": 4,
+            "weekly_hours": 1,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 8,
+            "audience_id": 8,
+            "semester_id": 1,
+            "subject_id": 13,
+            "role": "TUTOR",
+            "faculty_id": 4,
+            "weekly_hours": 1,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 89,
+            "audience_id": 89,
+            "semester_id": 3,
+            "subject_id": 29,
+            "role": "LECTURER",
+            "faculty_id": 9,
+            "weekly_hours": 1,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 90,
+            "audience_id": 90,
+            "semester_id": 3,
+            "subject_id": 29,
+            "role": "LECTURER",
+            "faculty_id": 9,
+            "weekly_hours": 1,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 91,
+            "audience_id": 91,
+            "semester_id": 3,
+            "subject_id": 29,
+            "role": "LECTURER",
+            "faculty_id": 9,
+            "weekly_hours": 1,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 92,
+            "audience_id": 92,
+            "semester_id": 3,
+            "subject_id": 29,
+            "role": "LECTURER",
+            "faculty_id": 9,
+            "weekly_hours": 1,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 100,
+            "audience_id": 100,
+            "semester_id": 3,
+            "subject_id": 30,
+            "role": "LECTURER",
+            "faculty_id": 16,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 101,
+            "audience_id": 101,
+            "semester_id": 3,
+            "subject_id": 31,
+            "role": "LECTURER",
+            "faculty_id": 17,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 102,
+            "audience_id": 102,
+            "semester_id": 3,
+            "subject_id": 31,
+            "role": "LECTURER",
+            "faculty_id": 17,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 103,
+            "audience_id": 103,
+            "semester_id": 3,
+            "subject_id": 31,
+            "role": "LECTURER",
+            "faculty_id": 17,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 104,
+            "audience_id": 104,
+            "semester_id": 3,
+            "subject_id": 31,
+            "role": "LECTURER",
+            "faculty_id": 17,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 105,
+            "audience_id": 105,
+            "semester_id": 3,
+            "subject_id": 32,
+            "role": "LECTURER",
+            "faculty_id": 12,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 106,
+            "audience_id": 106,
+            "semester_id": 3,
+            "subject_id": 32,
+            "role": "LECTURER",
+            "faculty_id": 24,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 107,
+            "audience_id": 107,
+            "semester_id": 3,
+            "subject_id": 32,
+            "role": "LECTURER",
+            "faculty_id": 18,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 108,
+            "audience_id": 108,
+            "semester_id": 3,
+            "subject_id": 32,
+            "role": "LECTURER",
+            "faculty_id": 12,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 109,
+            "audience_id": 109,
+            "semester_id": 3,
+            "subject_id": 33,
+            "role": "LECTURER",
+            "faculty_id": 8,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 110,
+            "audience_id": 110,
+            "semester_id": 3,
+            "subject_id": 33,
+            "role": "LECTURER",
+            "faculty_id": 8,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 111,
+            "audience_id": 111,
+            "semester_id": 3,
+            "subject_id": 33,
+            "role": "LECTURER",
+            "faculty_id": 20,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 112,
+            "audience_id": 112,
+            "semester_id": 3,
+            "subject_id": 33,
+            "role": "LECTURER",
+            "faculty_id": 2,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 97,
+            "audience_id": 97,
+            "semester_id": 3,
+            "subject_id": 30,
+            "role": "LECTURER",
+            "faculty_id": 4,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 98,
+            "audience_id": 98,
+            "semester_id": 3,
+            "subject_id": 30,
+            "role": "LECTURER",
+            "faculty_id": 10,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 99,
+            "audience_id": 99,
+            "semester_id": 3,
+            "subject_id": 30,
+            "role": "LECTURER",
+            "faculty_id": 16,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 13,
+            "audience_id": 13,
+            "semester_id": 1,
+            "subject_id": 15,
+            "role": "LECTURER",
+            "faculty_id": 1,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 14,
+            "audience_id": 14,
+            "semester_id": 1,
+            "subject_id": 15,
+            "role": "LECTURER",
+            "faculty_id": 3,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 15,
+            "audience_id": 15,
+            "semester_id": 1,
+            "subject_id": 15,
+            "role": "LECTURER",
+            "faculty_id": 25,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 16,
+            "audience_id": 16,
+            "semester_id": 1,
+            "subject_id": 15,
+            "role": "LECTURER",
+            "faculty_id": 1,
+            "weekly_hours": 4,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 85,
+            "audience_id": 85,
+            "semester_id": 2,
+            "subject_id": 28,
+            "role": "LECTURER",
+            "faculty_id": 3,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 86,
+            "audience_id": 86,
+            "semester_id": 2,
+            "subject_id": 28,
+            "role": "LECTURER",
+            "faculty_id": 25,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 87,
+            "audience_id": 87,
+            "semester_id": 2,
+            "subject_id": 28,
+            "role": "LECTURER",
+            "faculty_id": 3,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 88,
+            "audience_id": 88,
+            "semester_id": 2,
+            "subject_id": 28,
+            "role": "LECTURER",
+            "faculty_id": 3,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 113,
+            "audience_id": 113,
+            "semester_id": 3,
+            "subject_id": 34,
+            "role": "LECTURER",
+            "faculty_id": 25,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 114,
+            "audience_id": 114,
+            "semester_id": 3,
+            "subject_id": 34,
+            "role": "LECTURER",
+            "faculty_id": 1,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 115,
+            "audience_id": 115,
+            "semester_id": 3,
+            "subject_id": 34,
+            "role": "LECTURER",
+            "faculty_id": 25,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          },
+          {
+            "requirement_id": 116,
+            "audience_id": 116,
+            "semester_id": 3,
+            "subject_id": 34,
+            "role": "LECTURER",
+            "faculty_id": 1,
+            "weekly_hours": 3,
+            "status": "PROPOSED",
+            "source": "ELIGIBILITY"
+          }
+        ],
+        "exceptions": [
+          {
+            "requirement_id": "ENGINE",
+            "audience_id": 0,
+            "semester_id": 0,
+            "subject_id": 0,
+            "code": "SEARCH_BUDGET_EXHAUSTED",
+            "message": "Search reached its 100000-node budget; optimality could not be proven"
+          }
+        ],
+        "objective": {
+          "uncovered_hours": 0,
+          "workload_deviation": 40.64,
+          "workload_imbalance": 40.64,
+          "subject_count_penalty": 2,
+          "preference_penalty": 0,
+          "reassignment_penalty": 116,
+          "subject_faculty_count": 58
+        },
+        "max_subjects_per_faculty": 3,
+        "faculty": [
+          {
+            "faculty_id": 1,
+            "base_hours": 0,
+            "proposed_hours": 14,
+            "total_hours": 14,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              15,
+              34
+            ],
+            "subject_count": 2,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 12,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 2,
+            "base_hours": 0,
+            "proposed_hours": 13,
+            "total_hours": 13,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              18,
+              21,
+              33
+            ],
+            "subject_count": 3,
+            "at_subject_limit": true,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 3,
+            "base_hours": 0,
+            "proposed_hours": 13,
+            "total_hours": 13,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              15,
+              28
+            ],
+            "subject_count": 2,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 12,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 4,
+            "base_hours": 0,
+            "proposed_hours": 13,
+            "total_hours": 13,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              13,
+              30
+            ],
+            "subject_count": 2,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 5,
+            "base_hours": 0,
+            "proposed_hours": 12,
+            "total_hours": 12,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              17,
+              24
+            ],
+            "subject_count": 2,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 6,
+            "base_hours": 0,
+            "proposed_hours": 12,
+            "total_hours": 12,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              14,
+              23
+            ],
+            "subject_count": 2,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 7,
+            "base_hours": 0,
+            "proposed_hours": 13,
+            "total_hours": 13,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              16,
+              26
+            ],
+            "subject_count": 2,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 8,
+            "base_hours": 0,
+            "proposed_hours": 12,
+            "total_hours": 12,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              19,
+              33
+            ],
+            "subject_count": 2,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 12,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 9,
+            "base_hours": 0,
+            "proposed_hours": 12,
+            "total_hours": 12,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              29
+            ],
+            "subject_count": 1,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 10,
+            "base_hours": 0,
+            "proposed_hours": 14,
+            "total_hours": 14,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              18,
+              21,
+              30
+            ],
+            "subject_count": 3,
+            "at_subject_limit": true,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 11,
+            "base_hours": 0,
+            "proposed_hours": 16,
+            "total_hours": 16,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              20,
+              22
+            ],
+            "subject_count": 2,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 12,
+            "base_hours": 0,
+            "proposed_hours": 15,
+            "total_hours": 15,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              13,
+              25,
+              32
+            ],
+            "subject_count": 3,
+            "at_subject_limit": true,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 13,
+            "base_hours": 0,
+            "proposed_hours": 12,
+            "total_hours": 12,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              17,
+              24
+            ],
+            "subject_count": 2,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 14,
+            "base_hours": 0,
+            "proposed_hours": 12,
+            "total_hours": 12,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              14,
+              23
+            ],
+            "subject_count": 2,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 15,
+            "base_hours": 0,
+            "proposed_hours": 13,
+            "total_hours": 13,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              16,
+              26,
+              29
+            ],
+            "subject_count": 3,
+            "at_subject_limit": true,
+            "at_workload_limit": false,
+            "eligible_requirements": 20,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 16,
+            "base_hours": 0,
+            "proposed_hours": 15,
+            "total_hours": 15,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              19,
+              27,
+              30
+            ],
+            "subject_count": 3,
+            "at_subject_limit": true,
+            "at_workload_limit": false,
+            "eligible_requirements": 12,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 17,
+            "base_hours": 0,
+            "proposed_hours": 12,
+            "total_hours": 12,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              31
+            ],
+            "subject_count": 1,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 12,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 18,
+            "base_hours": 0,
+            "proposed_hours": 14,
+            "total_hours": 14,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              18,
+              21,
+              32
+            ],
+            "subject_count": 3,
+            "at_subject_limit": true,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 19,
+            "base_hours": 0,
+            "proposed_hours": 16,
+            "total_hours": 16,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              20,
+              22
+            ],
+            "subject_count": 2,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 20,
+            "base_hours": 0,
+            "proposed_hours": 12,
+            "total_hours": 12,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              13,
+              25,
+              33
+            ],
+            "subject_count": 3,
+            "at_subject_limit": true,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 21,
+            "base_hours": 0,
+            "proposed_hours": 12,
+            "total_hours": 12,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              17,
+              24,
+              29
+            ],
+            "subject_count": 3,
+            "at_subject_limit": true,
+            "at_workload_limit": false,
+            "eligible_requirements": 20,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 22,
+            "base_hours": 0,
+            "proposed_hours": 12,
+            "total_hours": 12,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              14,
+              23
+            ],
+            "subject_count": 2,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 23,
+            "base_hours": 0,
+            "proposed_hours": 14,
+            "total_hours": 14,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              16,
+              26
+            ],
+            "subject_count": 2,
+            "at_subject_limit": false,
+            "at_workload_limit": false,
+            "eligible_requirements": 16,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 24,
+            "base_hours": 0,
+            "proposed_hours": 12,
+            "total_hours": 12,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              19,
+              27,
+              32
+            ],
+            "subject_count": 3,
+            "at_subject_limit": true,
+            "at_workload_limit": false,
+            "eligible_requirements": 12,
+            "not_assigned_reasons": []
+          },
+          {
+            "faculty_id": 25,
+            "base_hours": 0,
+            "proposed_hours": 13,
+            "total_hours": 13,
+            "target_hours": 13.12,
+            "ceiling": null,
+            "subject_ids": [
+              15,
+              28,
+              34
+            ],
+            "subject_count": 3,
+            "at_subject_limit": true,
+            "at_workload_limit": false,
+            "eligible_requirements": 12,
+            "not_assigned_reasons": []
+          }
+        ],
+        "totals": {
+          "required_hours": 328,
+          "allocated_hours": 328,
+          "uncovered_hours": 0,
+          "requirements": 116,
+          "uncovered_requirements": 0
+        },
+        "report": {
+          "max_subjects_per_faculty": 3,
+          "required_hours": 328,
+          "allocated_hours": 328,
+          "uncovered_hours": 0,
+          "unassigned": [],
+          "faculty_total": 25,
+          "faculty_available": 25,
+          "faculty_with_approved_eligibility": 25,
+          "faculty_assigned": 25,
+          "faculty_not_assigned": 0,
+          "faculty_at_subject_limit": 10,
+          "faculty": [
+            {
+              "faculty_id": 11,
+              "base_hours": 0,
+              "proposed_hours": 16,
+              "total_hours": 16,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                20,
+                22
+              ],
+              "subject_count": 2,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Mrs. Vaishali Parab",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "24EHSA201",
+                "25ECSC312"
+              ],
+              "hours_in_scope": 16
+            },
+            {
+              "faculty_id": 19,
+              "base_hours": 0,
+              "proposed_hours": 16,
+              "total_hours": 16,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                20,
+                22
+              ],
+              "subject_count": 2,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Ms. Shrigouri Mullur",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "24EHSA201",
+                "25ECSC312"
+              ],
+              "hours_in_scope": 16
+            },
+            {
+              "faculty_id": 12,
+              "base_hours": 0,
+              "proposed_hours": 15,
+              "total_hours": 15,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                13,
+                25,
+                32
+              ],
+              "subject_count": 3,
+              "at_subject_limit": true,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Miss. Savita Bagewadi",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "24EMAB201",
+                "25ECSW301",
+                "XXECSE4X5"
+              ],
+              "hours_in_scope": 15
+            },
+            {
+              "faculty_id": 16,
+              "base_hours": 0,
+              "proposed_hours": 15,
+              "total_hours": 15,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                19,
+                27,
+                30
+              ],
+              "subject_count": 3,
+              "at_subject_limit": true,
+              "at_workload_limit": false,
+              "eligible_requirements": 12,
+              "not_assigned_reasons": [],
+              "name": "Ms. Tahassum",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "25ECSP204",
+                "XXECSE3XX",
+                "25ECSC405"
+              ],
+              "hours_in_scope": 15
+            },
+            {
+              "faculty_id": 1,
+              "base_hours": 0,
+              "proposed_hours": 14,
+              "total_hours": 14,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                15,
+                34
+              ],
+              "subject_count": 2,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 12,
+              "not_assigned_reasons": [],
+              "name": "Dr. Rajashri Khanai",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "24ECSC205",
+                "15EHSA401"
+              ],
+              "hours_in_scope": 14
+            },
+            {
+              "faculty_id": 10,
+              "base_hours": 0,
+              "proposed_hours": 14,
+              "total_hours": 14,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                18,
+                21,
+                30
+              ],
+              "subject_count": 3,
+              "at_subject_limit": true,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Mr. U. V. Somanatti",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "24ECSP206",
+                "25ECSC304",
+                "25ECSC405"
+              ],
+              "hours_in_scope": 14
+            },
+            {
+              "faculty_id": 23,
+              "base_hours": 0,
+              "proposed_hours": 14,
+              "total_hours": 14,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                16,
+                26
+              ],
+              "subject_count": 2,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Ms. Laxmi Payannavar",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "25ECSC209",
+                "26ECSP309"
+              ],
+              "hours_in_scope": 14
+            },
+            {
+              "faculty_id": 18,
+              "base_hours": 0,
+              "proposed_hours": 14,
+              "total_hours": 14,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                18,
+                21,
+                32
+              ],
+              "subject_count": 3,
+              "at_subject_limit": true,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Ms. Supriya Belkar",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "24ECSP206",
+                "25ECSC304",
+                "XXECSE4X5"
+              ],
+              "hours_in_scope": 14
+            },
+            {
+              "faculty_id": 3,
+              "base_hours": 0,
+              "proposed_hours": 13,
+              "total_hours": 13,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                15,
+                28
+              ],
+              "subject_count": 2,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 12,
+              "not_assigned_reasons": [],
+              "name": "Dr. Manisha Tapale",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "24ECSC205",
+                "23EHSA303"
+              ],
+              "hours_in_scope": 13
+            },
+            {
+              "faculty_id": 7,
+              "base_hours": 0,
+              "proposed_hours": 13,
+              "total_hours": 13,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                16,
+                26
+              ],
+              "subject_count": 2,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Dr. Niranjan Muchandi",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "25ECSC209",
+                "26ECSP309"
+              ],
+              "hours_in_scope": 13
+            },
+            {
+              "faculty_id": 2,
+              "base_hours": 0,
+              "proposed_hours": 13,
+              "total_hours": 13,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                18,
+                21,
+                33
+              ],
+              "subject_count": 3,
+              "at_subject_limit": true,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Dr. Prema T. Akkasligar",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "24ECSP206",
+                "25ECSC304",
+                "20ECSW401"
+              ],
+              "hours_in_scope": 13
+            },
+            {
+              "faculty_id": 4,
+              "base_hours": 0,
+              "proposed_hours": 13,
+              "total_hours": 13,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                13,
+                30
+              ],
+              "subject_count": 2,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Dr. Priyanka Gavade",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "24EMAB201",
+                "25ECSC405"
+              ],
+              "hours_in_scope": 13
+            },
+            {
+              "faculty_id": 25,
+              "base_hours": 0,
+              "proposed_hours": 13,
+              "total_hours": 13,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                15,
+                28,
+                34
+              ],
+              "subject_count": 3,
+              "at_subject_limit": true,
+              "at_workload_limit": false,
+              "eligible_requirements": 12,
+              "not_assigned_reasons": [],
+              "name": "Mrs. Renuka",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "24ECSC205",
+                "23EHSA303",
+                "15EHSA401"
+              ],
+              "hours_in_scope": 13
+            },
+            {
+              "faculty_id": 15,
+              "base_hours": 0,
+              "proposed_hours": 13,
+              "total_hours": 13,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                16,
+                26,
+                29
+              ],
+              "subject_count": 3,
+              "at_subject_limit": true,
+              "at_workload_limit": false,
+              "eligible_requirements": 20,
+              "not_assigned_reasons": [],
+              "name": "Ms. Madhu Rani",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "25ECSC209",
+                "26ECSP309",
+                "25ECSC404"
+              ],
+              "hours_in_scope": 13
+            },
+            {
+              "faculty_id": 5,
+              "base_hours": 0,
+              "proposed_hours": 12,
+              "total_hours": 12,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                17,
+                24
+              ],
+              "subject_count": 2,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Dr. Ryan D",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "25ECSC203",
+                "26ECSC309"
+              ],
+              "hours_in_scope": 12
+            },
+            {
+              "faculty_id": 6,
+              "base_hours": 0,
+              "proposed_hours": 12,
+              "total_hours": 12,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                14,
+                23
+              ],
+              "subject_count": 2,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Dr. Salma Shahapur",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "25ECSC208",
+                "26ECSC313"
+              ],
+              "hours_in_scope": 12
+            },
+            {
+              "faculty_id": 8,
+              "base_hours": 0,
+              "proposed_hours": 12,
+              "total_hours": 12,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                19,
+                33
+              ],
+              "subject_count": 2,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 12,
+              "not_assigned_reasons": [],
+              "name": "Dr. Santosh Pattar",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "25ECSP204",
+                "20ECSW401"
+              ],
+              "hours_in_scope": 12
+            },
+            {
+              "faculty_id": 14,
+              "base_hours": 0,
+              "proposed_hours": 12,
+              "total_hours": 12,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                14,
+                23
+              ],
+              "subject_count": 2,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Mr. Amey Muchandi",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "25ECSC208",
+                "26ECSC313"
+              ],
+              "hours_in_scope": 12
+            },
+            {
+              "faculty_id": 9,
+              "base_hours": 0,
+              "proposed_hours": 12,
+              "total_hours": 12,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                29
+              ],
+              "subject_count": 1,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Mr. Gambhir Halse",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "25ECSC404"
+              ],
+              "hours_in_scope": 12
+            },
+            {
+              "faculty_id": 13,
+              "base_hours": 0,
+              "proposed_hours": 12,
+              "total_hours": 12,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                17,
+                24
+              ],
+              "subject_count": 2,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Mrs. Priyanka Patil",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "25ECSC203",
+                "26ECSC309"
+              ],
+              "hours_in_scope": 12
+            },
+            {
+              "faculty_id": 17,
+              "base_hours": 0,
+              "proposed_hours": 12,
+              "total_hours": 12,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                31
+              ],
+              "subject_count": 1,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 12,
+              "not_assigned_reasons": [],
+              "name": "Mrs. Veena Badiger",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "XXECSE4X4"
+              ],
+              "hours_in_scope": 12
+            },
+            {
+              "faculty_id": 22,
+              "base_hours": 0,
+              "proposed_hours": 12,
+              "total_hours": 12,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                14,
+                23
+              ],
+              "subject_count": 2,
+              "at_subject_limit": false,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Ms. Anjana M. Jalannavar",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "25ECSC208",
+                "26ECSC313"
+              ],
+              "hours_in_scope": 12
+            },
+            {
+              "faculty_id": 24,
+              "base_hours": 0,
+              "proposed_hours": 12,
+              "total_hours": 12,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                19,
+                27,
+                32
+              ],
+              "subject_count": 3,
+              "at_subject_limit": true,
+              "at_workload_limit": false,
+              "eligible_requirements": 12,
+              "not_assigned_reasons": [],
+              "name": "Ms. Seema K.",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "25ECSP204",
+                "XXECSE3XX",
+                "XXECSE4X5"
+              ],
+              "hours_in_scope": 12
+            },
+            {
+              "faculty_id": 20,
+              "base_hours": 0,
+              "proposed_hours": 12,
+              "total_hours": 12,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                13,
+                25,
+                33
+              ],
+              "subject_count": 3,
+              "at_subject_limit": true,
+              "at_workload_limit": false,
+              "eligible_requirements": 16,
+              "not_assigned_reasons": [],
+              "name": "Ms. Soumya Malagi",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "24EMAB201",
+                "25ECSW301",
+                "20ECSW401"
+              ],
+              "hours_in_scope": 12
+            },
+            {
+              "faculty_id": 21,
+              "base_hours": 0,
+              "proposed_hours": 12,
+              "total_hours": 12,
+              "target_hours": 13.12,
+              "ceiling": null,
+              "subject_ids": [
+                17,
+                24,
+                29
+              ],
+              "subject_count": 3,
+              "at_subject_limit": true,
+              "at_workload_limit": false,
+              "eligible_requirements": 20,
+              "not_assigned_reasons": [],
+              "name": "Ms. Sushmita P",
+              "form_state": "REVIEWED",
+              "approved_subjects": 3,
+              "subjects": [
+                "25ECSC203",
+                "26ECSC309",
+                "25ECSC404"
+              ],
+              "hours_in_scope": 12
+            }
+          ]
+        }
+      },
+      "applied_by": 1,
+      "applied_at": "2026-11-24T10:17:27.098Z",
+      "applied_assignment_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116
+      ],
+      "id": 1,
+      "version": 2,
+      "created_at": "2026-11-24T10:17:16.537Z",
+      "updated_at": "2026-11-24T10:17:27.104Z"
+    }
+  }
+}

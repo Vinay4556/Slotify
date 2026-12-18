@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "table": "designations",
+  "seq": 1,
+  "rows": {
+    "1": {
+      "code": "TEST",
+      "name": "Test faculty",
+      "is_active": true,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-24T15:22:57.952Z",
+      "updated_at": "2026-11-24T15:22:57.952Z"
+    }
+  }
+}

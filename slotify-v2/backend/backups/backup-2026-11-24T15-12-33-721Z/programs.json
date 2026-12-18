@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "table": "programs",
+  "seq": 1,
+  "rows": {
+    "1": {
+      "dept_id": 1,
+      "program_code": "BE",
+      "program_name": "B.E.Computer Science",
+      "degree_label": "B.E.",
+      "is_active": true,
+      "course_level": null,
+      "max_semesters": null,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-24T06:57:25.132Z",
+      "updated_at": "2026-11-24T06:57:25.132Z"
+    }
+  }
+}

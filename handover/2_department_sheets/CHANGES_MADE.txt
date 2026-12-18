@@ -1,0 +1,8 @@
+02_faculty.csv: "Ms. Shrigouri Mullur (MCA)" -> name "Ms. Shrigouri Mullur", remarks "MCA"
+02_faculty.csv: "Ms. Seema K. (new staff)" -> name "Ms. Seema K.", remarks "new staff"
+02_faculty.csv: "Mrs. Renuka (APP)" -> name "Mrs. Renuka", remarks "APP"
+03_subjects_odd_semesters.csv: removed unused duplicate placeholder XXECSE4XX-PE4 ("Professional Elective-4 (temporary unique test code)"); Sem VII uses TESTPE4S7/TESTPE5S7 for the same slots
+03_subjects_odd_semesters.csv: removed unused duplicate placeholder XXECSE4XX-PE5 ("Professional Elective-5 (temporary unique test code)"); Sem VII uses TESTPE4S7/TESTPE5S7 for the same slots
+All files: UTF-8 BOM removed, CRLF -> LF. Content otherwise unchanged.
+Even-semester header-only files moved to templates_even/ and suffixed _TEMPLATE (nothing to import yet).
+00_division_setup moved to reference/ (Slotify has no division import; divisions are created in Academic Setup).

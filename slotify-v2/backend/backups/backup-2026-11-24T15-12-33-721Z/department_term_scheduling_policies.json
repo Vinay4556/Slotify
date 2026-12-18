@@ -1,0 +1,98 @@
+{
+  "format": 1,
+  "table": "department_term_scheduling_policies",
+  "seq": 0,
+  "rows": {
+    "1": {
+      "dept_id": 1,
+      "day_start": "08:00",
+      "latest_end": "17:30",
+      "period_minutes": 60,
+      "working_days": [
+        "MON",
+        "TUE",
+        "WED",
+        "THU",
+        "FRI"
+      ],
+      "unavailable_windows": [
+        {
+          "day_name": "MON",
+          "start": "10:00",
+          "end": "10:30",
+          "label": "Morning break",
+          "kind": "BREAK"
+        },
+        {
+          "day_name": "MON",
+          "start": "12:30",
+          "end": "13:30",
+          "label": "Lunch",
+          "kind": "LUNCH"
+        },
+        {
+          "day_name": "TUE",
+          "start": "10:00",
+          "end": "10:30",
+          "label": "Morning break",
+          "kind": "BREAK"
+        },
+        {
+          "day_name": "TUE",
+          "start": "12:30",
+          "end": "13:30",
+          "label": "Lunch",
+          "kind": "LUNCH"
+        },
+        {
+          "day_name": "WED",
+          "start": "10:00",
+          "end": "10:30",
+          "label": "Morning break",
+          "kind": "BREAK"
+        },
+        {
+          "day_name": "WED",
+          "start": "12:30",
+          "end": "13:30",
+          "label": "Lunch",
+          "kind": "LUNCH"
+        },
+        {
+          "day_name": "THU",
+          "start": "10:00",
+          "end": "10:30",
+          "label": "Morning break",
+          "kind": "BREAK"
+        },
+        {
+          "day_name": "THU",
+          "start": "12:30",
+          "end": "13:30",
+          "label": "Lunch",
+          "kind": "LUNCH"
+        },
+        {
+          "day_name": "FRI",
+          "start": "10:00",
+          "end": "10:30",
+          "label": "Morning break",
+          "kind": "BREAK"
+        },
+        {
+          "day_name": "FRI",
+          "start": "12:30",
+          "end": "13:30",
+          "label": "Lunch",
+          "kind": "LUNCH"
+        }
+      ],
+      "morning_break_start": "10:00",
+      "lunch_start": "12:30",
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-24T07:14:56.926Z",
+      "updated_at": "2026-11-24T07:14:56.926Z"
+    }
+  }
+}

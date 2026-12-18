@@ -1,0 +1,10 @@
+room_code,room_name,room_type,capacity,batch_capacity,location,owner_dept,equipment,practical_approved,source,status
+MB104,Lecture Hall MB104,Classroom,60,,Block MB,CS,,,Scan: III Sem D Div timetable heading,CAPACITY ASSUMED
+MB105,Lecture Hall MB105,Classroom,61,,Block MB,CS,,,Scan: III Sem C Div timetable heading,CAPACITY ASSUMED
+MB106,Lecture Hall MB106,Classroom,62,,Block MB,CS,,,Scan: III Sem B Div timetable heading,CAPACITY ASSUMED
+MB107,Lecture Hall MB107,Classroom,63,,Block MB,CS,,,Scan: III Sem A Div timetable heading,CAPACITY ASSUMED
+MB204,Classroom MB204,Classroom,,,Block MB,CS,,,Scan: V Sem B Div timetable heading (class room),CAPACITY NOT GIVEN
+LAB 1,Lab 1,Laboratory,64,,,CS,,,Scan: III Sem timetable cells,CAPACITY AND BATCHES ASSUMED
+LAB 2,Lab 2,Laboratory,65,,,CS,,,Scan: VII Sem D Div timetable cells,CAPACITY AND BATCHES ASSUMED
+LAB 3,Lab 3,Laboratory,66,,,CS,,,Scan: III and VII Sem timetable cells,CAPACITY AND BATCHES ASSUMED
+PROJECT LAB,Project Lab,Laboratory,67,,,CS,,,Scan: VII Sem C and D Div heading,CAPACITY AND BATCHES ASSUMED

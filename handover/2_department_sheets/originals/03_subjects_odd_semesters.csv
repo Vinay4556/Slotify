@@ -1,0 +1,27 @@
+﻿course_code,course_name,short_name,category,credits
+24EMAB201,Discrete Mathematical Structures,DMS,PC,4
+25ECSC208,Database Management System,DBMS,PC,4
+24ECSC205,Design and Analysis of Algorithms,DAA,PC,4
+25ECSC209,Operating System Principles and Programming,OSPP,PC,5
+25ECSC203,Principles of Compiler Design,PCD,PC,4
+24ECSP206,Algorithms Lab,AL,PC,1.5
+25ECSP204,Database Applications Lab,DBAL,PC,1.5
+24EHSA201,Corporate Communication,CC,HSS,0
+25ECSC304,Cryptography and Network Security,CNS,PC,4
+25ECSC312,Wireless and Mobile Networks,WMN,PC,4
+26ECSC313,Microcontroller & Embedded Systems,MCES,PC,4
+26ECSC309,Deep Learning,DL,PC,4
+25ECSW301,Mini Project,MINIPROJ,PW,3
+26ECP309,Deep Learning Lab,DLL,PC,1.5
+XXECSE3XX,Professional Elective-1,PE1,PE,3
+23EHSA303,Arithmetical Thinking & Analytical Reasoning,ATAR,HSS,0
+25ECSE347,Cyber Security,CYB,PE,3
+26ECSE346,AI Assisted Software Development,AISD,PE,3
+25ECSC404,Full Stack Web Development,FSWD,PC,3
+25ECSC405,Multicore Architecture and Programming,MAP,PC,3
+XXECSE4XX-PE4,Professional Elective-4 (temporary unique test code),PE4,PE,3
+XXECSE4XX-PE5,Professional Elective-5 (temporary unique test code),PE5,PE,3
+20ECSW401,Senior Design Project,SDP,PW,6
+15EHSA401,CIPE & EVS (Audit),CIPE,HSS,0
+TESTPE4S7,Professional Elective-4 (TEST PLACEHOLDER - replace with official course),PE4,PE,3
+TESTPE5S7,Professional Elective-5 (TEST PLACEHOLDER - replace with official course),PE5,PE,3

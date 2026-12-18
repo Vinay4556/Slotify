@@ -1,0 +1,241 @@
+{
+  "format": 1,
+  "table": "course_offerings",
+  "seq": 26,
+  "rows": {
+    "1": {
+      "term_id": 1,
+      "component_id": 1,
+      "status": "ACTIVE",
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.153Z",
+      "updated_at": "2026-11-24T15:44:27.153Z"
+    },
+    "2": {
+      "term_id": 1,
+      "component_id": 2,
+      "status": "ACTIVE",
+      "id": 2,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.370Z",
+      "updated_at": "2026-11-24T15:44:27.370Z"
+    },
+    "3": {
+      "term_id": 1,
+      "component_id": 3,
+      "status": "ACTIVE",
+      "id": 3,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.617Z",
+      "updated_at": "2026-11-24T15:44:27.617Z"
+    },
+    "4": {
+      "term_id": 1,
+      "component_id": 4,
+      "status": "ACTIVE",
+      "id": 4,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.864Z",
+      "updated_at": "2026-11-24T15:44:27.864Z"
+    },
+    "5": {
+      "term_id": 1,
+      "component_id": 5,
+      "status": "ACTIVE",
+      "id": 5,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.103Z",
+      "updated_at": "2026-11-24T15:44:28.103Z"
+    },
+    "6": {
+      "term_id": 1,
+      "component_id": 6,
+      "status": "ACTIVE",
+      "id": 6,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.340Z",
+      "updated_at": "2026-11-24T15:44:28.340Z"
+    },
+    "7": {
+      "term_id": 1,
+      "component_id": 7,
+      "status": "ACTIVE",
+      "id": 7,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.595Z",
+      "updated_at": "2026-11-24T15:44:28.595Z"
+    },
+    "8": {
+      "term_id": 1,
+      "component_id": 8,
+      "status": "ACTIVE",
+      "id": 8,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.808Z",
+      "updated_at": "2026-11-24T15:44:28.808Z"
+    },
+    "9": {
+      "term_id": 1,
+      "component_id": 9,
+      "status": "ACTIVE",
+      "id": 9,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.062Z",
+      "updated_at": "2026-11-24T15:44:29.062Z"
+    },
+    "10": {
+      "term_id": 1,
+      "component_id": 10,
+      "status": "ACTIVE",
+      "id": 10,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.363Z",
+      "updated_at": "2026-11-24T15:44:29.363Z"
+    },
+    "11": {
+      "term_id": 1,
+      "component_id": 11,
+      "status": "ACTIVE",
+      "id": 11,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.613Z",
+      "updated_at": "2026-11-24T15:44:29.613Z"
+    },
+    "12": {
+      "term_id": 1,
+      "component_id": 12,
+      "status": "ACTIVE",
+      "id": 12,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.818Z",
+      "updated_at": "2026-11-24T15:44:29.818Z"
+    },
+    "13": {
+      "term_id": 1,
+      "component_id": 13,
+      "status": "ACTIVE",
+      "id": 13,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.029Z",
+      "updated_at": "2026-11-24T15:44:30.029Z"
+    },
+    "14": {
+      "term_id": 1,
+      "component_id": 14,
+      "status": "ACTIVE",
+      "id": 14,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.216Z",
+      "updated_at": "2026-11-24T15:44:30.216Z"
+    },
+    "15": {
+      "term_id": 1,
+      "component_id": 15,
+      "status": "ACTIVE",
+      "id": 15,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.440Z",
+      "updated_at": "2026-11-24T15:44:30.440Z"
+    },
+    "16": {
+      "term_id": 1,
+      "component_id": 16,
+      "status": "ACTIVE",
+      "id": 16,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.667Z",
+      "updated_at": "2026-11-24T15:44:30.667Z"
+    },
+    "17": {
+      "term_id": 1,
+      "component_id": 17,
+      "status": "ACTIVE",
+      "id": 17,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.894Z",
+      "updated_at": "2026-11-24T15:44:30.894Z"
+    },
+    "18": {
+      "term_id": 1,
+      "component_id": 20,
+      "status": "ACTIVE",
+      "id": 18,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.115Z",
+      "updated_at": "2026-11-24T15:44:31.115Z"
+    },
+    "19": {
+      "term_id": 1,
+      "component_id": 18,
+      "status": "ACTIVE",
+      "id": 19,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.319Z",
+      "updated_at": "2026-11-24T15:44:31.319Z"
+    },
+    "20": {
+      "term_id": 1,
+      "component_id": 19,
+      "status": "ACTIVE",
+      "id": 20,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.551Z",
+      "updated_at": "2026-11-24T15:44:31.551Z"
+    },
+    "21": {
+      "term_id": 1,
+      "component_id": 21,
+      "status": "ACTIVE",
+      "id": 21,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.796Z",
+      "updated_at": "2026-11-24T15:44:31.796Z"
+    },
+    "22": {
+      "term_id": 1,
+      "component_id": 22,
+      "status": "ACTIVE",
+      "id": 22,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.033Z",
+      "updated_at": "2026-11-24T15:44:32.033Z"
+    },
+    "23": {
+      "term_id": 1,
+      "component_id": 23,
+      "status": "ACTIVE",
+      "id": 23,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.291Z",
+      "updated_at": "2026-11-24T15:44:32.291Z"
+    },
+    "24": {
+      "term_id": 1,
+      "component_id": 24,
+      "status": "ACTIVE",
+      "id": 24,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.535Z",
+      "updated_at": "2026-11-24T15:44:32.535Z"
+    },
+    "25": {
+      "term_id": 1,
+      "component_id": 25,
+      "status": "ACTIVE",
+      "id": 25,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.788Z",
+      "updated_at": "2026-11-24T15:44:32.788Z"
+    },
+    "26": {
+      "term_id": 1,
+      "component_id": 26,
+      "status": "ACTIVE",
+      "id": 26,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:33.031Z",
+      "updated_at": "2026-11-24T15:44:33.031Z"
+    }
+  }
+}

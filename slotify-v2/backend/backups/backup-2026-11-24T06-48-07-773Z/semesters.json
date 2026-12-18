@@ -1,0 +1,97 @@
+{
+  "format": 1,
+  "table": "semesters",
+  "seq": 9,
+  "rows": {
+    "1": {
+      "scheme_id": 1,
+      "semester_no": 3,
+      "parity": "ODD",
+      "is_active": true,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-06T16:50:13.944Z",
+      "updated_at": "2026-11-06T16:50:13.944Z"
+    },
+    "2": {
+      "scheme_id": 1,
+      "semester_no": 5,
+      "parity": "ODD",
+      "is_active": true,
+      "id": 2,
+      "version": 1,
+      "created_at": "2026-11-06T16:50:24.167Z",
+      "updated_at": "2026-11-06T16:50:24.167Z"
+    },
+    "3": {
+      "scheme_id": 1,
+      "semester_no": 7,
+      "parity": "ODD",
+      "is_active": true,
+      "id": 3,
+      "version": 1,
+      "created_at": "2026-11-06T16:50:34.236Z",
+      "updated_at": "2026-11-06T16:50:34.236Z"
+    },
+    "4": {
+      "scheme_id": 2,
+      "semester_no": 3,
+      "parity": "ODD",
+      "is_active": true,
+      "id": 4,
+      "version": 1,
+      "created_at": "2026-11-24T05:02:15.497Z",
+      "updated_at": "2026-11-24T05:02:15.497Z"
+    },
+    "5": {
+      "scheme_id": 2,
+      "semester_no": 4,
+      "parity": "EVEN",
+      "is_active": true,
+      "id": 5,
+      "version": 1,
+      "created_at": "2026-11-24T05:02:15.497Z",
+      "updated_at": "2026-11-24T05:02:15.497Z"
+    },
+    "6": {
+      "scheme_id": 2,
+      "semester_no": 5,
+      "parity": "ODD",
+      "is_active": true,
+      "id": 6,
+      "version": 1,
+      "created_at": "2026-11-24T05:02:15.497Z",
+      "updated_at": "2026-11-24T05:02:15.497Z"
+    },
+    "7": {
+      "scheme_id": 2,
+      "semester_no": 6,
+      "parity": "EVEN",
+      "is_active": true,
+      "id": 7,
+      "version": 1,
+      "created_at": "2026-11-24T05:02:15.498Z",
+      "updated_at": "2026-11-24T05:02:15.498Z"
+    },
+    "8": {
+      "scheme_id": 2,
+      "semester_no": 7,
+      "parity": "ODD",
+      "is_active": true,
+      "id": 8,
+      "version": 1,
+      "created_at": "2026-11-24T05:02:15.498Z",
+      "updated_at": "2026-11-24T05:02:15.498Z"
+    },
+    "9": {
+      "scheme_id": 2,
+      "semester_no": 8,
+      "parity": "EVEN",
+      "is_active": true,
+      "id": 9,
+      "version": 1,
+      "created_at": "2026-11-24T05:02:15.498Z",
+      "updated_at": "2026-11-24T05:02:15.498Z"
+    }
+  }
+}

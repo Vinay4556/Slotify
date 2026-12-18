@@ -1,0 +1,635 @@
+diff -ruN a/backend/src/http/reportRoutes.ts b/backend/src/http/reportRoutes.ts
+--- a/backend/src/http/reportRoutes.ts	2026-11-15 08:45:16.135340905 +0000
++++ b/backend/src/http/reportRoutes.ts	2026-11-15 10:39:48.678483592 +0000
+@@ -18,7 +18,8 @@
+   const r = Router();
+   const gen = requirePermission(store, 'reports.generate');
+   r.get('/class-timetable', gen, html(req => rep.classTimetable(store, req.auth!.user, num(req.query.section_id),
+-    typeof req.query.date === 'string' ? req.query.date : null)));
++    typeof req.query.date === 'string' ? req.query.date : null,
++    req.query.version_id == null || req.query.version_id === '' ? null : num(req.query.version_id))));
+   r.get('/allotment', gen, html(req => rep.allotment(store, req.auth!.user, num(req.query.term_id), num(req.query.semester_id))));
+   r.get('/curriculum', gen, html(req => rep.curriculum(store, req.auth!.user, num(req.query.semester_id))));
+   r.get('/faculty-workload', gen, html(req => rep.facultyWorkload(store, req.auth!.user, num(req.query.year_id),
+diff -ruN a/backend/src/reports/classTimetable.ts b/backend/src/reports/classTimetable.ts
+--- a/backend/src/reports/classTimetable.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/backend/src/reports/classTimetable.ts	2026-11-15 10:37:32.254444119 +0000
+@@ -0,0 +1,181 @@
++/**
++ * Class timetable in the institution's official layout (one division, one page, A4 landscape):
++ *   header (university, campus, department), "Tentative Time-Table", class line, lecture hall, term and w.e.f. date;
++ *   a grid with days as rows and the department's periods as columns, a merged lunch column, and multi-period
++ *   sessions (labs, project blocks) spanning their periods; then a two-column legend of code, subject and faculty.
++ *
++ * Pure: everything comes from the model built by the report service, so the same layout is used for every
++ * department, semester and division. Nothing here knows any subject, room or department by name.
++ * Every text value is escaped.
++ */
++import { esc } from './html.js';
++
++/** Institution details printed in the header. One place, so a deployment changes them here only. */
++export const INSTITUTION = {
++  name: 'KLE Technological University',
++  tagline: 'Creating Value, Leveraging Knowledge',
++  campus: 'Dr. M. S. Sheshgiri Campus, Belagavi',
++};
++
++export type ColumnKind = 'TEACHING' | 'LUNCH' | 'BREAK';
++export interface TimeColumn { start: string; end: string }
++/** Per day, what each column holds. A day that does not have a column simply leaves it empty. */
++export interface DayGrid { day: string; slots: Array<{ start: string; end: string; kind: ColumnKind; label: string | null }> }
++export interface GridSession {
++  day: string; start: string; end: string;
++  code: string; short: string; component: string; teachers: string[]; room: string;
++}
++export interface LegendRow { code: string; name: string; faculty: string[] }
++export interface ClassTimetableModel {
++  departmentName: string;
++  semesterLabel: string;            // e.g. "III"
++  degree: string | null;            // e.g. "B.E."
++  division: string;                 // e.g. "C"
++  parity: string;                   // "ODD" | "EVEN"
++  yearLabel: string;                // e.g. "2026 - 27"
++  lectureHall: string | null;       // the division's home room, if recorded
++  effectiveFrom: string | null;     // YYYY-MM-DD of the published version, null when not published
++  status: string | null;            // version status; null when no version applies
++  versionNo: number | null;
++  columns: TimeColumn[];
++  days: DayGrid[];
++  sessions: GridSession[];
++  legend: LegendRow[];
++}
++
++const DAY_LABEL: Record<string, string> = { MON: 'Mon', TUE: 'Tue', WED: 'Wed', THU: 'Thu', FRI: 'Fri', SAT: 'Sat', SUN: 'Sun' };
++const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
++const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3, 5));
++
++/** "13:30" -> "01.30", as printed on the official sheet (12-hour clock, no am/pm). */
++export function clockLabel(t: string): string {
++  let h = Number(t.slice(0, 2));
++  if (h > 12) h -= 12;
++  return `${String(h).padStart(2, '0')}.${t.slice(3, 5)}`;
++}
++
++/** "2026-09-07" -> "7<sup>th</sup> September 2026". */
++export function wefLabel(iso: string): string {
++  const [y, m, d] = iso.split('-').map(Number);
++  const suffix = d % 100 >= 11 && d % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[d % 10] ?? 'th';
++  return `${d}<sup>${suffix}</sup> ${MONTHS[m - 1]} ${y}`;
++}
++
++/** The cell's first line: "CODE – SHORT", with "-T" for a tutorial and " Lab" for a practical part of a theory subject. */
++export function sessionTitle(s: Pick<GridSession, 'code' | 'short' | 'component'>): string {
++  let name = s.short;
++  if (s.component === 'TUTORIAL') name = `${name}-T`;
++  else if (s.component === 'LAB' && !/lab/i.test(name)) name = `${name} Lab`;
++  return `${s.code} – ${name}`;
++}
++
++export function renderClassTimetable(m: ClassTimetableModel): string {
++  const columns = [...m.columns].sort((a, b) => toMin(a.start) - toMin(b.start));
++  const kindOf = (day: DayGrid, c: TimeColumn) => day.slots.find(s => s.start === c.start && s.end === c.end) ?? null;
++  // A lunch or break window that every working day shares is drawn once, as one merged vertical cell.
++  const merged = new Set(columns.map((c, i) => ({ c, i })).filter(({ c }) => m.days.length > 0 &&
++    m.days.every(d => { const k = kindOf(d, c)?.kind; return k === 'LUNCH' || k === 'BREAK'; })).map(x => x.i));
++
++  const head = columns.map((c, i) => merged.has(i)
++    ? '<th class="gap" scope="col"></th>'
++    : `<th scope="col">${clockLabel(c.start)} – ${clockLabel(c.end)}</th>`).join('');
++
++  const rows = m.days.map((day, rowIndex) => {
++    const cells: string[] = [];
++    let i = 0;
++    while (i < columns.length) {
++      const c = columns[i];
++      const slot = kindOf(day, c);
++      if (merged.has(i)) {
++        if (rowIndex === 0) {
++          const label = slot?.label ?? (slot?.kind === 'LUNCH' ? 'Lunch' : 'Break');
++          const mins = toMin(c.end) - toMin(c.start);
++          const text = slot?.kind === 'LUNCH' ? `${label.toUpperCase().startsWith('LUNCH') ? 'LUNCH' : label} (${mins} Mins)` : label;
++          cells.push(`<td class="gap" rowspan="${m.days.length}"><span>${esc(text)}</span></td>`);
++        }
++        i++; continue;
++      }
++      if (!slot || slot.kind !== 'TEACHING') {
++        cells.push(slot ? `<td class="gapcell">${esc(slot.label ?? (slot.kind === 'LUNCH' ? 'Lunch' : 'Break'))}</td>` : '<td class="empty"></td>');
++        i++; continue;
++      }
++      const here = m.sessions.filter(s => s.day === day.day && s.start === c.start);
++      if (here.length === 0) { cells.push('<td class="cell"></td>'); i++; continue; }
++      // Span every following teaching period that the longest session here still covers.
++      const end = here.reduce((a, s) => (toMin(s.end) > toMin(a) ? s.end : a), here[0].end);
++      let span = 1;
++      for (let j = i + 1; j < columns.length; j++) {
++        const next = kindOf(day, columns[j]);
++        if (merged.has(j) || !next || next.kind !== 'TEACHING' || toMin(columns[j].end) > toMin(end)) break;
++        span++;
++      }
++      const body = here.map(s => {
++        const room = s.room && s.room !== m.lectureHall ? `<br><span class="room">${esc(s.room)}</span>` : '';
++        return `${esc(sessionTitle(s))}<br>${esc(s.teachers.join(' / '))}${room}`;
++      }).join('<hr>');
++      cells.push(`<td class="cell${span > 1 ? ' block' : ''}"${span > 1 ? ` colspan="${span}"` : ''}>${body}</td>`);
++      i += span;
++    }
++    return `<tr><th scope="row">${esc(DAY_LABEL[day.day] ?? day.day)}</th>${cells.join('')}</tr>`;
++  }).join('');
++
++  const half = Math.ceil(m.legend.length / 2);
++  const legendTable = (items: LegendRow[]) => `<table class="legend"><thead><tr><th>CODE</th><th>SUBJECT NAME</th><th>FACULTY</th></tr></thead><tbody>${
++    items.map(l => `<tr><td>${esc(l.code)}</td><td>${esc(l.name)}</td><td>${esc(l.faculty.join(' / '))}</td></tr>`).join('')}</tbody></table>`;
++
++  const published = m.status === 'PUBLISHED';
++  const notice = m.status == null
++    ? '<p class="notice">No published timetable applies on this date.</p>'
++    : published ? '' : `<p class="notice">Draft for review: version ${esc(m.versionNo ?? '')} is ${esc(String(m.status).toLowerCase())}, not published.</p>`;
++  const wef = published && m.effectiveFrom ? `w.e.f. ${wefLabel(m.effectiveFrom)}` : 'w.e.f. not published';
++  const cls = `Class: ${esc(m.semesterLabel)} Semester, ${m.degree ? `${esc(m.degree)} - ` : ''}${esc(m.division)} DIV.`;
++
++  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
++<meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Time-Table ${esc(m.semesterLabel)} Semester ${esc(m.division)} Division</title>
++<style>
++@page { size: A4 landscape; margin: 10mm; }
++* { box-sizing: border-box; }
++body { margin: 0; font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 12px; color: #000; background: #fff; }
++.sheet { max-width: 1120px; margin: 0 auto; padding: 14px 18px; }
++.brand { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid #7a7a7a; padding-bottom: 6px; flex-wrap: wrap; }
++.uni .name { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 26px; line-height: 1.05; }
++.uni .name::before { content: ""; display: inline-block; width: 12px; height: 26px; background: #b5121b; margin-right: 8px; vertical-align: -4px; }
++.uni .tag { font-size: 10px; color: #444; margin-left: 20px; }
++.uni .campus { font-size: 12px; margin-top: 4px; }
++.dept { font-variant: small-caps; font-size: 17px; letter-spacing: .03em; }
++h1 { text-align: center; font-size: 17px; font-weight: 400; margin: 10px 0 6px; }
++.notice { text-align: center; margin: 0 0 6px; font-weight: 700; color: #9c0006; }
++.meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-weight: 700; line-height: 1.45; margin-bottom: 4px; }
++.meta .right { text-align: right; }
++table.grid { border-collapse: collapse; width: 100%; table-layout: fixed; }
++.grid th, .grid td { border: 1px solid #000; padding: 3px 4px; text-align: center; vertical-align: middle; line-height: 1.3; }
++.grid thead th { font-weight: 700; white-space: nowrap; font-size: 11.5px; }
++.grid th[scope="row"], .grid thead th:first-child { width: 48px; font-weight: 700; text-align: left; }
++.grid td.cell { height: 54px; font-size: 11.5px; }
++.grid td.block { background: #fafafa; }
++.grid td.empty { background: #f4f4f4; }
++.grid .gap { width: 26px; padding: 0; }
++.grid td.gap span { writing-mode: vertical-rl; transform: rotate(180deg); font-weight: 700; letter-spacing: .15em; font-size: 10.5px; }
++.grid td.gapcell { font-size: 10.5px; font-weight: 700; }
++.grid hr { border: 0; border-top: 1px dashed #777; margin: 3px 0; }
++.room { font-size: 11px; }
++.legends { display: flex; gap: 32px; flex-wrap: wrap; margin-top: 10px; }
++table.legend { border-collapse: collapse; flex: 1 1 380px; }
++.legend th { text-align: left; font-size: 12px; padding: 1px 10px 2px 0; }
++.legend td { padding: 0 10px 1px 0; vertical-align: top; }
++.footer { margin-top: 8px; font-size: 10px; color: #444; }
++</style></head><body><div class="sheet">
++<header class="brand">
++  <div class="uni"><div class="name">${esc(INSTITUTION.name)}</div><div class="tag">${esc(INSTITUTION.tagline)}</div><div class="campus">${esc(INSTITUTION.campus)}</div></div>
++  <div class="dept">Department of ${esc(m.departmentName)}</div>
++</header>
++<h1>TENTATIVE TIME-TABLE</h1>
++${notice}
++<div class="meta"><div>${cls}<br>${esc(m.parity)} Semester: ${esc(m.yearLabel)}</div>
++<div class="right">Lecture Hall No. ${esc(m.lectureHall ?? '—')}<br>${wef}</div></div>
++<table class="grid"><thead><tr><th scope="col">Time</th>${head}</tr></thead><tbody>${rows}</tbody></table>
++<div class="legends">${legendTable(m.legend.slice(0, half))}${m.legend.length > half ? legendTable(m.legend.slice(half)) : ''}</div>
++<div class="footer">Generated by the timetable system. A room is shown in a cell only when it differs from the lecture hall.</div>
++</div></body></html>`;
++}
+diff -ruN a/backend/src/reports/service.ts b/backend/src/reports/service.ts
+--- a/backend/src/reports/service.ts	2026-11-15 08:45:16.137664706 +0000
++++ b/backend/src/reports/service.ts	2026-11-15 10:39:48.677062548 +0000
+@@ -3,9 +3,10 @@
+ import { HttpError, notFound } from '../http/errors.js';
+ import { DEPARTMENT_SCOPED_ROLES } from '../security/permissions.js';
+ import { deptOfSemester } from '../academic/structure.js';
+-import { toMinutes } from '../academic/timePolicy.js';
+ import { classifyWeeklyLoad, sumWeeklyHours } from '../faculty/rules.js';
+ import { esc, page, table } from './html.js';
++import { renderClassTimetable, GridSession, LegendRow } from './classTimetable.js';
++import type { Row } from '../index.js';
+ import { assertTermSemester } from '../academic/structure.js';
+ 
+ const scoped = (u: PublicUser) => DEPARTMENT_SCOPED_ROLES.includes(u.role);
+@@ -23,8 +24,13 @@
+   return { sem, dept: deptOfSemester({ schemes: await store.list('curriculum_schemes'), programs: await store.list('programs') }, Number(sem.scheme_id)) };
+ }
+ 
+-/** Class timetable: the grid for one division as published on a date (scan layout: days by time, lunch column, legend). */
+-export async function classTimetable(store: JsonStore, actor: PublicUser, sectionId: number, date: string | null): Promise<string> {
++/**
++ * Class timetable for one division, in the official layout (see classTimetable.ts).
++ * By default it shows the version PUBLISHED for the division's own department on the date. With versionId, the
++ * coordinator or administrator can print a version that is not yet published (marked as a draft); the version must
++ * belong to the division's term and department.
++ */
++export async function classTimetable(store: JsonStore, actor: PublicUser, sectionId: number, date: string | null, versionId: number | null = null): Promise<string> {
+   if (actor.role === 'STUDENT' || actor.role === 'FACULTY') throw new HttpError(403, 'FORBIDDEN', 'Reports are for the coordinator and administrator');
+   const section = await store.get('sections', sectionId);
+   if (!section) throw notFound();
+@@ -34,58 +40,91 @@
+   if (!term) throw notFound();
+   await assertTermSemester(store, Number(section.term_id), Number(section.semester_id), false);
+   const on = date ?? new Date().toISOString().slice(0, 10);
+-  const version = (await store.list('timetable_versions')).filter(v => Number(v.term_id) === Number(section.term_id) && v.status === 'PUBLISHED' && d10(v.effective_from)! <= on)
+-    .sort((a, b) => String(b.effective_from).localeCompare(String(a.effective_from)))[0];
++  const termVersions = (await store.list('timetable_versions')).filter(v => Number(v.term_id) === Number(section.term_id));
++  let version: Row | null = null;
++  if (versionId != null) {
++    version = termVersions.find(v => Number(v.id) === versionId) ?? null;
++    if (!version || (version.dept_id != null && Number(version.dept_id) !== dept)) throw notFound();
++  } else {
++    // The division's own department first; a historical term-wide version (dept_id null) only if the department has none.
++    const published = termVersions.filter(v => v.status === 'PUBLISHED' && d10(v.effective_from)! <= on)
++      .sort((a, b) => String(b.effective_from).localeCompare(String(a.effective_from)));
++    version = published.find(v => v.dept_id != null && Number(v.dept_id) === dept) ?? published.find(v => v.dept_id == null) ?? null;
++  }
+   const policy = dept == null ? null : await store.get('department_term_scheduling_policies', dept);
+-  const slots = (await store.list('time_slots')).filter(s => Number(s.term_id) === Number(section.term_id) &&
+-    Number(s.dept_id) === dept).sort((a, b) => toMinutes(hm(a.start_time)) - toMinutes(hm(b.start_time)));
+-  const columns = [...new Map(slots.map(s => [`${hm(s.start_time)}|${hm(s.end_time)}`, {
+-    start: hm(s.start_time), end: hm(s.end_time),
+-  }])).values()];
++  const slotRows = (await store.list('time_slots')).filter(s => Number(s.term_id) === Number(section.term_id) && Number(s.dept_id) === dept);
++  const workingDays = ((policy?.working_days as string[] | undefined) ?? []).filter(d => DAY_LABEL[d]);
++  const dayOrder = Object.keys(DAY_LABEL);
++  workingDays.sort((a, b) => dayOrder.indexOf(a) - dayOrder.indexOf(b));
++  const columns = [...new Map(slotRows.map(s => [`${hm(s.start_time)}|${hm(s.end_time)}`, { start: hm(s.start_time), end: hm(s.end_time) }])).values()];
++  const days = workingDays.map(day => ({ day, slots: slotRows.filter(s => String(s.day_name) === day).map(s => ({
++    start: hm(s.start_time), end: hm(s.end_time), kind: String(s.slot_type) as 'TEACHING' | 'LUNCH' | 'BREAK', label: s.label == null ? null : String(s.label),
++  })) }));
++
+   const subjects = new Map((await store.list('subjects')).map(s => [Number(s.id), s]));
+   const profiles = new Map((await store.list('faculty_profiles')).map(p => [Number(p.id), p]));
+   const rooms = new Map((await store.list('rooms')).map(r => [Number(r.id), r]));
+-  const batches = new Map((await store.list('batches')).map(b => [Number(b.id), b]));
+-  const sessions = version ? (await store.list('timetable_sessions')).filter(s => Number(s.version_id) === Number(version.id) && Number(s.section_id) === sectionId) : [];
+-
+-  const days = (policy?.working_days as string[] | undefined) ?? [];
+-  const slotFor = (day: string, start: string, end: string) => slots.find(s =>
+-    String(s.day_name) === day && hm(s.start_time) === start && hm(s.end_time) === end);
+-  const cellText = (day: string, start: string) => {
+-    const list = sessions.filter(s => s.day_name === day && hm(s.start_time) === start);
+-    return list.map(s => {
+-      const sub = subjects.get(Number(s.subject_id));
+-      const teacher = profiles.get(Number(s.faculty_id))?.short_name ?? profiles.get(Number(s.faculty_id))?.name ?? '';
+-      const room = rooms.get(Number(s.room_id))?.room_code ?? '';
+-      const batch = s.batch_id == null ? '' : ` (${esc(batches.get(Number(s.batch_id))?.batch_name)})`;
+-      return `<div><b>${esc(sub?.course_code)}</b> ${esc(sub?.short_name ?? '')}${batch}<br>${esc(teacher)}<br><u>${esc(room)}</u></div>`;
+-    }).join('<hr style="margin:2px 0">');
+-  };
+-  const head = `<tr><th class="left">Time</th>${columns.map(c => `<th>${esc(c.start)} – ${esc(c.end)}</th>`).join('')}</tr>`;
+-  const rows = days.map(day => `<tr><th class="left">${DAY_LABEL[day] ?? esc(day)}</th>${columns.map(c => {
+-    const slot = slotFor(day, c.start, c.end);
+-    if (slot?.slot_type === 'LUNCH') return `<td class="lunch">${esc(String(slot.label ?? 'Lunch'))}</td>`;
+-    if (slot?.slot_type === 'BREAK') return `<td class="break">${esc(String(slot.label ?? 'Break'))}</td>`;
+-    return `<td>${slot?.slot_type === 'TEACHING' ? cellText(day, c.start) : ''}</td>`;
+-  }).join('')}</tr>`).join('');
+-
+-  // Legend: the subjects, with the teachers, shown for this division.
+-  const legendRows = [...new Map(sessions.map(s => [Number(s.subject_id), s])).values()].map(s => {
++  const rows = version ? (await store.list('timetable_sessions')).filter(s => Number(s.version_id) === Number(version!.id) && Number(s.section_id) === sectionId) : [];
++  // One cell per class meeting: sessions of the same subject and part at the same time are merged (teachers joined).
++  const byMeeting = new Map<string, GridSession>();
++  for (const s of rows) {
+     const sub = subjects.get(Number(s.subject_id));
+-    const teachers = [...new Set(sessions.filter(x => Number(x.subject_id) === Number(s.subject_id)).map(x => profiles.get(Number(x.faculty_id))?.name ?? ''))];
+-    return [esc(sub?.course_code), esc(sub?.course_name), esc(teachers.join(', '))];
++    const key = `${s.day_name}|${hm(s.start_time)}|${s.subject_id}|${s.component}`;
++    const teacher = String(profiles.get(Number(s.faculty_id))?.name ?? '');
++    const existing = byMeeting.get(key);
++    if (existing) { if (teacher && !existing.teachers.includes(teacher)) existing.teachers.push(teacher); continue; }
++    byMeeting.set(key, { day: String(s.day_name), start: hm(s.start_time), end: hm(s.end_time), code: String(sub?.course_code ?? ''),
++      short: String(sub?.short_name ?? sub?.course_name ?? ''), component: String(s.component), teachers: teacher ? [teacher] : [],
++      room: String(rooms.get(Number(s.room_id))?.room_code ?? '') });
++  }
++  const sessions = [...byMeeting.values()];
++
++  // Legend in curriculum order, with every teacher who takes the subject in this division.
++  const lines = (await store.list('curriculum_lines')).filter(l => Number(l.semester_id) === Number(section.semester_id));
++  const orderOf = (subjectId: number) => {
++    const line = lines.find(l => Number(l.subject_id) === subjectId);
++    return line?.serial_no == null ? 999 : Number(line.serial_no);
++  };
++  const subjectIds = [...new Set(rows.map(s => Number(s.subject_id)))].sort((a, b) => orderOf(a) - orderOf(b) ||
++    String(subjects.get(a)?.course_code ?? '').localeCompare(String(subjects.get(b)?.course_code ?? '')));
++  const legend: LegendRow[] = subjectIds.map(id => {
++    const line = lines.find(l => Number(l.subject_id) === id);
++    const sub = subjects.get(id);
++    const faculty = [...new Set(rows.filter(s => Number(s.subject_id) === id).map(s => String(profiles.get(Number(s.faculty_id))?.name ?? '')).filter(Boolean))];
++    return { code: String(line?.course_code ?? sub?.course_code ?? ''), name: String(line?.course_name ?? sub?.course_name ?? ''), faculty };
+   });
++
++  // Lecture hall: the division's home room in force on the date, if one is recorded.
++  const home = (await store.list('section_room_assignments')).filter(a => Number(a.section_id) === sectionId && a.purpose === 'HOME_ROOM' &&
++    (!a.effective_from || d10(a.effective_from)! <= on) && (!a.effective_to || d10(a.effective_to)! >= on))
++    .sort((a, b) => String(b.effective_from ?? '').localeCompare(String(a.effective_from ?? '')))[0];
+   const deptRow = dept == null ? null : await store.get('departments', dept);
+-  const body = `<h1>KLE Technological University — Department of ${esc(deptRow?.name ?? '')}</h1>
+-<div class="meta"><div><b>Class:</b> ${esc(ROMAN[Number(sem.semester_no)] ?? sem.semester_no)} Semester, B.E. - ${esc(section.section_name)} DIV.</div>
+-<div><b>Term:</b> ${esc(term?.parity)} Semester ${esc(d10(term?.start_date))} to ${esc(d10(term?.end_date))}</div>
+-<div><b>w.e.f.:</b> ${esc(version ? d10(version.effective_from) : 'not published')}</div></div>
+-${version ? '' : '<p><b>No published timetable applies on this date.</b></p>'}
+-<table><thead>${head}</thead><tbody>${rows}</tbody></table>
+-<h2>Legend</h2>
+-${table(['Code', 'Subject', 'Faculty'], legendRows, [0, 1, 2])}
+-<div class="footer">Generated by the timetable system. Room and teacher names as recorded in the system.</div>`;
+-  return page(`Timetable ${section.section_name}`, body);
++  const scheme = await store.get('curriculum_schemes', Number(sem.scheme_id));
++  const program = scheme ? await store.get('programs', Number(scheme.program_id)) : null;
++  const degreeRaw = program?.degree_label ? String(program.degree_label).trim() : '';
++  const year = await store.get('academic_years', Number(term.year_id));
++  const yearLabel = String(year?.label ?? '').replace(/\s*-\s*/, ' - ');
++
++  return renderClassTimetable({
++    departmentName: titleCase(String(deptRow?.name ?? '')),
++    semesterLabel: ROMAN[Number(sem.semester_no)] ?? String(sem.semester_no),
++    degree: degreeRaw ? (degreeRaw.endsWith('.') ? degreeRaw : `${degreeRaw}.`) : null,
++    division: String(section.section_name),
++    parity: String(term.parity),
++    yearLabel,
++    lectureHall: home ? String(rooms.get(Number(home.room_id))?.room_code ?? '') || null : null,
++    effectiveFrom: version ? d10(version.effective_from) : null,
++    status: version ? String(version.status) : null,
++    versionNo: version ? Number(version.version_no) : null,
++    columns, days, sessions, legend,
++  });
++}
++
++/** "computer science and engineering" -> "Computer Science and Engineering" (small words stay lower case). */
++function titleCase(s: string): string {
++  const small = new Set(['and', 'of', 'the', 'for', 'in', 'on', '&']);
++  return s.split(/\s+/).filter(Boolean).map((w, i) => (i > 0 && small.has(w.toLowerCase())) ? w.toLowerCase()
++    : (w === w.toLowerCase() ? w[0].toUpperCase() + w.slice(1) : w)).join(' ');
+ }
+ 
+ /** Subject allotment for a semester: L-T-P hours from the components, and the teachers per division. */
+diff -ruN a/backend/tests/classTimetableLayout.test.ts b/backend/tests/classTimetableLayout.test.ts
+--- a/backend/tests/classTimetableLayout.test.ts	1970-01-01 00:00:00.000000000 +0000
++++ b/backend/tests/classTimetableLayout.test.ts	2026-11-15 10:39:24.406128112 +0000
+@@ -0,0 +1,120 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import { renderClassTimetable, clockLabel, wefLabel, sessionTitle, ClassTimetableModel } from '../src/reports/classTimetable.js';
++import { twoDepartments, saveDraft, publishVersion } from './support/twoDepartments.js';
++
++const DAYS = ['MON', 'TUE', 'WED'];
++const grid = (extraSat = false): Pick<ClassTimetableModel, 'columns' | 'days'> => {
++  const teach = [['08:00', '09:00'], ['09:00', '10:00'], ['10:00', '11:00'], ['13:30', '14:30'], ['14:30', '15:30']];
++  const columns = [...teach, ['12:45', '13:30']].map(([start, end]) => ({ start, end }));
++  const days = [...DAYS, ...(extraSat ? ['SAT'] : [])].map(day => ({ day, slots: [
++    ...teach.map(([start, end]) => ({ start, end, kind: 'TEACHING' as const, label: null })),
++    { start: '12:45', end: '13:30', kind: 'LUNCH' as const, label: 'Lunch' },
++  ] }));
++  return { columns, days };
++};
++const base = (over: Partial<ClassTimetableModel> = {}): ClassTimetableModel => ({
++  departmentName: 'Computer Science and Engineering', semesterLabel: 'III', degree: 'B.E.', division: 'C', parity: 'ODD', yearLabel: '2026 - 27',
++  lectureHall: 'MB105', effectiveFrom: '2026-09-07', status: 'PUBLISHED', versionNo: 2, ...grid(), sessions: [], legend: [], ...over,
++});
++
++test('layout: clock labels, w.e.f. wording and cell titles follow the official sheet', () => {
++  assert.equal(clockLabel('08:00'), '08.00');
++  assert.equal(clockLabel('13:30'), '01.30');
++  assert.equal(clockLabel('12:30'), '12.30');
++  assert.equal(wefLabel('2026-09-07'), '7<sup>th</sup> September 2026');
++  assert.equal(wefLabel('2026-09-01'), '1<sup>st</sup> September 2026');
++  assert.equal(wefLabel('2026-09-12'), '12<sup>th</sup> September 2026');
++  assert.equal(wefLabel('2026-09-22'), '22<sup>nd</sup> September 2026');
++  assert.equal(sessionTitle({ code: '26EMAB228', short: 'DMS', component: 'TUTORIAL' }), '26EMAB228 – DMS-T');
++  assert.equal(sessionTitle({ code: '26ECSC209', short: 'OSPP', component: 'LAB' }), '26ECSC209 – OSPP Lab');
++  assert.equal(sessionTitle({ code: '26ECSC205', short: 'Algorithms Lab', component: 'LAB' }), '26ECSC205 – Algorithms Lab');
++  assert.equal(sessionTitle({ code: '26ECSC204', short: 'SE', component: 'THEORY' }), '26ECSC204 – SE');
++});
++
++test('layout: the header carries the class, term, lecture hall and effective date from the model', () => {
++  const h = renderClassTimetable(base());
++  assert.ok(h.includes('Department of Computer Science and Engineering'));
++  assert.ok(h.includes('Class: III Semester, B.E. - C DIV.'));
++  assert.ok(h.includes('ODD Semester: 2026 - 27'));
++  assert.ok(h.includes('Lecture Hall No. MB105'));
++  assert.ok(h.includes('w.e.f. 7<sup>th</sup> September 2026'));
++});
++
++test('layout: a multi-period session spans its periods, and the lunch column is one merged cell for every day', () => {
++  const h = renderClassTimetable(base({ sessions: [
++    { day: 'WED', start: '13:30', end: '15:30', code: 'X205', short: 'Algorithms Lab', component: 'LAB', teachers: ['A', 'B'], room: 'Lab 1' },
++    { day: 'MON', start: '08:00', end: '09:00', code: 'X204', short: 'SE', component: 'THEORY', teachers: ['C'], room: 'MB105' },
++  ] }));
++  assert.ok(h.includes('<td class="cell block" colspan="2">X205 – Algorithms Lab<br>A / B<br><span class="room">Lab 1</span></td>'), h);
++  assert.ok(h.includes('<td class="gap" rowspan="3"><span>LUNCH (45 Mins)</span></td>'));
++  assert.equal((h.match(/class="gap" rowspan/g) ?? []).length, 1, 'drawn once');
++  // The class in the lecture hall does not repeat the room; the lab in another room shows it.
++  assert.ok(h.includes('X204 – SE<br>C</td>'));
++  // Every row fills every period column: 5 periods per day, the lab counting as 2.
++  const wed = h.split('<th scope="row">Wed</th>')[1].split('</tr>')[0];
++  const cols = (wed.match(/<td class="cell(?: block)?"(?: colspan="(\d+)")?/g) ?? []).reduce((n, t) => n + Number(/colspan="(\d+)"/.exec(t)?.[1] ?? 1), 0);
++  assert.equal(cols, 5);
++});
++
++test('layout: a day without the lunch window (e.g. a short Saturday) is not merged with the others', () => {
++  const g = grid(true);
++  g.days[3].slots = g.days[3].slots.filter(s => s.kind === 'TEACHING' && s.start < '12:00');
++  const h = renderClassTimetable(base({ ...g }));
++  assert.ok(!h.includes('rowspan="4"'), 'lunch is not merged when Saturday has no lunch');
++  assert.ok(h.includes('<th scope="row">Sat</th>'));
++  assert.ok(h.includes('<td class="gapcell">Lunch</td>'), 'weekday lunch drawn per day instead');
++});
++
++test('layout: the legend lists code, subject and every teacher, split into two columns', () => {
++  const legend = ['A', 'B', 'C', 'D', 'E'].map(x => ({ code: `C${x}`, name: `Subject ${x}`, faculty: [`T${x}1`, `T${x}2`] }));
++  const h = renderClassTimetable(base({ legend }));
++  assert.equal((h.match(/<table class="legend">/g) ?? []).length, 2);
++  assert.ok(h.includes('<td>CA</td><td>Subject A</td><td>TA1 / TA2</td>'));
++});
++
++test('layout: a version that is not published is marked as a draft and has no w.e.f. date', () => {
++  const h = renderClassTimetable(base({ status: 'APPROVED', effectiveFrom: null, versionNo: 4 }));
++  assert.ok(h.includes('Draft for review: version 4 is approved, not published.'));
++  assert.ok(h.includes('w.e.f. not published'));
++  const none = renderClassTimetable(base({ status: null, effectiveFrom: null, versionNo: null }));
++  assert.ok(none.includes('No published timetable applies on this date.'));
++});
++
++test('layout: names are escaped', () => {
++  const h = renderClassTimetable(base({ departmentName: '<script>x</script>', sessions: [
++    { day: 'MON', start: '08:00', end: '09:00', code: '<b>', short: 'S&T', component: 'THEORY', teachers: ['"Q"'], room: '' },
++  ] }));
++  assert.ok(!h.includes('<script>x</script>'));
++  assert.ok(h.includes('&lt;b&gt; – S&amp;T<br>&quot;Q&quot;'));
++});
++
++test('report: each division shows its own department’s published timetable, not another department’s', async () => {
++  const w = await twoDepartments({ sharedRooms: 2, label: 'rep-dept' });
++  const cs = await saveDraft(w.cs.coord, w.term.id);
++  await publishVersion(w, w.cs.coord, cs.version_id);
++  const ec = await saveDraft(w.ec.coord, w.term.id);
++  // EC published later with a later date: the term's latest published version belongs to EC.
++  await w.ec.coord.post(`/api/timetable/versions/${ec.version_id}/submit`);
++  await w.admin.post(`/api/timetable/versions/${ec.version_id}/review`, { decision: 'APPROVE' });
++  assert.equal((await w.admin.post(`/api/timetable/versions/${ec.version_id}/publish`, { effective_from: '2026-07-15' })).status, 200);
++  const h = (await w.cs.coord.get(`/api/reports/class-timetable?section_id=${w.cs.section.id}&date=2026-08-01`)).body as string;
++  assert.ok(h.includes('CS501'), 'CS division shows the CS timetable');
++  assert.ok(!h.includes('EC501'), 'and nothing from the EC timetable');
++  assert.ok(h.includes('w.e.f. 1<sup>st</sup> July 2026'), 'with the CS effective date');
++});
++
++test('report: a draft version prints in the same layout for its own department only', async () => {
++  const w = await twoDepartments({ sharedRooms: 2, label: 'rep-draft' });
++  const cs = await saveDraft(w.cs.coord, w.term.id);
++  const own = await w.cs.coord.get(`/api/reports/class-timetable?section_id=${w.cs.section.id}&version_id=${cs.version_id}`);
++  assert.equal(own.status, 200);
++  assert.ok((own.body as string).includes('Draft for review: version 1 is draft, not published.'));
++  assert.ok((own.body as string).includes('CS501'));
++  // EC cannot print the CS division, nor a CS version through an EC division.
++  assert.equal((await w.ec.coord.get(`/api/reports/class-timetable?section_id=${w.cs.section.id}&version_id=${cs.version_id}`)).status, 404);
++  assert.equal((await w.ec.coord.get(`/api/reports/class-timetable?section_id=${w.ec.section.id}&version_id=${cs.version_id}`)).status, 404);
++  // Without a version, the unpublished draft is not shown.
++  const def = (await w.cs.coord.get(`/api/reports/class-timetable?section_id=${w.cs.section.id}&date=2026-08-01`)).body as string;
++  assert.ok(def.includes('No published timetable applies on this date.'));
++});
+diff -ruN a/backend/tests/reports.test.ts b/backend/tests/reports.test.ts
+--- a/backend/tests/reports.test.ts	2026-11-15 08:45:16.163127545 +0000
++++ b/backend/tests/reports.test.ts	2026-11-15 10:39:11.037525171 +0000
+@@ -19,18 +19,23 @@
+   assert.equal(esc('<script>x</script> & "y"'), '&lt;script&gt;x&lt;/script&gt; &amp; &quot;y&quot;');
+ });
+ 
+-test('the class timetable shows the grid, the lunch column, the legend and the w.e.f. date', async () => {
++test('the class timetable uses the official layout: header, merged lunch column, grid, legend and w.e.f. date', async () => {
+   const w = await world();
+   await published(w);
+   const A = (await w.admin.get('/api/academic/sections')).body.data[0];
+   const r = await w.coordC.get(`/api/reports/class-timetable?section_id=${A.id}&date=2026-08-10`);
+   assert.equal(r.status, 200);
+   const h = r.body as unknown as string;
+-  assert.ok(typeof h === 'string' && h.includes('Class:'), 'class heading');
+-  assert.ok(h.includes('<td class="lunch">Lunch</td>'), 'configured lunch slot is rendered in the grid');
+-  assert.ok(h.includes('CS501'), 'subject code in the grid and the legend');
+-  assert.ok(h.includes('w.e.f.:') && h.includes('2026-08-01'), 'effective date');
+-  assert.ok(h.includes('R101') || h.includes('LAB1'), 'room numbers shown');
++  assert.ok(h.includes('TENTATIVE TIME-TABLE'), 'official title');
++  assert.ok(h.includes('Department of CS'), 'department line');
++  assert.ok(h.includes('Class: V Semester, A DIV.'), 'class line from the semester and division');
++  assert.ok(h.includes('ODD Semester: 2026 - 27'), 'term line from the parity and academic year');
++  assert.ok(h.includes('w.e.f. 1<sup>st</sup> August 2026'), 'effective date in words');
++  assert.ok(/<td class="gap" rowspan="5"><span>LUNCH \(60 Mins\)<\/span><\/td>/.test(h), 'one merged lunch cell for the five working days');
++  assert.ok(h.includes('CS501 – Compilers'), 'code and name in the grid');
++  assert.ok(h.includes('<th>CODE</th><th>SUBJECT NAME</th><th>FACULTY</th>'), 'legend headings');
++  assert.ok(h.includes('R101') || h.includes('LAB1'), 'rooms shown when no lecture hall is recorded');
++  assert.ok(!h.includes('Draft for review'), 'a published version is not marked as a draft');
+   await w.close();
+ });
+ 
+diff -ruN a/frontend/src/pages/Reports.tsx b/frontend/src/pages/Reports.tsx
+--- a/frontend/src/pages/Reports.tsx	2026-11-15 08:45:16.235527191 +0000
++++ b/frontend/src/pages/Reports.tsx	2026-11-15 10:40:29.796261981 +0000
+@@ -5,6 +5,14 @@
+ interface Section { id: number; section_name: string; semester_id: number; term_id: number }
+ interface Semester { id: number; semester_no: number }
+ interface Year { id: number; label: string }
++interface Version { id: number; version_no: number; status: string }
++
++/** The class timetable link: the published timetable on a date, or one saved version printed as a draft. */
++export function classTimetableUrl(sectionId: string, date: string, versionId: string): string {
++  return versionId
++    ? `/api/reports/class-timetable?section_id=${sectionId}&version_id=${versionId}`
++    : `/api/reports/class-timetable?section_id=${sectionId}&date=${date}`;
++}
+ 
+ export default function Reports() {
+   const { terms, termId, setTermId } = useTerms();
+@@ -15,18 +23,26 @@
+   const [semesterId, setSemesterId] = useState('');
+   const [yearId, setYearId] = useState('');
+   const [date, setDate] = useState(new Date().toISOString().slice(0, 10));
++  const [versions, setVersions] = useState<Version[]>([]);
++  const [versionId, setVersionId] = useState('');
+ 
+   useEffect(() => {
+     void Promise.all([api.get<Section[]>('/api/academic/sections'), api.get<Semester[]>('/api/academic/semesters'), api.get<Year[]>('/api/academic/years')])
+       .then(([s, sem, y]) => { setSections(s); setSemesters(sem); setYears(y); if (y.length) setYearId(String(y[y.length - 1].id)); }).catch(() => undefined);
+   }, []);
++  useEffect(() => {
++    setVersionId(''); setVersions([]);
++    if (termId == null) return;
++    void api.get<Version[]>(`/api/timetable/terms/${termId}/versions`).then(setVersions).catch(() => setVersions([]));
++  }, [termId]);
++  const semesterNo = (id: number) => semesters.find(x => x.id === id)?.semester_no;
+   const open = (url: string) => window.open(url, '_blank', 'noopener');
+ 
+   return (
+     <>
+       <div className="card">
+         <h2>Reports</h2>
+-        <p className="note">Each report opens in a new tab, ready to print.</p>
++        <p className="note">Each report opens in a new tab, ready to print. The class timetable uses the official layout; a version that is not published is marked as a draft.</p>
+         <div className="row"><TermPicker terms={terms} termId={termId} onChange={setTermId} /></div>
+       </div>
+       <div className="card">
+@@ -34,9 +50,15 @@
+         <div className="row">
+           <label><span>Division</span>
+             <select value={sectionId} onChange={e => setSectionId(e.target.value)}><option value="">Choose</option>
+-              {sections.filter(s => termId == null || s.term_id === termId).map(s => <option key={s.id} value={s.id}>Division {s.section_name}</option>)}</select></label>
+-          <label><span>As on</span><input type="date" value={date} onChange={e => setDate(e.target.value)} /></label>
+-          <button className="btn" type="button" disabled={!sectionId} onClick={() => open(`/api/reports/class-timetable?section_id=${sectionId}&date=${date}`)}>Open</button>
++              {sections.filter(s => termId == null || s.term_id === termId)
++                .sort((a, b) => (semesterNo(a.semester_id) ?? 0) - (semesterNo(b.semester_id) ?? 0) || a.section_name.localeCompare(b.section_name))
++                .map(s => <option key={s.id} value={s.id}>{semesterNo(s.semester_id) != null ? `Sem ${semesterNo(s.semester_id)} – ` : ''}Division {s.section_name}</option>)}</select></label>
++          <label><span>Timetable</span>
++            <select value={versionId} onChange={e => setVersionId(e.target.value)}>
++              <option value="">Published, as on the date</option>
++              {versions.map(v => <option key={v.id} value={v.id}>Version {v.version_no} ({v.status.toLowerCase()})</option>)}</select></label>
++          {!versionId && <label><span>As on</span><input type="date" value={date} onChange={e => setDate(e.target.value)} /></label>}
++          <button className="btn" type="button" disabled={!sectionId} onClick={() => open(classTimetableUrl(sectionId, date, versionId))}>Open</button>
+         </div>
+       </div>
+       <div className="card">
+diff -ruN a/frontend/src/test/reports.test.tsx b/frontend/src/test/reports.test.tsx
+--- a/frontend/src/test/reports.test.tsx	1970-01-01 00:00:00.000000000 +0000
++++ b/frontend/src/test/reports.test.tsx	2026-11-15 10:40:49.389525142 +0000
+@@ -0,0 +1,43 @@
++import { describe, it, expect, afterEach, vi } from 'vitest';
++import { render, screen, cleanup, waitFor } from '@testing-library/react';
++import userEvent from '@testing-library/user-event';
++import { MemoryRouter } from 'react-router-dom';
++import { SessionProvider } from '../components/Session';
++import Reports, { classTimetableUrl } from '../pages/Reports';
++import { installFetch, meReply, Route } from './server';
++
++let stop: (() => void) | null = null;
++afterEach(() => { cleanup(); stop?.(); stop = null; vi.restoreAllMocks(); });
++const serve = (routes: Route[]) => { const s = installFetch(routes); stop = s.restore; return s; };
++
++const ROUTES: Route[] = [
++  { method: 'GET', path: '/api/auth/me', reply: () => ({ data: meReply({ permissions: ['reports.generate', 'timetable.view_published'] }) }) },
++  { method: 'GET', path: '/api/academic/terms', reply: () => ({ data: [{ id: 7, year_id: 1, parity: 'ODD', start_date: '2026-07-01', end_date: '2026-12-31' }] }) },
++  { method: 'GET', path: '/api/academic/sections', reply: () => ({ data: [
++    { id: 11, section_name: 'A', semester_id: 2, term_id: 7 }, { id: 12, section_name: 'A', semester_id: 1, term_id: 7 }] }) },
++  { method: 'GET', path: '/api/academic/semesters', reply: () => ({ data: [{ id: 1, semester_no: 3 }, { id: 2, semester_no: 5 }] }) },
++  { method: 'GET', path: '/api/academic/years', reply: () => ({ data: [{ id: 1, label: '2026-27' }] }) },
++  { method: 'GET', path: /\/api\/timetable\/terms\/7\/versions/, reply: () => ({ data: [{ id: 41, version_no: 3, status: 'APPROVED' }] }) },
++];
++
++describe('reports: class timetable', () => {
++  it('builds the published-on-date link, or the draft link for a chosen version', () => {
++    expect(classTimetableUrl('11', '2026-09-07', '')).toBe('/api/reports/class-timetable?section_id=11&date=2026-09-07');
++    expect(classTimetableUrl('11', '2026-09-07', '41')).toBe('/api/reports/class-timetable?section_id=11&version_id=41');
++  });
++
++  it('names each division with its semester and lets the coordinator open a saved version', async () => {
++    serve(ROUTES);
++    const opened = vi.spyOn(window, 'open').mockImplementation(() => null);
++    render(<MemoryRouter><SessionProvider><Reports /></SessionProvider></MemoryRouter>);
++    expect(await screen.findByRole('option', { name: 'Sem 3 – Division A' })).toBeInTheDocument();
++    expect(screen.getByRole('option', { name: 'Sem 5 – Division A' })).toBeInTheDocument();
++    const division = screen.getByRole('combobox', { name: 'Division' });
++    const timetable = screen.getByRole('combobox', { name: 'Timetable' });
++    await userEvent.selectOptions(division, '11');
++    await waitFor(() => expect(screen.getByRole('option', { name: 'Version 3 (approved)' })).toBeInTheDocument());
++    await userEvent.selectOptions(timetable, '41');
++    await userEvent.click(screen.getAllByRole('button', { name: 'Open' })[0]);
++    expect(opened).toHaveBeenCalledWith('/api/reports/class-timetable?section_id=11&version_id=41', '_blank', 'noopener');
++  });
++});

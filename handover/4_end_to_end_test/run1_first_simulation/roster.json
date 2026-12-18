@@ -1,0 +1,202 @@
+[
+ {
+  "n": 1,
+  "staff_code": "CSF001",
+  "name": "Dr. Rajashri Khanai",
+  "short": "Rajashri Khanai",
+  "email": "faculty01@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 2,
+  "staff_code": "CSF002",
+  "name": "Dr. Prema T. Akkasligar",
+  "short": "Prema Akkasligar",
+  "email": "faculty02@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 3,
+  "staff_code": "CSF003",
+  "name": "Dr. Manisha Tapale",
+  "short": "Manisha Tapale",
+  "email": "faculty03@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 4,
+  "staff_code": "CSF004",
+  "name": "Dr. Priyanka Gavade",
+  "short": "Priyanka Gavade",
+  "email": "faculty04@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 5,
+  "staff_code": "CSF005",
+  "name": "Dr. Ryan D",
+  "short": "Ryan D",
+  "email": "faculty05@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 6,
+  "staff_code": "CSF006",
+  "name": "Dr. Salma Shahapur",
+  "short": "Salma Shahapur",
+  "email": "faculty06@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 7,
+  "staff_code": "CSF007",
+  "name": "Dr. Niranjan Muchandi",
+  "short": "Niranjan Muchandi",
+  "email": "faculty07@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 8,
+  "staff_code": "CSF008",
+  "name": "Dr. Santosh Pattar",
+  "short": "Santosh Pattar",
+  "email": "faculty08@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 9,
+  "staff_code": "CSF009",
+  "name": "Mr. Gambhir Halse",
+  "short": "Gambhir Halse",
+  "email": "faculty09@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 10,
+  "staff_code": "CSF010",
+  "name": "Mr. U. V. Somanatti",
+  "short": "U V Somanatti",
+  "email": "faculty10@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 11,
+  "staff_code": "CSF011",
+  "name": "Mrs. Vaishali Parab",
+  "short": "Vaishali Parab",
+  "email": "faculty11@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 12,
+  "staff_code": "CSF012",
+  "name": "Miss. Savita Bagewadi",
+  "short": "Savita Bagewadi",
+  "email": "faculty12@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 13,
+  "staff_code": "CSF013",
+  "name": "Mrs. Priyanka Patil",
+  "short": "Priyanka Patil",
+  "email": "faculty13@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 14,
+  "staff_code": "CSF014",
+  "name": "Mr. Amey Muchandi",
+  "short": "Amey Muchandi",
+  "email": "faculty14@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 15,
+  "staff_code": "CSF015",
+  "name": "Ms. Madhu Rani",
+  "short": "Madhu Rani",
+  "email": "faculty15@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 16,
+  "staff_code": "CSF016",
+  "name": "Ms. Tahassum",
+  "short": "Tahassum",
+  "email": "faculty16@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 17,
+  "staff_code": "CSF017",
+  "name": "Mrs. Veena Badiger",
+  "short": "Veena Badiger",
+  "email": "faculty17@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 18,
+  "staff_code": "CSF018",
+  "name": "Ms. Supriya Belkar",
+  "short": "Supriya Belkar",
+  "email": "faculty18@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 19,
+  "staff_code": "CSF019",
+  "name": "Ms. Shrigouri Mullur",
+  "short": "Shrigouri Mullur",
+  "email": "faculty19@example.invalid",
+  "note": "MCA"
+ },
+ {
+  "n": 20,
+  "staff_code": "CSF020",
+  "name": "Ms. Soumya Malagi",
+  "short": "Soumya Malagi",
+  "email": "faculty20@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 21,
+  "staff_code": "CSF021",
+  "name": "Ms. Sushmita P",
+  "short": "Sushmita P",
+  "email": "faculty21@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 22,
+  "staff_code": "CSF023",
+  "name": "Ms. Anjana M. Jalannavar",
+  "short": "Anjana Jalannavar",
+  "email": "faculty22@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 23,
+  "staff_code": "CSF024",
+  "name": "Ms. Laxmi Payannavar",
+  "short": "Laxmi Payannavar",
+  "email": "faculty23@example.invalid",
+  "note": ""
+ },
+ {
+  "n": 24,
+  "staff_code": "CSF025",
+  "name": "Ms. Seema K.",
+  "short": "Seema K",
+  "email": "faculty24@example.invalid",
+  "note": "new staff"
+ },
+ {
+  "n": 25,
+  "staff_code": "CSF026",
+  "name": "Mrs. Renuka",
+  "short": "Renuka",
+  "email": "faculty25@example.invalid",
+  "note": "APP"
+ }
+]

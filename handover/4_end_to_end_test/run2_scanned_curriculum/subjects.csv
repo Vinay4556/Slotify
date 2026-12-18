@@ -1,0 +1,17 @@
+course_code,course_name,short_name,category,credits
+24EMAB201,Discrete Mathematical Structures,DMS,PC,4
+25ECSC208,Database Management System,DBMS,PC,4
+24ECSC205,Design and Analysis of Algorithms,DAA,PC,4
+25ECSC209,Operating System Principles and Programming,OSPP,PC,5
+25ECSC203,Principles of Compiler Design,PCD,PC,4
+24ECSP206,Algorithms Lab,AL,PC,1.5
+25ECSP204,Database Applications Lab,DBAL,PC,1.5
+25ECSC304,Cryptography and Network Security,CNS,PC,4
+25ECSC312,Wireless and Mobile Networks,WMN,PC,4
+26ECSC313,Microcontroller & Embedded Systems,MCES,PC,4
+26ECSC309,Deep Learning,DL,PC,4
+25ECSW301,Mini Project,MINIPROJ,PW,3
+26ECSP309,Deep Learning Lab,DLL,PC,1.5
+25ECSC404,Full Stack Web Development,FSWD,PC,3
+25ECSC405,Multicore Architecture and Programming,MAP,PC,3
+20ECSW401,Senior Design Project,SDP,PW,6

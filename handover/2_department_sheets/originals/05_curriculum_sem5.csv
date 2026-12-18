@@ -1,0 +1,9 @@
+﻿serial,course_code,course_name,category,printed_structure,credits,elective_group
+1,25ECSC304,Cryptography and Network Security,PC,3-0-1,4,
+2,25ECSC312,Wireless and Mobile Networks,PC,3-0-1,4,
+3,26ECSC313,Microcontroller & Embedded Systems,PC,3-0-1,4,
+4,26ECSC309,Deep Learning,PC,4-0-0,4,
+5,25ECSW301,Mini Project,PW,0-0-3,3,
+6,26ECP309,Deep Learning Lab,PC,0-0-1.5,1.5,
+7,XXECSE3XX,Professional Elective-1,PE,3-0-0,3,PE1
+8,23EHSA303,Arithmetical Thinking & Analytical Reasoning,HSS,0-0-0,0,

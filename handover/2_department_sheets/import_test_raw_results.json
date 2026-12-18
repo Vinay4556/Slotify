@@ -1,0 +1,783 @@
+[
+ {
+  "kind": "rooms",
+  "file": "01_rooms.csv",
+  "upload_id": 2,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 11,
+   "changed": 0,
+   "unchanged": 0,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0,
+  "applied": {
+   "created": 11,
+   "updated": 0,
+   "problems_skipped": 0,
+   "not_in_file_untouched": 0
+  }
+ },
+ {
+  "kind": "faculty",
+  "file": "02_faculty.csv",
+  "upload_id": 3,
+  "status": "PREVIEW",
+  "unrecognized": [
+   "remarks"
+  ],
+  "missing_required": [],
+  "counts": {
+   "new": 0,
+   "changed": 0,
+   "same": 0,
+   "problems": 25
+  },
+  "problems": [
+   [
+    2,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    3,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    4,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    5,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    6,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    7,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    8,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    9,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    10,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    11,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    12,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    13,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    14,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    15,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    16,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    17,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    18,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    19,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    20,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    21,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    22,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    23,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    24,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    25,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    26,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ]
+  ],
+  "not_in_file": 0,
+  "applied": {
+   "created": 0,
+   "updated": 0,
+   "logins_created": 0,
+   "problems_skipped": 25,
+   "not_in_file_untouched": 0,
+   "note": "Imported faculty accounts have a secure unrevealed credential. An administrator must reset each account before its first sign-in."
+  }
+ },
+ {
+  "kind": "subjects",
+  "file": "03_subjects_odd_semesters.csv",
+  "upload_id": 4,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 24,
+   "changed": 0,
+   "same": 0,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0,
+  "applied": {
+   "created": 24,
+   "updated": 0,
+   "problems_skipped": 0,
+   "not_in_file_untouched": 0,
+   "curriculum_lines_changed": 0
+  }
+ },
+ {
+  "kind": "curriculum",
+  "file": "04_curriculum_sem3.csv",
+  "upload_id": 5,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 8,
+   "changed": 0,
+   "same": 0,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0,
+  "applied": {
+   "lines_created": 8,
+   "lines_updated": 0,
+   "subjects_created": 0,
+   "problems_skipped": 0,
+   "not_in_file_untouched": 0,
+   "all_unverified": true
+  }
+ },
+ {
+  "kind": "curriculum",
+  "file": "05_curriculum_sem5.csv",
+  "upload_id": 6,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 8,
+   "changed": 0,
+   "same": 0,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0,
+  "applied": {
+   "lines_created": 8,
+   "lines_updated": 0,
+   "subjects_created": 0,
+   "problems_skipped": 0,
+   "not_in_file_untouched": 0,
+   "all_unverified": true
+  }
+ },
+ {
+  "kind": "curriculum",
+  "file": "06_curriculum_sem7.csv",
+  "upload_id": 7,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 6,
+   "changed": 0,
+   "same": 0,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0,
+  "applied": {
+   "lines_created": 6,
+   "lines_updated": 0,
+   "subjects_created": 0,
+   "problems_skipped": 0,
+   "not_in_file_untouched": 0,
+   "all_unverified": true
+  }
+ },
+ {
+  "kind": "students",
+  "file": "07_students_sem3.csv",
+  "upload_id": 8,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 16,
+   "changed": 0,
+   "same": 0,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0,
+  "applied": {
+   "created": 16,
+   "accounts_created": 16,
+   "updated": 0,
+   "problems_skipped": 0,
+   "not_in_file_untouched": 0,
+   "passwords_set_by_admin": 0
+  }
+ },
+ {
+  "kind": "students",
+  "file": "08_students_sem5.csv",
+  "upload_id": 9,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 16,
+   "changed": 0,
+   "same": 0,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0,
+  "applied": {
+   "created": 16,
+   "accounts_created": 16,
+   "updated": 0,
+   "problems_skipped": 0,
+   "not_in_file_untouched": 0,
+   "passwords_set_by_admin": 0
+  }
+ },
+ {
+  "kind": "students",
+  "file": "09_students_sem7.csv",
+  "upload_id": 10,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 16,
+   "changed": 0,
+   "same": 0,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0,
+  "applied": {
+   "created": 16,
+   "accounts_created": 16,
+   "updated": 0,
+   "problems_skipped": 0,
+   "not_in_file_untouched": 0,
+   "passwords_set_by_admin": 0
+  }
+ },
+ {
+  "kind": "electives",
+  "file": "10_elective_choices_sem5.csv (before options exist)",
+  "upload_id": 11,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "assigned": 0,
+   "full": 0,
+   "duplicate": 0,
+   "problems": 16
+  },
+  "problems": [
+   [
+    2,
+    "Option 25ECSE347 is not offered in this semester's elective slots"
+   ],
+   [
+    3,
+    "Option 26ECSE346 is not offered in this semester's elective slots"
+   ],
+   [
+    4,
+    "Option 25ECSE347 is not offered in this semester's elective slots"
+   ],
+   [
+    5,
+    "Option 26ECSE346 is not offered in this semester's elective slots"
+   ],
+   [
+    6,
+    "Option 26ECSE346 is not offered in this semester's elective slots"
+   ],
+   [
+    7,
+    "Option 25ECSE347 is not offered in this semester's elective slots"
+   ],
+   [
+    8,
+    "Option 26ECSE346 is not offered in this semester's elective slots"
+   ],
+   [
+    9,
+    "Option 25ECSE347 is not offered in this semester's elective slots"
+   ],
+   [
+    10,
+    "Option 25ECSE347 is not offered in this semester's elective slots"
+   ],
+   [
+    11,
+    "Option 26ECSE346 is not offered in this semester's elective slots"
+   ],
+   [
+    12,
+    "Option 25ECSE347 is not offered in this semester's elective slots"
+   ],
+   [
+    13,
+    "Option 26ECSE346 is not offered in this semester's elective slots"
+   ],
+   [
+    14,
+    "Option 26ECSE346 is not offered in this semester's elective slots"
+   ],
+   [
+    15,
+    "Option 25ECSE347 is not offered in this semester's elective slots"
+   ],
+   [
+    16,
+    "Option 26ECSE346 is not offered in this semester's elective slots"
+   ],
+   [
+    17,
+    "Option 25ECSE347 is not offered in this semester's elective slots"
+   ]
+  ],
+  "not_in_file": 0
+ },
+ {
+  "kind": "electives",
+  "file": "10_elective_choices_sem5.csv",
+  "upload_id": 12,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "assigned": 16,
+   "full": 0,
+   "duplicate": 0,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0,
+  "applied": {
+   "recorded": 16,
+   "full_asked_to_choose_again": 0,
+   "duplicates_not_used": 0,
+   "problems_skipped": 0
+  }
+ },
+ {
+  "kind": "rooms",
+  "file": "01_rooms.csv RE-IMPORT",
+  "upload_id": 13,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 0,
+   "changed": 0,
+   "unchanged": 11,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0,
+  "applied": {
+   "created": 0,
+   "updated": 0,
+   "problems_skipped": 0,
+   "not_in_file_untouched": 0
+  }
+ },
+ {
+  "kind": "subjects",
+  "file": "03_subjects RE-IMPORT",
+  "upload_id": 14,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 0,
+   "changed": 0,
+   "same": 24,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0,
+  "applied": {
+   "created": 0,
+   "updated": 0,
+   "problems_skipped": 0,
+   "not_in_file_untouched": 0,
+   "curriculum_lines_changed": 0
+  }
+ },
+ {
+  "kind": "curriculum",
+  "file": "05_curriculum_sem5 RE-IMPORT",
+  "upload_id": 15,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 0,
+   "changed": 0,
+   "same": 8,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0,
+  "applied": {
+   "lines_created": 0,
+   "lines_updated": 0,
+   "subjects_created": 0,
+   "problems_skipped": 0,
+   "not_in_file_untouched": 0,
+   "all_unverified": true
+  }
+ },
+ {
+  "kind": "students",
+  "file": "08_students_sem5 RE-IMPORT",
+  "upload_id": 16,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 0,
+   "changed": 0,
+   "same": 16,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0,
+  "applied": {
+   "created": 0,
+   "accounts_created": 0,
+   "updated": 0,
+   "problems_skipped": 0,
+   "not_in_file_untouched": 0,
+   "passwords_set_by_admin": 0
+  }
+ },
+ {
+  "kind": "electives",
+  "file": "10_elective_choices RE-IMPORT (preview)",
+  "upload_id": 17,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "assigned": 0,
+   "full": 0,
+   "duplicate": 16,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0
+ },
+ {
+  "kind": "rooms",
+  "file": "ORIGINAL 01_rooms.csv (BOM+CRLF) preview only",
+  "upload_id": 18,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 0,
+   "changed": 0,
+   "unchanged": 11,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0
+ },
+ {
+  "kind": "subjects",
+  "file": "ORIGINAL 03_subjects preview only",
+  "upload_id": 19,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 2,
+   "changed": 0,
+   "same": 24,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0
+ },
+ {
+  "file": "ORIGINAL 12_curriculum_sem4.csv (header only)",
+  "http": 200,
+  "error": null
+ },
+ {
+  "kind": "rooms",
+  "file": "XLSX 01_rooms.xlsx preview only",
+  "upload_id": 21,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 0,
+   "changed": 0,
+   "unchanged": 11,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0
+ },
+ {
+  "kind": "subjects",
+  "file": "XLSX 03_subjects_odd_semesters.xlsx preview only",
+  "upload_id": 22,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 0,
+   "changed": 0,
+   "same": 24,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0
+ },
+ {
+  "kind": "curriculum",
+  "file": "XLSX 04_curriculum_sem3.xlsx preview only",
+  "upload_id": 23,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 0,
+   "changed": 0,
+   "same": 8,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0
+ },
+ {
+  "kind": "curriculum",
+  "file": "XLSX 05_curriculum_sem5.xlsx preview only",
+  "upload_id": 24,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 0,
+   "changed": 0,
+   "same": 8,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0
+ },
+ {
+  "kind": "curriculum",
+  "file": "XLSX 06_curriculum_sem7.xlsx preview only",
+  "upload_id": 25,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 0,
+   "changed": 0,
+   "same": 6,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0
+ },
+ {
+  "kind": "students",
+  "file": "XLSX 07_students_sem3.xlsx preview only",
+  "upload_id": 26,
+  "status": "PREVIEW",
+  "unrecognized": [],
+  "missing_required": [],
+  "counts": {
+   "new": 0,
+   "changed": 0,
+   "same": 16,
+   "problems": 0
+  },
+  "problems": [],
+  "not_in_file": 0
+ },
+ {
+  "kind": "faculty",
+  "file": "XLSX 02_faculty.xlsx preview only",
+  "upload_id": 27,
+  "status": "PREVIEW",
+  "unrecognized": [
+   "remarks",
+   "LEGEND"
+  ],
+  "missing_required": [],
+  "counts": {
+   "new": 0,
+   "changed": 0,
+   "same": 0,
+   "problems": 25
+  },
+  "problems": [
+   [
+    2,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    3,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    4,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    5,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    6,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    7,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    8,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    9,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    10,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    11,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    12,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    13,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    14,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    15,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    16,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    17,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    18,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    19,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    20,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    21,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    22,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    23,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    24,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    25,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ],
+   [
+    26,
+    "College email must be a valid address ending in @kletech.ac.in"
+   ]
+  ],
+  "not_in_file": 0
+ }
+]

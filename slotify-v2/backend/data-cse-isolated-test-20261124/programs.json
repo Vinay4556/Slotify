@@ -1,0 +1,20 @@
+{
+  "format": 1,
+  "table": "programs",
+  "seq": 1,
+  "rows": {
+    "1": {
+      "dept_id": 1,
+      "program_code": "BE-CS-TEST",
+      "program_name": "B.E. Computer Science (TEST)",
+      "degree_label": "B.E.",
+      "course_level": "UG",
+      "max_semesters": 8,
+      "is_active": true,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-24T10:00:59.507Z",
+      "updated_at": "2026-11-24T10:00:59.507Z"
+    }
+  }
+}

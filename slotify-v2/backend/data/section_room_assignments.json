@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "table": "section_room_assignments",
+  "seq": 12,
+  "rows": {
+    "1": {
+      "section_id": 1,
+      "room_id": 1,
+      "purpose": "HOME_ROOM",
+      "effective_from": "2026-09-15",
+      "effective_to": "2026-12-29",
+      "reason": "Automatically assigned during timetable generation",
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-25T05:24:45.690Z",
+      "updated_at": "2026-11-25T05:24:45.690Z"
+    },
+    "2": {
+      "section_id": 2,
+      "room_id": 2,
+      "purpose": "HOME_ROOM",
+      "effective_from": "2026-09-15",
+      "effective_to": "2026-12-29",
+      "reason": "Automatically assigned during timetable generation",
+      "id": 2,
+      "version": 1,
+      "created_at": "2026-11-25T05:24:45.727Z",
+      "updated_at": "2026-11-25T05:24:45.727Z"
+    },
+    "3": {
+      "section_id": 3,
+      "room_id": 3,
+      "purpose": "HOME_ROOM",
+      "effective_from": "2026-09-15",
+      "effective_to": "2026-12-29",
+      "reason": "Automatically assigned during timetable generation",
+      "id": 3,
+      "version": 1,
+      "created_at": "2026-11-25T05:24:45.727Z",
+      "updated_at": "2026-11-25T05:24:45.727Z"
+    },
+    "4": {
+      "section_id": 4,
+      "room_id": 4,
+      "purpose": "HOME_ROOM",
+      "effective_from": "2026-09-15",
+      "effective_to": "2026-12-29",
+      "reason": "Automatically assigned during timetable generation",
+      "id": 4,
+      "version": 1,
+      "created_at": "2026-11-25T05:24:45.727Z",
+      "updated_at": "2026-11-25T05:24:45.727Z"
+    },
+    "5": {
+      "section_id": 5,
+      "room_id": 5,
+      "purpose": "HOME_ROOM",
+      "effective_from": "2026-09-15",
+      "effective_to": "2026-12-29",
+      "reason": "Automatically assigned during timetable generation",
+      "id": 5,
+      "version": 1,
+      "created_at": "2026-11-25T05:24:45.728Z",
+      "updated_at": "2026-11-25T05:24:45.728Z"
+    },
+    "6": {
+      "section_id": 6,
+      "room_id": 6,
+      "purpose": "HOME_ROOM",
+      "effective_from": "2026-09-15",
+      "effective_to": "2026-12-29",
+      "reason": "Automatically assigned during timetable generation",
+      "id": 6,
+      "version": 1,
+      "created_at": "2026-11-25T05:24:45.728Z",
+      "updated_at": "2026-11-25T05:24:45.728Z"
+    },
+    "7": {
+      "section_id": 7,
+      "room_id": 7,
+      "purpose": "HOME_ROOM",
+      "effective_from": "2026-09-15",
+      "effective_to": "2026-12-29",
+      "reason": "Automatically assigned during timetable generation",
+      "id": 7,
+      "version": 1,
+      "created_at": "2026-11-25T05:24:45.728Z",
+      "updated_at": "2026-11-25T05:24:45.728Z"
+    },
+    "8": {
+      "section_id": 8,
+      "room_id": 8,
+      "purpose": "HOME_ROOM",
+      "effective_from": "2026-09-15",
+      "effective_to": "2026-12-29",
+      "reason": "Automatically assigned during timetable generation",
+      "id": 8,
+      "version": 1,
+      "created_at": "2026-11-25T05:24:45.728Z",
+      "updated_at": "2026-11-25T05:24:45.728Z"
+    },
+    "9": {
+      "section_id": 9,
+      "room_id": 1,
+      "purpose": "HOME_ROOM",
+      "effective_from": "2026-09-15",
+      "effective_to": "2026-12-29",
+      "reason": "Automatically assigned during timetable generation",
+      "id": 9,
+      "version": 1,
+      "created_at": "2026-11-25T05:24:45.728Z",
+      "updated_at": "2026-11-25T05:24:45.728Z"
+    },
+    "10": {
+      "section_id": 10,
+      "room_id": 2,
+      "purpose": "HOME_ROOM",
+      "effective_from": "2026-09-15",
+      "effective_to": "2026-12-29",
+      "reason": "Automatically assigned during timetable generation",
+      "id": 10,
+      "version": 1,
+      "created_at": "2026-11-25T05:24:45.728Z",
+      "updated_at": "2026-11-25T05:24:45.728Z"
+    },
+    "11": {
+      "section_id": 11,
+      "room_id": 3,
+      "purpose": "HOME_ROOM",
+      "effective_from": "2026-09-15",
+      "effective_to": "2026-12-29",
+      "reason": "Automatically assigned during timetable generation",
+      "id": 11,
+      "version": 1,
+      "created_at": "2026-11-25T05:24:45.728Z",
+      "updated_at": "2026-11-25T05:24:45.728Z"
+    },
+    "12": {
+      "section_id": 12,
+      "room_id": 4,
+      "purpose": "HOME_ROOM",
+      "effective_from": "2026-09-15",
+      "effective_to": "2026-12-29",
+      "reason": "Automatically assigned during timetable generation",
+      "id": 12,
+      "version": 1,
+      "created_at": "2026-11-25T05:24:45.728Z",
+      "updated_at": "2026-11-25T05:24:45.728Z"
+    }
+  }
+}

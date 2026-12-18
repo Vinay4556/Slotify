@@ -1,0 +1,16 @@
+{
+  "format": 1,
+  "table": "term_preference_rules",
+  "seq": 0,
+  "rows": {
+    "1": {
+      "term_id": 1,
+      "max_faculty_per_subject": 3,
+      "max_picks_per_faculty": 3,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-24T10:15:22.370Z",
+      "updated_at": "2026-11-24T10:15:22.370Z"
+    }
+  }
+}

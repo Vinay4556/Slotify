@@ -1,0 +1,433 @@
+[
+ {
+  "n": 1,
+  "name": "Dr. Rajashri Khanai",
+  "username": "sim.faculty01",
+  "planned": [
+   [
+    "25ECSC404",
+    7
+   ],
+   [
+    "26ECSC313",
+    5
+   ],
+   [
+    "25ECSP204",
+    3
+   ]
+  ],
+  "violations": [],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 2,
+  "name": "Dr. Prema T. Akkasligar",
+  "username": "sim.faculty02",
+  "planned": [
+   [
+    "25ECSC405",
+    7
+   ],
+   [
+    "26ECP309",
+    5
+   ],
+   [
+    "25ECSC203",
+    3
+   ]
+  ],
+  "violations": [],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 3,
+  "name": "Dr. Manisha Tapale",
+  "username": "sim.faculty03",
+  "planned": [
+   [
+    "20ECSW401",
+    7
+   ],
+   [
+    "26ECSC309",
+    5
+   ],
+   [
+    "25ECSC208",
+    3
+   ]
+  ],
+  "violations": [],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 4,
+  "name": "Dr. Priyanka Gavade",
+  "username": "sim.faculty04",
+  "planned": [
+   [
+    "25ECSC404",
+    7
+   ],
+   [
+    "25ECSW301",
+    5
+   ],
+   [
+    "24ECSC205",
+    3
+   ]
+  ],
+  "violations": [],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 5,
+  "name": "Dr. Ryan D",
+  "username": "sim.faculty05",
+  "planned": [
+   [
+    "20ECSW401",
+    7
+   ],
+   [
+    "25ECSC312",
+    5
+   ],
+   [
+    "24ECSP206",
+    3
+   ]
+  ],
+  "violations": [],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 6,
+  "name": "Dr. Salma Shahapur",
+  "username": "sim.faculty06",
+  "planned": [
+   [
+    "25ECSC405",
+    7
+   ],
+   [
+    "25ECSC304",
+    5
+   ],
+   [
+    "24EMAB201",
+    3
+   ]
+  ],
+  "violations": [],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 7,
+  "name": "Dr. Niranjan Muchandi",
+  "username": "sim.faculty07",
+  "planned": [
+   [
+    "20ECSW401",
+    7
+   ],
+   [
+    "26ECSC309",
+    5
+   ],
+   [
+    "25ECSC209",
+    3
+   ]
+  ],
+  "violations": [],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 8,
+  "name": "Dr. Santosh Pattar",
+  "username": "sim.faculty08",
+  "planned": [
+   [
+    "25ECSC404",
+    7
+   ],
+   [
+    "25ECSC312",
+    5
+   ],
+   [
+    "25ECSC203",
+    3
+   ]
+  ],
+  "violations": [],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 9,
+  "name": "Mr. Gambhir Halse",
+  "username": "sim.faculty09",
+  "planned": [
+   [
+    "25ECSC405",
+    7
+   ],
+   [
+    "25ECSW301",
+    5
+   ],
+   [
+    "25ECSC208",
+    3
+   ]
+  ],
+  "violations": [],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 10,
+  "name": "Mr. U. V. Somanatti",
+  "username": "sim.faculty10",
+  "planned": [
+   [
+    "26ECP309",
+    5
+   ],
+   [
+    "24EMAB201",
+    3
+   ],
+   [
+    "24ECSP206",
+    3
+   ]
+  ],
+  "violations": [
+   "two picks in one semester (Amendment 24 requires different semesters)"
+  ],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 11,
+  "name": "Mrs. Vaishali Parab",
+  "username": "sim.faculty11",
+  "planned": [
+   [
+    "26ECSC313",
+    5
+   ],
+   [
+    "25ECSP204",
+    3
+   ],
+   [
+    "24ECSC205",
+    3
+   ]
+  ],
+  "violations": [
+   "two picks in one semester (Amendment 24 requires different semesters)"
+  ],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 12,
+  "name": "Miss. Savita Bagewadi",
+  "username": "sim.faculty12",
+  "planned": [
+   [
+    "25ECSC304",
+    5
+   ],
+   [
+    "25ECSC209",
+    3
+   ],
+   [
+    "24ECSP206",
+    3
+   ]
+  ],
+  "violations": [
+   "two picks in one semester (Amendment 24 requires different semesters)"
+  ],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 13,
+  "name": "Mrs. Priyanka Patil",
+  "username": "sim.faculty13",
+  "planned": [
+   [
+    "26ECP309",
+    5
+   ],
+   [
+    "24ECSC205",
+    3
+   ],
+   [
+    "25ECSP204",
+    3
+   ]
+  ],
+  "violations": [
+   "two picks in one semester (Amendment 24 requires different semesters)"
+  ],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 14,
+  "name": "Mr. Amey Muchandi",
+  "username": "sim.faculty14",
+  "planned": [
+   [
+    "25ECSC312",
+    5
+   ],
+   [
+    "25ECSC203",
+    3
+   ],
+   [
+    "25ECSC209",
+    3
+   ]
+  ],
+  "violations": [
+   "two picks in one semester (Amendment 24 requires different semesters)"
+  ],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 15,
+  "name": "Ms. Madhu Rani",
+  "username": "sim.faculty15",
+  "planned": [
+   [
+    "26ECSC313",
+    5
+   ],
+   [
+    "25ECSC208",
+    3
+   ],
+   [
+    "24EMAB201",
+    3
+   ]
+  ],
+  "violations": [
+   "two picks in one semester (Amendment 24 requires different semesters)"
+  ],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 16,
+  "name": "Ms. Tahassum",
+  "username": "sim.faculty16",
+  "planned": [
+   [
+    "26ECSC309",
+    5
+   ],
+   [
+    "25ECSW301",
+    5
+   ],
+   [
+    "25ECSC304",
+    5
+   ]
+  ],
+  "violations": [
+   "two picks in one semester (Amendment 24 requires different semesters)"
+  ],
+  "status": "SUBMITTED"
+ },
+ {
+  "n": 17,
+  "name": "Mrs. Veena Badiger",
+  "username": "sim.faculty17",
+  "planned": [],
+  "violations": [],
+  "status": "NOT SUBMITTED",
+  "reason": "not enough subjects with free capacity (3 faculty per subject per semester)"
+ },
+ {
+  "n": 18,
+  "name": "Ms. Supriya Belkar",
+  "username": "sim.faculty18",
+  "planned": [],
+  "violations": [],
+  "status": "NOT SUBMITTED",
+  "reason": "not enough subjects with free capacity (3 faculty per subject per semester)"
+ },
+ {
+  "n": 19,
+  "name": "Ms. Shrigouri Mullur",
+  "username": "sim.faculty19",
+  "planned": [],
+  "violations": [],
+  "status": "NOT SUBMITTED",
+  "reason": "not enough subjects with free capacity (3 faculty per subject per semester)"
+ },
+ {
+  "n": 20,
+  "name": "Ms. Soumya Malagi",
+  "username": "sim.faculty20",
+  "planned": [],
+  "violations": [],
+  "status": "NOT SUBMITTED",
+  "reason": "not enough subjects with free capacity (3 faculty per subject per semester)"
+ },
+ {
+  "n": 21,
+  "name": "Ms. Sushmita P",
+  "username": "sim.faculty21",
+  "planned": [],
+  "violations": [],
+  "status": "NOT SUBMITTED",
+  "reason": "not enough subjects with free capacity (3 faculty per subject per semester)"
+ },
+ {
+  "n": 22,
+  "name": "Ms. Anjana M. Jalannavar",
+  "username": "sim.faculty22",
+  "planned": [],
+  "violations": [],
+  "status": "NOT SUBMITTED",
+  "reason": "not enough subjects with free capacity (3 faculty per subject per semester)"
+ },
+ {
+  "n": 23,
+  "name": "Ms. Laxmi Payannavar",
+  "username": "sim.faculty23",
+  "planned": [],
+  "violations": [],
+  "status": "NOT SUBMITTED",
+  "reason": "not enough subjects with free capacity (3 faculty per subject per semester)"
+ },
+ {
+  "n": 24,
+  "name": "Ms. Seema K.",
+  "username": "sim.faculty24",
+  "planned": [],
+  "violations": [],
+  "status": "NOT SUBMITTED",
+  "reason": "not enough subjects with free capacity (3 faculty per subject per semester)"
+ },
+ {
+  "n": 25,
+  "name": "Mrs. Renuka",
+  "username": "sim.faculty25",
+  "planned": [],
+  "violations": [],
+  "status": "NOT SUBMITTED",
+  "reason": "not enough subjects with free capacity (3 faculty per subject per semester)"
+ }
+]

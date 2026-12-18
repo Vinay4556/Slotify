@@ -1,0 +1,10 @@
+export { JsonStore, Tx } from './store/jsonStore.js';
+export type { Row } from './store/jsonStore.js';
+export type { Store, StoreTx } from './store/types.js';
+export { SCHEMA, TABLE_NAMES, STORE_FORMAT_VERSION, tableCreationOrder } from './store/schema.js';
+export type { TableName, TableDef, FieldDef } from './store/schema.js';
+export { StoreError } from './store/errors.js';
+export type { StoreErrorCode } from './store/errors.js';
+export { validateRecord } from './store/validate.js';
+export { checkIntegrity } from './store/integrity.js';
+export { backupData, restoreData } from './backup/backup.js';

@@ -1,0 +1,1869 @@
+{
+  "format": 1,
+  "table": "audit_log",
+  "seq": 127,
+  "rows": {
+    "1": {
+      "actor_id": null,
+      "action": "DEFAULT_GRANTS_SEEDED",
+      "table_name": "role_permissions",
+      "record_id": "defaults",
+      "summary": {
+        "permissions": [
+          "academic.read",
+          "academic.write",
+          "users.manage",
+          "roles.manage",
+          "timetable.generate",
+          "timetable.view_drafts",
+          "timetable.view_published",
+          "timetable.approve",
+          "timetable.publish",
+          "assignments.manage",
+          "assignments.finalize",
+          "preferences.submit",
+          "preferences.review",
+          "reports.generate",
+          "audit.view",
+          "rooms.manage",
+          "faculty.manage",
+          "timing.manage"
+        ]
+      },
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-24T06:51:34.350Z",
+      "updated_at": "2026-11-24T06:51:34.350Z"
+    },
+    "2": {
+      "actor_id": null,
+      "action": "ADMIN_CREATED",
+      "table_name": "users",
+      "record_id": "1",
+      "summary": {
+        "username": "vinay"
+      },
+      "id": 2,
+      "version": 1,
+      "created_at": "2026-11-24T06:53:01.506Z",
+      "updated_at": "2026-11-24T06:53:01.506Z"
+    },
+    "3": {
+      "actor_id": 1,
+      "action": "LOGIN_SUCCESS",
+      "table_name": "users",
+      "record_id": "1",
+      "summary": null,
+      "id": 3,
+      "version": 1,
+      "created_at": "2026-11-24T06:53:34.638Z",
+      "updated_at": "2026-11-24T06:53:34.638Z"
+    },
+    "4": {
+      "actor_id": 1,
+      "action": "PASSWORD_CHANGED",
+      "table_name": "users",
+      "record_id": "1",
+      "summary": {
+        "other_sessions_ended": 0
+      },
+      "id": 4,
+      "version": 1,
+      "created_at": "2026-11-24T06:53:53.588Z",
+      "updated_at": "2026-11-24T06:53:53.588Z"
+    },
+    "5": {
+      "actor_id": 1,
+      "action": "DEPARTMENT_CREATED",
+      "table_name": "departments",
+      "record_id": "1",
+      "summary": {
+        "code": "CS101"
+      },
+      "id": 5,
+      "version": 1,
+      "created_at": "2026-11-24T06:55:53.402Z",
+      "updated_at": "2026-11-24T06:55:53.402Z"
+    },
+    "6": {
+      "actor_id": 1,
+      "action": "YEAR_CREATED",
+      "table_name": "academic_years",
+      "record_id": "1",
+      "summary": {
+        "label": "2026-27"
+      },
+      "id": 6,
+      "version": 1,
+      "created_at": "2026-11-24T06:56:27.303Z",
+      "updated_at": "2026-11-24T06:56:27.303Z"
+    },
+    "7": {
+      "actor_id": 1,
+      "action": "TERM_CREATED",
+      "table_name": "terms",
+      "record_id": "1",
+      "summary": {
+        "year_id": 1,
+        "parity": "ODD"
+      },
+      "id": 7,
+      "version": 1,
+      "created_at": "2026-11-24T06:56:53.318Z",
+      "updated_at": "2026-11-24T06:56:53.318Z"
+    },
+    "8": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTERS_CONFIGURED",
+      "table_name": "terms",
+      "record_id": "1",
+      "summary": {
+        "parity": "ODD",
+        "semester_numbers": [
+          3,
+          5,
+          7
+        ],
+        "linked_semester_ids": []
+      },
+      "id": 8,
+      "version": 1,
+      "created_at": "2026-11-24T06:56:53.334Z",
+      "updated_at": "2026-11-24T06:56:53.334Z"
+    },
+    "9": {
+      "actor_id": 1,
+      "action": "PROGRAM_CREATED",
+      "table_name": "programs",
+      "record_id": "1",
+      "summary": {
+        "program_code": "BE"
+      },
+      "id": 9,
+      "version": 1,
+      "created_at": "2026-11-24T06:57:25.134Z",
+      "updated_at": "2026-11-24T06:57:25.134Z"
+    },
+    "10": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTERS_CONFIGURED",
+      "table_name": "terms",
+      "record_id": "1",
+      "summary": {
+        "parity": "ODD",
+        "semester_numbers": [
+          3,
+          5,
+          7
+        ],
+        "linked_semester_ids": []
+      },
+      "id": 10,
+      "version": 1,
+      "created_at": "2026-11-24T06:57:55.928Z",
+      "updated_at": "2026-11-24T06:57:55.928Z"
+    },
+    "11": {
+      "actor_id": 1,
+      "action": "SCHEME_CREATED",
+      "table_name": "curriculum_schemes",
+      "record_id": "1",
+      "summary": {
+        "scheme_code": "2024-28"
+      },
+      "id": 11,
+      "version": 1,
+      "created_at": "2026-11-24T07:08:53.049Z",
+      "updated_at": "2026-11-24T07:08:53.049Z"
+    },
+    "12": {
+      "actor_id": 1,
+      "action": "SEMESTER_CREATED",
+      "table_name": "semesters",
+      "record_id": "1",
+      "summary": {
+        "semester_no": 3
+      },
+      "id": 12,
+      "version": 1,
+      "created_at": "2026-11-24T07:09:17.971Z",
+      "updated_at": "2026-11-24T07:09:17.971Z"
+    },
+    "13": {
+      "actor_id": 1,
+      "action": "SEMESTER_CREATED",
+      "table_name": "semesters",
+      "record_id": "2",
+      "summary": {
+        "semester_no": 5
+      },
+      "id": 13,
+      "version": 1,
+      "created_at": "2026-11-24T07:09:27.534Z",
+      "updated_at": "2026-11-24T07:09:27.534Z"
+    },
+    "14": {
+      "actor_id": 1,
+      "action": "SEMESTER_CREATED",
+      "table_name": "semesters",
+      "record_id": "3",
+      "summary": {
+        "semester_no": 7
+      },
+      "id": 14,
+      "version": 1,
+      "created_at": "2026-11-24T07:09:38.521Z",
+      "updated_at": "2026-11-24T07:09:38.521Z"
+    },
+    "15": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTER_LINKED",
+      "table_name": "term_program_semesters",
+      "record_id": "1",
+      "summary": {
+        "term_id": 1,
+        "semester_id": 1,
+        "automatic": true
+      },
+      "id": 15,
+      "version": 1,
+      "created_at": "2026-11-24T07:09:52.168Z",
+      "updated_at": "2026-11-24T07:09:52.168Z"
+    },
+    "16": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTER_LINKED",
+      "table_name": "term_program_semesters",
+      "record_id": "2",
+      "summary": {
+        "term_id": 1,
+        "semester_id": 2,
+        "automatic": true
+      },
+      "id": 16,
+      "version": 1,
+      "created_at": "2026-11-24T07:09:52.168Z",
+      "updated_at": "2026-11-24T07:09:52.168Z"
+    },
+    "17": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTER_LINKED",
+      "table_name": "term_program_semesters",
+      "record_id": "3",
+      "summary": {
+        "term_id": 1,
+        "semester_id": 3,
+        "automatic": true
+      },
+      "id": 17,
+      "version": 1,
+      "created_at": "2026-11-24T07:09:52.168Z",
+      "updated_at": "2026-11-24T07:09:52.168Z"
+    },
+    "18": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTERS_CONFIGURED",
+      "table_name": "terms",
+      "record_id": "1",
+      "summary": {
+        "parity": "ODD",
+        "semester_numbers": [
+          3,
+          5,
+          7
+        ],
+        "linked_semester_ids": [
+          1,
+          2,
+          3
+        ]
+      },
+      "id": 18,
+      "version": 1,
+      "created_at": "2026-11-24T07:09:52.170Z",
+      "updated_at": "2026-11-24T07:09:52.170Z"
+    },
+    "19": {
+      "actor_id": 1,
+      "action": "DIVISION_CREATED",
+      "table_name": "sections",
+      "record_id": "1",
+      "summary": {
+        "section_name": "A"
+      },
+      "id": 19,
+      "version": 1,
+      "created_at": "2026-11-24T07:10:06.489Z",
+      "updated_at": "2026-11-24T07:10:06.489Z"
+    },
+    "20": {
+      "actor_id": 1,
+      "action": "DIVISION_CREATED",
+      "table_name": "sections",
+      "record_id": "2",
+      "summary": {
+        "section_name": "B"
+      },
+      "id": 20,
+      "version": 1,
+      "created_at": "2026-11-24T07:10:14.960Z",
+      "updated_at": "2026-11-24T07:10:14.960Z"
+    },
+    "21": {
+      "actor_id": 1,
+      "action": "DIVISION_CREATED",
+      "table_name": "sections",
+      "record_id": "3",
+      "summary": {
+        "section_name": "C"
+      },
+      "id": 21,
+      "version": 1,
+      "created_at": "2026-11-24T07:10:28.563Z",
+      "updated_at": "2026-11-24T07:10:28.563Z"
+    },
+    "22": {
+      "actor_id": 1,
+      "action": "DIVISION_CREATED",
+      "table_name": "sections",
+      "record_id": "4",
+      "summary": {
+        "section_name": "D"
+      },
+      "id": 22,
+      "version": 1,
+      "created_at": "2026-11-24T07:10:36.934Z",
+      "updated_at": "2026-11-24T07:10:36.934Z"
+    },
+    "23": {
+      "actor_id": 1,
+      "action": "DIVISION_CREATED",
+      "table_name": "sections",
+      "record_id": "5",
+      "summary": {
+        "section_name": "A"
+      },
+      "id": 23,
+      "version": 1,
+      "created_at": "2026-11-24T07:10:46.632Z",
+      "updated_at": "2026-11-24T07:10:46.632Z"
+    },
+    "24": {
+      "actor_id": 1,
+      "action": "DIVISION_CREATED",
+      "table_name": "sections",
+      "record_id": "6",
+      "summary": {
+        "section_name": "B"
+      },
+      "id": 24,
+      "version": 1,
+      "created_at": "2026-11-24T07:10:53.917Z",
+      "updated_at": "2026-11-24T07:10:53.917Z"
+    },
+    "25": {
+      "actor_id": 1,
+      "action": "DIVISION_CREATED",
+      "table_name": "sections",
+      "record_id": "7",
+      "summary": {
+        "section_name": "C"
+      },
+      "id": 25,
+      "version": 1,
+      "created_at": "2026-11-24T07:11:10.851Z",
+      "updated_at": "2026-11-24T07:11:10.851Z"
+    },
+    "26": {
+      "actor_id": 1,
+      "action": "DIVISION_CREATED",
+      "table_name": "sections",
+      "record_id": "8",
+      "summary": {
+        "section_name": "D"
+      },
+      "id": 26,
+      "version": 1,
+      "created_at": "2026-11-24T07:11:21.961Z",
+      "updated_at": "2026-11-24T07:11:21.961Z"
+    },
+    "27": {
+      "actor_id": 1,
+      "action": "DIVISION_CREATED",
+      "table_name": "sections",
+      "record_id": "9",
+      "summary": {
+        "section_name": "A"
+      },
+      "id": 27,
+      "version": 1,
+      "created_at": "2026-11-24T07:11:30.029Z",
+      "updated_at": "2026-11-24T07:11:30.029Z"
+    },
+    "28": {
+      "actor_id": 1,
+      "action": "DIVISION_CREATED",
+      "table_name": "sections",
+      "record_id": "10",
+      "summary": {
+        "section_name": "B"
+      },
+      "id": 28,
+      "version": 1,
+      "created_at": "2026-11-24T07:11:38.817Z",
+      "updated_at": "2026-11-24T07:11:38.817Z"
+    },
+    "29": {
+      "actor_id": 1,
+      "action": "DIVISION_CREATED",
+      "table_name": "sections",
+      "record_id": "11",
+      "summary": {
+        "section_name": "C"
+      },
+      "id": 29,
+      "version": 1,
+      "created_at": "2026-11-24T07:11:45.550Z",
+      "updated_at": "2026-11-24T07:11:45.550Z"
+    },
+    "30": {
+      "actor_id": 1,
+      "action": "DIVISION_CREATED",
+      "table_name": "sections",
+      "record_id": "12",
+      "summary": {
+        "section_name": "D"
+      },
+      "id": 30,
+      "version": 1,
+      "created_at": "2026-11-24T07:12:02.037Z",
+      "updated_at": "2026-11-24T07:12:02.037Z"
+    },
+    "31": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTERS_CONFIGURED",
+      "table_name": "terms",
+      "record_id": "1",
+      "summary": {
+        "parity": "ODD",
+        "semester_numbers": [
+          3,
+          5,
+          7
+        ],
+        "linked_semester_ids": [
+          1,
+          2,
+          3
+        ]
+      },
+      "id": 31,
+      "version": 1,
+      "created_at": "2026-11-24T07:12:20.842Z",
+      "updated_at": "2026-11-24T07:12:20.842Z"
+    },
+    "32": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTERS_CONFIGURED",
+      "table_name": "terms",
+      "record_id": "1",
+      "summary": {
+        "parity": "ODD",
+        "semester_numbers": [
+          3,
+          5,
+          7
+        ],
+        "linked_semester_ids": [
+          1,
+          2,
+          3
+        ]
+      },
+      "id": 32,
+      "version": 1,
+      "created_at": "2026-11-24T07:12:29.617Z",
+      "updated_at": "2026-11-24T07:12:29.617Z"
+    },
+    "33": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTERS_CONFIGURED",
+      "table_name": "terms",
+      "record_id": "1",
+      "summary": {
+        "parity": "ODD",
+        "semester_numbers": [
+          3,
+          5,
+          7
+        ],
+        "linked_semester_ids": [
+          1,
+          2,
+          3
+        ]
+      },
+      "id": 33,
+      "version": 1,
+      "created_at": "2026-11-24T07:12:30.080Z",
+      "updated_at": "2026-11-24T07:12:30.080Z"
+    },
+    "34": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTERS_CONFIGURED",
+      "table_name": "terms",
+      "record_id": "1",
+      "summary": {
+        "parity": "ODD",
+        "semester_numbers": [
+          3,
+          5,
+          7
+        ],
+        "linked_semester_ids": [
+          1,
+          2,
+          3
+        ]
+      },
+      "id": 34,
+      "version": 1,
+      "created_at": "2026-11-24T07:12:30.236Z",
+      "updated_at": "2026-11-24T07:12:30.236Z"
+    },
+    "35": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTERS_CONFIGURED",
+      "table_name": "terms",
+      "record_id": "1",
+      "summary": {
+        "parity": "ODD",
+        "semester_numbers": [
+          3,
+          5,
+          7
+        ],
+        "linked_semester_ids": [
+          1,
+          2,
+          3
+        ]
+      },
+      "id": 35,
+      "version": 1,
+      "created_at": "2026-11-24T07:12:30.399Z",
+      "updated_at": "2026-11-24T07:12:30.399Z"
+    },
+    "36": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTERS_CONFIGURED",
+      "table_name": "terms",
+      "record_id": "1",
+      "summary": {
+        "parity": "ODD",
+        "semester_numbers": [
+          3,
+          5,
+          7
+        ],
+        "linked_semester_ids": [
+          1,
+          2,
+          3
+        ]
+      },
+      "id": 36,
+      "version": 1,
+      "created_at": "2026-11-24T07:12:32.307Z",
+      "updated_at": "2026-11-24T07:12:32.307Z"
+    },
+    "37": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTERS_CONFIGURED",
+      "table_name": "terms",
+      "record_id": "1",
+      "summary": {
+        "parity": "ODD",
+        "semester_numbers": [
+          3,
+          5,
+          7
+        ],
+        "linked_semester_ids": [
+          1,
+          2,
+          3
+        ]
+      },
+      "id": 37,
+      "version": 1,
+      "created_at": "2026-11-24T07:13:08.906Z",
+      "updated_at": "2026-11-24T07:13:08.906Z"
+    },
+    "38": {
+      "actor_id": 1,
+      "action": "CONTEXT_CHANGED",
+      "table_name": "sessions",
+      "record_id": "1",
+      "summary": {
+        "year_id": null,
+        "term_id": null,
+        "department_id": 1,
+        "semester_id": null,
+        "section_id": null
+      },
+      "id": 38,
+      "version": 1,
+      "created_at": "2026-11-24T07:14:31.305Z",
+      "updated_at": "2026-11-24T07:14:31.305Z"
+    },
+    "39": {
+      "actor_id": 1,
+      "action": "DEPARTMENT_POLICY_SET",
+      "table_name": "department_term_scheduling_policies",
+      "record_id": "1",
+      "summary": {
+        "dept_id": 1,
+        "day_start": "08:00",
+        "latest_end": "17:30",
+        "morning_break_start": "10:00",
+        "lunch_start": "12:30",
+        "saturday_cutoff": "12:30"
+      },
+      "id": 39,
+      "version": 1,
+      "created_at": "2026-11-24T07:14:56.931Z",
+      "updated_at": "2026-11-24T07:14:56.931Z"
+    },
+    "40": {
+      "actor_id": 1,
+      "action": "TERM_SEMESTERS_CONFIGURED",
+      "table_name": "terms",
+      "record_id": "1",
+      "summary": {
+        "parity": "ODD",
+        "semester_numbers": [
+          3,
+          5,
+          7
+        ],
+        "linked_semester_ids": [
+          1,
+          2,
+          3
+        ]
+      },
+      "id": 40,
+      "version": 1,
+      "created_at": "2026-11-24T07:15:06.903Z",
+      "updated_at": "2026-11-24T07:15:06.903Z"
+    },
+    "41": {
+      "actor_id": 1,
+      "action": "CONTEXT_CHANGED",
+      "table_name": "sessions",
+      "record_id": "1",
+      "summary": {
+        "year_id": 1,
+        "term_id": null,
+        "department_id": 1,
+        "semester_id": null,
+        "section_id": null
+      },
+      "id": 41,
+      "version": 1,
+      "created_at": "2026-11-24T07:15:36.082Z",
+      "updated_at": "2026-11-24T07:15:36.082Z"
+    },
+    "42": {
+      "actor_id": 1,
+      "action": "CONTEXT_CHANGED",
+      "table_name": "sessions",
+      "record_id": "1",
+      "summary": {
+        "year_id": 1,
+        "term_id": 1,
+        "department_id": 1,
+        "semester_id": null,
+        "section_id": null
+      },
+      "id": 42,
+      "version": 1,
+      "created_at": "2026-11-24T07:15:39.286Z",
+      "updated_at": "2026-11-24T07:15:39.286Z"
+    },
+    "43": {
+      "actor_id": 1,
+      "action": "ROOM_TYPE_CREATED",
+      "table_name": "room_types",
+      "record_id": "1",
+      "summary": {
+        "type_code": "CLASSROOM"
+      },
+      "id": 43,
+      "version": 1,
+      "created_at": "2026-11-24T07:19:36.435Z",
+      "updated_at": "2026-11-24T07:19:36.435Z"
+    },
+    "44": {
+      "actor_id": 1,
+      "action": "ROOM_TYPE_CREATED",
+      "table_name": "room_types",
+      "record_id": "2",
+      "summary": {
+        "type_code": "LAB"
+      },
+      "id": 44,
+      "version": 1,
+      "created_at": "2026-11-24T07:19:55.948Z",
+      "updated_at": "2026-11-24T07:19:55.948Z"
+    },
+    "45": {
+      "actor_id": 1,
+      "action": "IMPORT_UPLOADED",
+      "table_name": "import_batches",
+      "record_id": "1",
+      "summary": {
+        "filename": "1_rooms_CSE.xlsx",
+        "rows": 11
+      },
+      "id": 45,
+      "version": 1,
+      "created_at": "2026-11-24T07:21:03.105Z",
+      "updated_at": "2026-11-24T07:21:03.105Z"
+    },
+    "46": {
+      "actor_id": 1,
+      "action": "DEPARTMENT_UPDATED",
+      "table_name": "departments",
+      "record_id": "1",
+      "summary": {
+        "is_active": false
+      },
+      "id": 46,
+      "version": 1,
+      "created_at": "2026-11-24T07:21:53.068Z",
+      "updated_at": "2026-11-24T07:21:53.068Z"
+    },
+    "47": {
+      "actor_id": 1,
+      "action": "DEPARTMENT_CREATED",
+      "table_name": "departments",
+      "record_id": "2",
+      "summary": {
+        "code": "CS"
+      },
+      "id": 47,
+      "version": 1,
+      "created_at": "2026-11-24T07:22:22.069Z",
+      "updated_at": "2026-11-24T07:22:22.069Z"
+    },
+    "48": {
+      "actor_id": 1,
+      "action": "IMPORT_UPLOADED",
+      "table_name": "import_batches",
+      "record_id": "2",
+      "summary": {
+        "filename": "1_rooms_CSE.xlsx",
+        "rows": 11
+      },
+      "id": 48,
+      "version": 1,
+      "created_at": "2026-11-24T07:24:17.244Z",
+      "updated_at": "2026-11-24T07:24:17.244Z"
+    },
+    "49": {
+      "actor_id": 1,
+      "action": "ROOM_TYPE_CREATED",
+      "table_name": "room_types",
+      "record_id": "3",
+      "summary": {
+        "type_code": "PLAB"
+      },
+      "id": 49,
+      "version": 1,
+      "created_at": "2026-11-24T07:27:35.559Z",
+      "updated_at": "2026-11-24T07:27:35.559Z"
+    },
+    "50": {
+      "actor_id": 1,
+      "action": "IMPORT_UPLOADED",
+      "table_name": "import_batches",
+      "record_id": "3",
+      "summary": {
+        "filename": "1_rooms_CSE_PLAB.xlsx",
+        "rows": 11
+      },
+      "id": 50,
+      "version": 1,
+      "created_at": "2026-11-24T07:29:01.981Z",
+      "updated_at": "2026-11-24T07:29:01.981Z"
+    },
+    "51": {
+      "actor_id": 1,
+      "action": "IMPORT_APPLIED",
+      "table_name": "import_batches",
+      "record_id": "3",
+      "summary": {
+        "created": 11,
+        "updated": 0,
+        "problems_skipped": 0
+      },
+      "id": 51,
+      "version": 1,
+      "created_at": "2026-11-24T07:29:04.698Z",
+      "updated_at": "2026-11-24T07:29:04.698Z"
+    },
+    "52": {
+      "actor_id": 1,
+      "action": "FACULTY_LIST_UPLOADED",
+      "table_name": "import_batches",
+      "record_id": "4",
+      "summary": {
+        "filename": "3_faculty_CSE.xlsx",
+        "rows": 18
+      },
+      "id": 52,
+      "version": 1,
+      "created_at": "2026-11-24T07:30:25.513Z",
+      "updated_at": "2026-11-24T07:30:25.513Z"
+    },
+    "53": {
+      "actor_id": 1,
+      "action": "CONTEXT_CHANGED",
+      "table_name": "sessions",
+      "record_id": "1",
+      "summary": {
+        "year_id": 1,
+        "term_id": 1,
+        "department_id": 2,
+        "semester_id": null,
+        "section_id": null
+      },
+      "id": 53,
+      "version": 1,
+      "created_at": "2026-11-24T07:31:41.735Z",
+      "updated_at": "2026-11-24T07:31:41.735Z"
+    },
+    "54": {
+      "actor_id": 1,
+      "action": "DESIGNATION_CREATED",
+      "table_name": "designations",
+      "record_id": "1",
+      "summary": {
+        "code": "ASST_PROF"
+      },
+      "id": 54,
+      "version": 1,
+      "created_at": "2026-11-24T07:33:22.203Z",
+      "updated_at": "2026-11-24T07:33:22.203Z"
+    },
+    "55": {
+      "actor_id": 1,
+      "action": "DESIGNATION_CREATED",
+      "table_name": "designations",
+      "record_id": "2",
+      "summary": {
+        "code": "PROF"
+      },
+      "id": 55,
+      "version": 1,
+      "created_at": "2026-11-24T07:33:49.056Z",
+      "updated_at": "2026-11-24T07:33:49.056Z"
+    },
+    "56": {
+      "actor_id": 1,
+      "action": "DESIGNATION_CREATED",
+      "table_name": "designations",
+      "record_id": "3",
+      "summary": {
+        "code": "ASSOC_PROF"
+      },
+      "id": 56,
+      "version": 1,
+      "created_at": "2026-11-24T07:34:12.163Z",
+      "updated_at": "2026-11-24T07:34:12.163Z"
+    },
+    "57": {
+      "actor_id": 1,
+      "action": "WORKLOAD_RULE_SET",
+      "table_name": "workload_rules",
+      "record_id": "1",
+      "summary": {
+        "designation_id": 1,
+        "year_id": 1,
+        "max_weekly_hours": 18,
+        "tolerance_hours": 2,
+        "status": "VERIFIED"
+      },
+      "id": 57,
+      "version": 1,
+      "created_at": "2026-11-24T07:35:22.765Z",
+      "updated_at": "2026-11-24T07:35:22.765Z"
+    },
+    "58": {
+      "actor_id": 1,
+      "action": "WORKLOAD_RULE_SET",
+      "table_name": "workload_rules",
+      "record_id": "2",
+      "summary": {
+        "designation_id": 2,
+        "year_id": 1,
+        "max_weekly_hours": 20,
+        "tolerance_hours": 2,
+        "status": "VERIFIED"
+      },
+      "id": 58,
+      "version": 1,
+      "created_at": "2026-11-24T07:35:38.712Z",
+      "updated_at": "2026-11-24T07:35:38.712Z"
+    },
+    "59": {
+      "actor_id": 1,
+      "action": "WORKLOAD_RULE_SET",
+      "table_name": "workload_rules",
+      "record_id": "3",
+      "summary": {
+        "designation_id": 3,
+        "year_id": 1,
+        "max_weekly_hours": 20,
+        "tolerance_hours": 2,
+        "status": "VERIFIED"
+      },
+      "id": 59,
+      "version": 1,
+      "created_at": "2026-11-24T07:35:49.323Z",
+      "updated_at": "2026-11-24T07:35:49.323Z"
+    },
+    "60": {
+      "actor_id": 1,
+      "action": "FACULTY_LIST_UPLOADED",
+      "table_name": "import_batches",
+      "record_id": "5",
+      "summary": {
+        "filename": "3_faculty_CSE.xlsx",
+        "rows": 18
+      },
+      "id": 60,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:13.489Z",
+      "updated_at": "2026-11-24T07:36:13.489Z"
+    },
+    "61": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "2",
+      "summary": {
+        "username": "suresh.hegde@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 61,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:15.703Z",
+      "updated_at": "2026-11-24T07:36:15.703Z"
+    },
+    "62": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "1",
+      "summary": {
+        "staff_code": "CS-101"
+      },
+      "id": 62,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:15.707Z",
+      "updated_at": "2026-11-24T07:36:15.707Z"
+    },
+    "63": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "3",
+      "summary": {
+        "username": "anitha.kulkarni@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 63,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:15.773Z",
+      "updated_at": "2026-11-24T07:36:15.773Z"
+    },
+    "64": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "2",
+      "summary": {
+        "staff_code": "CS-102"
+      },
+      "id": 64,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:15.774Z",
+      "updated_at": "2026-11-24T07:36:15.774Z"
+    },
+    "65": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "4",
+      "summary": {
+        "username": "ramesh.patil@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 65,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:15.839Z",
+      "updated_at": "2026-11-24T07:36:15.839Z"
+    },
+    "66": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "3",
+      "summary": {
+        "staff_code": "CS-103"
+      },
+      "id": 66,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:15.840Z",
+      "updated_at": "2026-11-24T07:36:15.840Z"
+    },
+    "67": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "5",
+      "summary": {
+        "username": "meena.joshi@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 67,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:15.905Z",
+      "updated_at": "2026-11-24T07:36:15.905Z"
+    },
+    "68": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "4",
+      "summary": {
+        "staff_code": "CS-104"
+      },
+      "id": 68,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:15.907Z",
+      "updated_at": "2026-11-24T07:36:15.907Z"
+    },
+    "69": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "6",
+      "summary": {
+        "username": "prakash.naik@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 69,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:15.979Z",
+      "updated_at": "2026-11-24T07:36:15.979Z"
+    },
+    "70": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "5",
+      "summary": {
+        "staff_code": "CS-105"
+      },
+      "id": 70,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:15.984Z",
+      "updated_at": "2026-11-24T07:36:15.984Z"
+    },
+    "71": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "7",
+      "summary": {
+        "username": "savita.desai@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 71,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.090Z",
+      "updated_at": "2026-11-24T07:36:16.090Z"
+    },
+    "72": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "6",
+      "summary": {
+        "staff_code": "CS-106"
+      },
+      "id": 72,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.096Z",
+      "updated_at": "2026-11-24T07:36:16.096Z"
+    },
+    "73": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "8",
+      "summary": {
+        "username": "vinayak.bhat@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 73,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.238Z",
+      "updated_at": "2026-11-24T07:36:16.238Z"
+    },
+    "74": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "7",
+      "summary": {
+        "staff_code": "CS-107"
+      },
+      "id": 74,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.239Z",
+      "updated_at": "2026-11-24T07:36:16.239Z"
+    },
+    "75": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "9",
+      "summary": {
+        "username": "kavita.shetty@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 75,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.309Z",
+      "updated_at": "2026-11-24T07:36:16.309Z"
+    },
+    "76": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "8",
+      "summary": {
+        "staff_code": "CS-108"
+      },
+      "id": 76,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.310Z",
+      "updated_at": "2026-11-24T07:36:16.310Z"
+    },
+    "77": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "10",
+      "summary": {
+        "username": "rashmi.hiremath@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 77,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.473Z",
+      "updated_at": "2026-11-24T07:36:16.473Z"
+    },
+    "78": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "9",
+      "summary": {
+        "staff_code": "CS-110"
+      },
+      "id": 78,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.474Z",
+      "updated_at": "2026-11-24T07:36:16.474Z"
+    },
+    "79": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "11",
+      "summary": {
+        "username": "deepa.kamat@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 79,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.636Z",
+      "updated_at": "2026-11-24T07:36:16.636Z"
+    },
+    "80": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "10",
+      "summary": {
+        "staff_code": "CS-112"
+      },
+      "id": 80,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.638Z",
+      "updated_at": "2026-11-24T07:36:16.638Z"
+    },
+    "81": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "12",
+      "summary": {
+        "username": "girish.pai@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 81,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.718Z",
+      "updated_at": "2026-11-24T07:36:16.718Z"
+    },
+    "82": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "11",
+      "summary": {
+        "staff_code": "CS-113"
+      },
+      "id": 82,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.719Z",
+      "updated_at": "2026-11-24T07:36:16.719Z"
+    },
+    "83": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "13",
+      "summary": {
+        "username": "nikhil.menon@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 83,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.884Z",
+      "updated_at": "2026-11-24T07:36:16.884Z"
+    },
+    "84": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "12",
+      "summary": {
+        "staff_code": "CS-115"
+      },
+      "id": 84,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.885Z",
+      "updated_at": "2026-11-24T07:36:16.885Z"
+    },
+    "85": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "14",
+      "summary": {
+        "username": "swati.kulkarni@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 85,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.966Z",
+      "updated_at": "2026-11-24T07:36:16.966Z"
+    },
+    "86": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "13",
+      "summary": {
+        "staff_code": "CS-116"
+      },
+      "id": 86,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:16.968Z",
+      "updated_at": "2026-11-24T07:36:16.968Z"
+    },
+    "87": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "15",
+      "summary": {
+        "username": "arjun.deshpande@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 87,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:17.045Z",
+      "updated_at": "2026-11-24T07:36:17.045Z"
+    },
+    "88": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "14",
+      "summary": {
+        "staff_code": "CS-117"
+      },
+      "id": 88,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:17.048Z",
+      "updated_at": "2026-11-24T07:36:17.048Z"
+    },
+    "89": {
+      "actor_id": 1,
+      "action": "FACULTY_ACCOUNT_CREATED",
+      "table_name": "users",
+      "record_id": "16",
+      "summary": {
+        "username": "lakshmi.naik@kletech.ac.in",
+        "department_id": 2
+      },
+      "id": 89,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:17.136Z",
+      "updated_at": "2026-11-24T07:36:17.136Z"
+    },
+    "90": {
+      "actor_id": 1,
+      "action": "FACULTY_IMPORTED_CREATED",
+      "table_name": "faculty_profiles",
+      "record_id": "15",
+      "summary": {
+        "staff_code": "CS-118"
+      },
+      "id": 90,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:17.139Z",
+      "updated_at": "2026-11-24T07:36:17.139Z"
+    },
+    "91": {
+      "actor_id": 1,
+      "action": "FACULTY_LIST_APPLIED",
+      "table_name": "import_batches",
+      "record_id": "5",
+      "summary": {
+        "created": 15,
+        "updated": 0,
+        "logins_created": 15,
+        "problems_skipped": 0,
+        "row_errors": 3
+      },
+      "id": 91,
+      "version": 1,
+      "created_at": "2026-11-24T07:36:17.169Z",
+      "updated_at": "2026-11-24T07:36:17.169Z"
+    },
+    "92": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "3",
+      "summary": {
+        "is_active": false
+      },
+      "id": 92,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:27.891Z",
+      "updated_at": "2026-11-24T07:40:27.891Z"
+    },
+    "93": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "3",
+      "summary": {
+        "is_active": true
+      },
+      "id": 93,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:28.645Z",
+      "updated_at": "2026-11-24T07:40:28.645Z"
+    },
+    "94": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "3",
+      "summary": {
+        "is_active": false
+      },
+      "id": 94,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:29.431Z",
+      "updated_at": "2026-11-24T07:40:29.431Z"
+    },
+    "95": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "9",
+      "summary": {
+        "is_active": false
+      },
+      "id": 95,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:30.311Z",
+      "updated_at": "2026-11-24T07:40:30.311Z"
+    },
+    "96": {
+      "actor_id": 1,
+      "action": "PASSWORD_RESET",
+      "table_name": "users",
+      "record_id": "5",
+      "summary": {
+        "sessions_ended": 0
+      },
+      "id": 96,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:31.728Z",
+      "updated_at": "2026-11-24T07:40:31.728Z"
+    },
+    "97": {
+      "actor_id": 1,
+      "action": "FACULTY_TEST_CREDENTIAL_ISSUED",
+      "table_name": "faculty_profiles",
+      "record_id": "4",
+      "summary": {
+        "user_id": 5
+      },
+      "id": 97,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:31.744Z",
+      "updated_at": "2026-11-24T07:40:31.744Z"
+    },
+    "98": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "9",
+      "summary": {
+        "is_active": true
+      },
+      "id": 98,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:32.367Z",
+      "updated_at": "2026-11-24T07:40:32.367Z"
+    },
+    "99": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "9",
+      "summary": {
+        "is_active": false
+      },
+      "id": 99,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:34.427Z",
+      "updated_at": "2026-11-24T07:40:34.427Z"
+    },
+    "100": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "5",
+      "summary": {
+        "is_active": false
+      },
+      "id": 100,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:35.338Z",
+      "updated_at": "2026-11-24T07:40:35.338Z"
+    },
+    "101": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "6",
+      "summary": {
+        "is_active": false
+      },
+      "id": 101,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:37.254Z",
+      "updated_at": "2026-11-24T07:40:37.254Z"
+    },
+    "102": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "4",
+      "summary": {
+        "is_active": false
+      },
+      "id": 102,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:38.481Z",
+      "updated_at": "2026-11-24T07:40:38.481Z"
+    },
+    "103": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "7",
+      "summary": {
+        "is_active": false
+      },
+      "id": 103,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:39.584Z",
+      "updated_at": "2026-11-24T07:40:39.584Z"
+    },
+    "104": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "2",
+      "summary": {
+        "is_active": false
+      },
+      "id": 104,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:40.695Z",
+      "updated_at": "2026-11-24T07:40:40.695Z"
+    },
+    "105": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "8",
+      "summary": {
+        "is_active": false
+      },
+      "id": 105,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:41.566Z",
+      "updated_at": "2026-11-24T07:40:41.566Z"
+    },
+    "106": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "15",
+      "summary": {
+        "is_active": false
+      },
+      "id": 106,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:42.798Z",
+      "updated_at": "2026-11-24T07:40:42.798Z"
+    },
+    "107": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "11",
+      "summary": {
+        "is_active": false
+      },
+      "id": 107,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:43.927Z",
+      "updated_at": "2026-11-24T07:40:43.927Z"
+    },
+    "108": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "12",
+      "summary": {
+        "is_active": false
+      },
+      "id": 108,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:44.886Z",
+      "updated_at": "2026-11-24T07:40:44.886Z"
+    },
+    "109": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "16",
+      "summary": {
+        "is_active": false
+      },
+      "id": 109,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:45.686Z",
+      "updated_at": "2026-11-24T07:40:45.686Z"
+    },
+    "110": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "10",
+      "summary": {
+        "is_active": false
+      },
+      "id": 110,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:48.838Z",
+      "updated_at": "2026-11-24T07:40:48.838Z"
+    },
+    "111": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "13",
+      "summary": {
+        "is_active": false
+      },
+      "id": 111,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:50.015Z",
+      "updated_at": "2026-11-24T07:40:50.015Z"
+    },
+    "112": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "10",
+      "summary": {
+        "is_active": true
+      },
+      "id": 112,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:51.472Z",
+      "updated_at": "2026-11-24T07:40:51.472Z"
+    },
+    "113": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "10",
+      "summary": {
+        "is_active": false
+      },
+      "id": 113,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:52.172Z",
+      "updated_at": "2026-11-24T07:40:52.172Z"
+    },
+    "114": {
+      "actor_id": 1,
+      "action": "USER_UPDATED",
+      "table_name": "users",
+      "record_id": "14",
+      "summary": {
+        "is_active": false
+      },
+      "id": 114,
+      "version": 1,
+      "created_at": "2026-11-24T07:40:53.731Z",
+      "updated_at": "2026-11-24T07:40:53.731Z"
+    },
+    "115": {
+      "actor_id": 1,
+      "action": "LOGIN_SUCCESS",
+      "table_name": "users",
+      "record_id": "1",
+      "summary": null,
+      "id": 115,
+      "version": 1,
+      "created_at": "2026-11-24T09:44:23.392Z",
+      "updated_at": "2026-11-24T09:44:23.392Z"
+    },
+    "116": {
+      "actor_id": 1,
+      "action": "CONTEXT_CHANGED",
+      "table_name": "sessions",
+      "record_id": "2",
+      "summary": {
+        "year_id": 1,
+        "term_id": 1,
+        "department_id": null,
+        "semester_id": null,
+        "section_id": null
+      },
+      "id": 116,
+      "version": 1,
+      "created_at": "2026-11-24T09:44:24.222Z",
+      "updated_at": "2026-11-24T09:44:24.222Z"
+    },
+    "117": {
+      "actor_id": 1,
+      "action": "CONTEXT_CHANGED",
+      "table_name": "sessions",
+      "record_id": "2",
+      "summary": {
+        "year_id": 1,
+        "term_id": 1,
+        "department_id": 2,
+        "semester_id": null,
+        "section_id": null
+      },
+      "id": 117,
+      "version": 1,
+      "created_at": "2026-11-24T09:44:35.627Z",
+      "updated_at": "2026-11-24T09:44:35.627Z"
+    },
+    "118": {
+      "actor_id": null,
+      "action": "LOGIN_FAILED",
+      "table_name": "users",
+      "record_id": "1",
+      "summary": {
+        "reason": "password"
+      },
+      "id": 118,
+      "version": 1,
+      "created_at": "2026-11-24T14:33:15.829Z",
+      "updated_at": "2026-11-24T14:33:15.829Z"
+    },
+    "119": {
+      "actor_id": null,
+      "action": "LOGIN_FAILED",
+      "table_name": "users",
+      "record_id": "1",
+      "summary": {
+        "reason": "password"
+      },
+      "id": 119,
+      "version": 1,
+      "created_at": "2026-11-24T14:33:18.541Z",
+      "updated_at": "2026-11-24T14:33:18.541Z"
+    },
+    "120": {
+      "actor_id": 1,
+      "action": "LOGIN_SUCCESS",
+      "table_name": "users",
+      "record_id": "1",
+      "summary": null,
+      "id": 120,
+      "version": 1,
+      "created_at": "2026-11-24T14:34:17.183Z",
+      "updated_at": "2026-11-24T14:34:17.183Z"
+    },
+    "121": {
+      "actor_id": 1,
+      "action": "CONTEXT_CHANGED",
+      "table_name": "sessions",
+      "record_id": "3",
+      "summary": {
+        "year_id": 1,
+        "term_id": 1,
+        "department_id": null,
+        "semester_id": null,
+        "section_id": null
+      },
+      "id": 121,
+      "version": 1,
+      "created_at": "2026-11-24T14:34:17.498Z",
+      "updated_at": "2026-11-24T14:34:17.498Z"
+    },
+    "122": {
+      "actor_id": 1,
+      "action": "CONTEXT_CHANGED",
+      "table_name": "sessions",
+      "record_id": "3",
+      "summary": {
+        "year_id": 1,
+        "term_id": 1,
+        "department_id": 2,
+        "semester_id": null,
+        "section_id": null
+      },
+      "id": 122,
+      "version": 1,
+      "created_at": "2026-11-24T14:34:38.702Z",
+      "updated_at": "2026-11-24T14:34:38.702Z"
+    },
+    "123": {
+      "actor_id": 1,
+      "action": "CONTEXT_CHANGED",
+      "table_name": "sessions",
+      "record_id": "3",
+      "summary": {
+        "year_id": 1,
+        "term_id": 1,
+        "department_id": null,
+        "semester_id": null,
+        "section_id": null
+      },
+      "id": 123,
+      "version": 1,
+      "created_at": "2026-11-24T14:34:46.822Z",
+      "updated_at": "2026-11-24T14:34:46.822Z"
+    },
+    "124": {
+      "actor_id": 1,
+      "action": "CONTEXT_CHANGED",
+      "table_name": "sessions",
+      "record_id": "3",
+      "summary": {
+        "year_id": 1,
+        "term_id": 1,
+        "department_id": 2,
+        "semester_id": null,
+        "section_id": null
+      },
+      "id": 124,
+      "version": 1,
+      "created_at": "2026-11-24T14:35:11.373Z",
+      "updated_at": "2026-11-24T14:35:11.373Z"
+    },
+    "125": {
+      "actor_id": 1,
+      "action": "LOGIN_SUCCESS",
+      "table_name": "users",
+      "record_id": "1",
+      "summary": null,
+      "id": 125,
+      "version": 1,
+      "created_at": "2026-11-24T14:41:37.222Z",
+      "updated_at": "2026-11-24T14:41:37.222Z"
+    },
+    "126": {
+      "actor_id": 1,
+      "action": "CONTEXT_CHANGED",
+      "table_name": "sessions",
+      "record_id": "4",
+      "summary": {
+        "year_id": 1,
+        "term_id": 1,
+        "department_id": null,
+        "semester_id": null,
+        "section_id": null
+      },
+      "id": 126,
+      "version": 1,
+      "created_at": "2026-11-24T14:41:37.593Z",
+      "updated_at": "2026-11-24T14:41:37.593Z"
+    },
+    "127": {
+      "actor_id": 1,
+      "action": "CONTEXT_CHANGED",
+      "table_name": "sessions",
+      "record_id": "4",
+      "summary": {
+        "year_id": 1,
+        "term_id": 1,
+        "department_id": 2,
+        "semester_id": null,
+        "section_id": null
+      },
+      "id": 127,
+      "version": 1,
+      "created_at": "2026-11-24T14:41:49.309Z",
+      "updated_at": "2026-11-24T14:41:49.309Z"
+    }
+  }
+}

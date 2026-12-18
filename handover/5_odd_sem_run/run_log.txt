@@ -1,0 +1,70 @@
+  OK   admin login
+  OK   department CS {"id":1}
+  OK   designations + room types
+  OK   term ODD 2026-27 with semesters 3, 5, 7 {"term":1}
+  OK   time policy saved, periods generated {"slots_count":50}
+  OK   12 divisions created "3A 3B 3C 3D 5A 5B 5C 5D 7A 7B 7C 7D"
+       rooms preview counts {"new":11,"changed":0,"unchanged":0,"problems":0}
+  OK   rooms imported
+       faculty preview counts {"new":25,"changed":0,"same":0,"problems":0}
+  OK   faculty imported
+       sem 3 preview {"new":8,"changed":0,"same":0,"problems":0}
+       sem 5 preview {"new":8,"changed":0,"same":0,"problems":0}
+       sem 7 preview {"new":6,"changed":0,"same":0,"problems":0}
+  OK   curriculum imported for 3, 5, 7
+       subjects preview counts {"new":12,"changed":0,"same":0,"problems":0}
+  OK   subject catalogue imported
+       sem 3 students preview {"new":160,"changed":0,"same":0,"problems":0} []
+       sem 5 students preview {"new":160,"changed":0,"same":0,"problems":0} []
+       sem 7 students preview {"new":160,"changed":0,"same":0,"problems":0} []
+  OK   students imported
+       sem 3: 7 lines given hours, 8 verified
+       sem 5: 7 lines given hours, 8 verified
+       sem 7: 5 lines given hours, 6 verified
+  OK   hours applied and lines verified
+       lab components linked to Laboratory: 7; project components set to 3 h one block: 2; HSS contact hours added: 3
+  OK   configuration applied
+       sem 3: 11 offerings, 44 division audiences
+       sem 5: 11 offerings, 44 division audiences
+       sem 7: 7 offerings, 28 division audiences
+  OK   offerings and audiences created
+  OK   availability set for 11 rooms
+  OK   availability set for 25 faculty 25
+  OK   12 elective options with 50 seats each
+       sem 5 choices preview {"assigned":143,"full":17,"duplicate":0,"problems":0} []
+       sem 7 choices preview {"assigned":305,"full":15,"duplicate":0,"problems":0} []
+  OK   elective choices applied
+  OK   rules set (3 faculty per subject), form period OPEN
+       sample user {"id":2,"username":"test.csf001@kletech.ac.in","display_name":"Dr. Rajashri Khanai","role":"FACULTY","department_id":1,"is_active":true,"must_change_password":true}
+       subjects open for preference 22
+  OK   preferences submitted by 25 faculty, 5 subjects each
+       submissions 25
+  OK   eligibility approved for all submitted subjects
+       optimizer: BUDGET_EXHAUSTED, optimal=false, nodes=100000, coverage_complete=true, assignments=116
+       preview exceptions by code: {"SEARCH_BUDGET_EXHAUSTED":1}
+       apply 200 {"data":{"preview_id":1,"status":"APPLIED","assignment_ids":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,104,105,106,107,108,109,110,111,112
+  OK   preview applied as assignments
+       required 308h, assigned 308h, remaining 0h
+       items still open: 0
+       finalize 200 {"data":{"finalized":116}}
+  OK   allocation finalized
+       readiness 200 {"data":{"term_id":1,"ready":false,"summary":{"ready":false,"counts":{"passed":6,"warnings":4,"blockers":0,"not_checked":9},"blockers":[],"warnings":[{"rule_id":"DEPARTMENT-TIMING","title":"Department timing: working hours, morning break, lunch and Saturday cutoff","status":"WARNING","messages":["CS: MON: 16:30-17:00 is an unusable 30-minute gap; no partial period was created","CS: TUE: 16:30-17:00 is an unusable 30-minute gap; no partial period was created","CS: WED: 16:30-17:00 is an unusable 30-minute gap; no partial period was created","CS: THU: 16:30-17:00 is an unusable 30-minute gap; no partial period was created","CS: FRI: 16:30-17:00 is an unusable 30-minute gap; no partial period w
+       coordinator create keys user,temporaryPassword
+  OK   coordinator signed in
+       generate 200 {"data":{"saved":true,"version_id":1,"version_no":1,"term_id":1,"department_id":1,"requested":244,"placed":244,"unplaced":[],"steps_used":489,"budget_reached":false,"quality":{"q1_violations":0,"q2_violations":0,"penalty":47},"restarts_run":5,"best_restart":0,"sessions":[{"session_key":"aud1:THEORY:s1","section_id":1,"batch_id":null,"subject_id":1,"component":"THEORY","faculty_id":6,"day_name":"SAT","start_time":"10:30","end_time":"11:30","room_id":2},{"session_key":"aud1:THEORY:s2","section_id":1,"batch_id":null,"subject_id":1,"component":"THEORY","faculty_id":6,"day_name":"THU","start_time":"10:30","end_time":"11:30","room_id":2},{"session_key":"aud1:THEORY:s3","section_id":1,"batch_id":null,"subject_id":1,"component":"THEORY","faculty_id":6,"day_name":"MON","start_time":"09:00","end_time":"10:00","room_id":4},{"session_key":"aud10:THEORY:s1","section_id":2,"batch_id":null,"subject_id":2,"component":"THEORY","faculty_id":2,"day_name":"MON","start_time":"10:30","end_time":"11:30","room_id":1},{"session_key":"aud10:THEORY:s2","section_id":2,"batch_id":null,"subject_id":2,"component":"THEORY","faculty_id":2,"day_name":"WED","start_time":"09:00","end_time":"10:00","room_id":4},{"sess
+  OK   timetable generated {"placed":244}
+       validation 200 {"data":{"version_id":1,"violations":[],"quality":{"q1":0,"q2":0,"q3":22,"q4":28}}}
+       sessions stored: 244
+       Saturday sessions ending after 12:30: 0
+       faculty overlaps: 0
+       room overlaps: 0
+       division overlaps: 0
+       sessions per day {"SAT":32,"THU":42,"MON":40,"WED":44,"FRI":43,"TUE":43}
+       sessions per division (section_id:count) {"1":24,"2":24,"3":24,"4":24,"5":22,"6":22,"7":22,"8":22,"9":15,"10":15,"11":15,"12":15}
+       room sessions {"MB104":23,"MB105":30,"MB106":35,"MB107":32,"MB204":27,"MB205":24,"MB206":23,"MB207":22,"LAB 1":15,"LAB 2":9,"LAB 3":4}
+
+STAGE 1 DONE: setup and imports complete. Server still running in this process; stopping here.
+       submit 200 {"data":{"term_id":1,"dept_id":1,"version_no":1,"status":"SUBMITTED","created_by":507,"steps_used":489,"budget_reached":false,"placed_count":244,"unplaced_count":0,"quality":{"q1_violations":0,"q2_vio
+       review 200
+       publish 200 {"data":{"version_id":1,"effective_from":"2026-07-01","notified":505}}
+  OK   reports done

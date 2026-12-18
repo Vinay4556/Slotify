@@ -1,0 +1,268 @@
+{
+  "format": 1,
+  "table": "role_permissions",
+  "seq": 29,
+  "rows": {
+    "1": {
+      "role": "ADMIN",
+      "permission": "academic.read",
+      "granted": true,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "2": {
+      "role": "ADMIN",
+      "permission": "academic.write",
+      "granted": true,
+      "id": 2,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "3": {
+      "role": "ADMIN",
+      "permission": "users.manage",
+      "granted": true,
+      "id": 3,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "4": {
+      "role": "ADMIN",
+      "permission": "roles.manage",
+      "granted": true,
+      "id": 4,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "5": {
+      "role": "ADMIN",
+      "permission": "timetable.view_drafts",
+      "granted": true,
+      "id": 5,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "6": {
+      "role": "ADMIN",
+      "permission": "timetable.view_published",
+      "granted": true,
+      "id": 6,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "7": {
+      "role": "ADMIN",
+      "permission": "timetable.approve",
+      "granted": true,
+      "id": 7,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "8": {
+      "role": "ADMIN",
+      "permission": "timetable.publish",
+      "granted": true,
+      "id": 8,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "9": {
+      "role": "ADMIN",
+      "permission": "assignments.manage",
+      "granted": true,
+      "id": 9,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "10": {
+      "role": "ADMIN",
+      "permission": "preferences.review",
+      "granted": true,
+      "id": 10,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "11": {
+      "role": "ADMIN",
+      "permission": "reports.generate",
+      "granted": true,
+      "id": 11,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "12": {
+      "role": "ADMIN",
+      "permission": "rooms.manage",
+      "granted": true,
+      "id": 12,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "13": {
+      "role": "ADMIN",
+      "permission": "faculty.manage",
+      "granted": true,
+      "id": 13,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "14": {
+      "role": "COORDINATOR",
+      "permission": "academic.read",
+      "granted": true,
+      "id": 14,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "15": {
+      "role": "COORDINATOR",
+      "permission": "timetable.generate",
+      "granted": true,
+      "id": 15,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "16": {
+      "role": "COORDINATOR",
+      "permission": "timetable.view_drafts",
+      "granted": true,
+      "id": 16,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "17": {
+      "role": "COORDINATOR",
+      "permission": "timetable.view_published",
+      "granted": true,
+      "id": 17,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "18": {
+      "role": "COORDINATOR",
+      "permission": "assignments.manage",
+      "granted": true,
+      "id": 18,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "19": {
+      "role": "COORDINATOR",
+      "permission": "assignments.finalize",
+      "granted": true,
+      "id": 19,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "20": {
+      "role": "COORDINATOR",
+      "permission": "preferences.review",
+      "granted": true,
+      "id": 20,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "21": {
+      "role": "COORDINATOR",
+      "permission": "reports.generate",
+      "granted": true,
+      "id": 21,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "22": {
+      "role": "FACULTY",
+      "permission": "academic.read",
+      "granted": true,
+      "id": 22,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.418Z",
+      "updated_at": "2026-11-03T05:02:47.418Z"
+    },
+    "23": {
+      "role": "FACULTY",
+      "permission": "timetable.view_published",
+      "granted": true,
+      "id": 23,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.419Z",
+      "updated_at": "2026-11-03T05:02:47.419Z"
+    },
+    "24": {
+      "role": "FACULTY",
+      "permission": "preferences.submit",
+      "granted": true,
+      "id": 24,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.419Z",
+      "updated_at": "2026-11-03T05:02:47.419Z"
+    },
+    "25": {
+      "role": "FACULTY",
+      "permission": "availability.submit",
+      "granted": true,
+      "id": 25,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.419Z",
+      "updated_at": "2026-11-03T05:02:47.419Z"
+    },
+    "26": {
+      "role": "STUDENT",
+      "permission": "timetable.view_published",
+      "granted": true,
+      "id": 26,
+      "version": 1,
+      "created_at": "2026-11-03T05:02:47.419Z",
+      "updated_at": "2026-11-03T05:02:47.419Z"
+    },
+    "27": {
+      "role": "ADMIN",
+      "permission": "audit.view",
+      "granted": true,
+      "id": 27,
+      "version": 1,
+      "created_at": "2026-11-03T13:32:46.598Z",
+      "updated_at": "2026-11-03T13:32:46.598Z"
+    },
+    "28": {
+      "role": "ADMIN",
+      "permission": "timing.manage",
+      "granted": true,
+      "id": 28,
+      "version": 1,
+      "created_at": "2026-11-24T04:42:32.357Z",
+      "updated_at": "2026-11-24T04:42:32.357Z"
+    },
+    "29": {
+      "role": "COORDINATOR",
+      "permission": "timing.manage",
+      "granted": true,
+      "id": 29,
+      "version": 1,
+      "created_at": "2026-11-24T04:42:32.357Z",
+      "updated_at": "2026-11-24T04:42:32.357Z"
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "format": 1,
+  "table": "allocation_previews",
+  "seq": 1,
+  "rows": {
+    "1": {
+      "term_id": 1,
+      "department_id": 1,
+      "created_by": 1,
+      "status": "PREVIEW",
+      "semester_ids": [
+        1,
+        2,
+        3
+      ],
+      "search_budget": 100000,
+      "optimizer_status": "OPTIMAL",
+      "optimal": true,
+      "input_fingerprint": "12913184eff0767d62bab4aecca463e50ce8fdc68169fea9c137617a373a7382",
+      "result_hash": "c3b760dad548708b350347dabce9df57ca2a3d9dfd825abf570f3f426e79501b",
+      "settings": {
+        "department_id": 1,
+        "semester_ids": [
+          1,
+          2,
+          3
+        ],
+        "audience_ids": null,
+        "override_reason": null,
+        "search_budget": 100000
+      },
+      "result": {
+        "status": "OPTIMAL",
+        "optimal": true,
+        "nodes_visited": 1,
+        "assignments": [],
+        "exceptions": [],
+        "objective": {
+          "subject_faculty_count": 0,
+          "workload_imbalance": 0,
+          "preference_penalty": 0,
+          "reassignment_penalty": 0
+        }
+      },
+      "applied_by": null,
+      "applied_at": null,
+      "applied_assignment_ids": null,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-06T18:15:42.312Z",
+      "updated_at": "2026-11-06T18:15:42.312Z"
+    }
+  }
+}

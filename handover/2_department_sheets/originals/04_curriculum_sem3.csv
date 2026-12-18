@@ -1,0 +1,9 @@
+﻿serial,course_code,course_name,category,printed_structure,credits,elective_group
+1,24EMAB201,Discrete Mathematical Structures,PC,3-1-0,4,
+2,25ECSC208,Database Management System,PC,4-0-0,4,
+3,24ECSC205,Design and Analysis of Algorithms,PC,4-0-0,4,
+4,25ECSC209,Operating System Principles and Programming,PC,4-0-1,5,
+5,25ECSC203,Principles of Compiler Design,PC,3-1-0,4,
+6,24ECSP206,Algorithms Lab,PC,0-0-1.5,1.5,
+7,25ECSP204,Database Applications Lab,PC,0-0-1.5,1.5,
+8,24EHSA201,Corporate Communication,HSS,0-0-0,0,

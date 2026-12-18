@@ -1,0 +1,13 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    "Fresh-database bootstrap fails on FK order: ensureTables creates tables in schema declaration order with inline FOREIGN KEY clauses, and users/sessions reference departments/terms/semesters/sections declared later, so CREATE TABLE errors on an empty database. Create tables in dependency order or attach FKs via ALTER TABLE afterwards.",
+    "Date and numeric values fail their own revalidation on update: pg returns DATE columns as Date objects and NUMERIC as strings, and PgTx.update re-validates the row read via SELECT ... FOR UPDATE through validateRecord, which requires YYYY-MM-DD strings and typeof number; patches to years, terms, availability windows, workload rules, components, or assignments throw spurious VALIDATION errors (HTTP 422). Normalize timestamps/dates to strings and NUMERIC to Number in coerceRow.",
+    "No database-level UNIQUE constraints; pg races become 500s: buildDdl emits no UNIQUE constraints for fd.unique fields, so uniqueness rests solely on JS pre-checks; concurrent transactions can both pass and duplicate rows silently, and any pg constraint error surfaces as SERVER_ERROR 500. Emit unique constraints in the DDL and map pg codes 23505/23503 to StoreError UNIQUE/REFERENCE.",
+    "list() returns unordered rows: SELECT * without ORDER BY, while JsonStore returns rows in insertion (ascending id) order; audit pagination filters list('audit_log') by before_id in JavaScript, so its ordering contract degrades. Add ORDER BY on the primary key to both PgStore.list and PgTx.list.",
+    "Pool never closed on shutdown: startServer's close() stops the HTTP server only, so under Postgres the pg.Pool keeps sockets open and holds the process open after shutdown is requested. Track the store instance and call PgStore.close().",
+    "Store contract unenforced at call sites: server.ts double-casts the store to JsonStore for createApp and ensureDefaultGrants, and all service/route signatures still type against JsonStore, so drift between the two backends fails at runtime instead of compilation. Add implements Store to JsonStore/Tx, export Store/StoreTx from index.ts, and retype the consumers.",
+    "No PgStore test coverage: every test constructs JsonStore; a single integration test (fresh database, ensureTables, insert, update a row with a date field, assert row shape) would have caught both confirmed blockers. The Pg backend ships verified only by tsc --noEmit."
+  ],
+  "reviewDoc": "d:\\Slotify_redesigned_updated\\slotify-v2\\backend\\.agents\\review.md"
+}

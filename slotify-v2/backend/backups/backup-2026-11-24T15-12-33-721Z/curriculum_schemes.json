@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "table": "curriculum_schemes",
+  "seq": 1,
+  "rows": {
+    "1": {
+      "program_id": 1,
+      "scheme_code": "2024-28",
+      "effective_from": "2024-07-01",
+      "effective_to": "2028-06-30",
+      "notation": "CREDIT_UNITS",
+      "is_active": true,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-24T07:08:53.043Z",
+      "updated_at": "2026-11-24T07:08:53.043Z"
+    }
+  }
+}

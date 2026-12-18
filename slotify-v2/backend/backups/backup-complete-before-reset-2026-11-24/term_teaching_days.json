@@ -1,0 +1,70 @@
+{
+  "format": 1,
+  "table": "term_teaching_days",
+  "seq": 7,
+  "rows": {
+    "1": {
+      "term_id": 1,
+      "day_name": "MON",
+      "is_teaching_day": true,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-06T18:42:40.340Z",
+      "updated_at": "2026-11-06T18:42:40.340Z"
+    },
+    "2": {
+      "term_id": 1,
+      "day_name": "TUE",
+      "is_teaching_day": true,
+      "id": 2,
+      "version": 1,
+      "created_at": "2026-11-06T18:42:40.340Z",
+      "updated_at": "2026-11-06T18:42:40.340Z"
+    },
+    "3": {
+      "term_id": 1,
+      "day_name": "WED",
+      "is_teaching_day": true,
+      "id": 3,
+      "version": 1,
+      "created_at": "2026-11-06T18:42:40.340Z",
+      "updated_at": "2026-11-06T18:42:40.340Z"
+    },
+    "4": {
+      "term_id": 1,
+      "day_name": "THU",
+      "is_teaching_day": true,
+      "id": 4,
+      "version": 1,
+      "created_at": "2026-11-06T18:42:40.340Z",
+      "updated_at": "2026-11-06T18:42:40.340Z"
+    },
+    "5": {
+      "term_id": 1,
+      "day_name": "FRI",
+      "is_teaching_day": true,
+      "id": 5,
+      "version": 1,
+      "created_at": "2026-11-06T18:42:40.340Z",
+      "updated_at": "2026-11-06T18:42:40.340Z"
+    },
+    "6": {
+      "term_id": 1,
+      "day_name": "SAT",
+      "is_teaching_day": true,
+      "id": 6,
+      "version": 1,
+      "created_at": "2026-11-06T18:42:40.340Z",
+      "updated_at": "2026-11-06T18:42:40.340Z"
+    },
+    "7": {
+      "term_id": 1,
+      "day_name": "SUN",
+      "is_teaching_day": false,
+      "id": 7,
+      "version": 1,
+      "created_at": "2026-11-06T18:42:40.340Z",
+      "updated_at": "2026-11-06T18:42:40.340Z"
+    }
+  }
+}

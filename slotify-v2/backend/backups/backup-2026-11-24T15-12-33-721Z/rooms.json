@@ -1,0 +1,225 @@
+{
+  "format": 1,
+  "table": "rooms",
+  "seq": 11,
+  "rows": {
+    "1": {
+      "room_code": "MB104",
+      "room_name": "Classroom MB104",
+      "room_type_id": 1,
+      "capacity": 70,
+      "batch_capacity": null,
+      "location": "Block MB",
+      "owner_dept_id": 2,
+      "equipment": [
+        "Projector",
+        "Smart board"
+      ],
+      "practical_approved": false,
+      "is_active": true,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-24T07:29:04.696Z",
+      "updated_at": "2026-11-24T07:29:04.696Z"
+    },
+    "2": {
+      "room_code": "MB105",
+      "room_name": "Classroom MB105",
+      "room_type_id": 1,
+      "capacity": 70,
+      "batch_capacity": null,
+      "location": "Block MB",
+      "owner_dept_id": 2,
+      "equipment": [
+        "Projector",
+        "Smart board"
+      ],
+      "practical_approved": false,
+      "is_active": true,
+      "id": 2,
+      "version": 1,
+      "created_at": "2026-11-24T07:29:04.696Z",
+      "updated_at": "2026-11-24T07:29:04.696Z"
+    },
+    "3": {
+      "room_code": "MB106",
+      "room_name": "Classroom MB106",
+      "room_type_id": 1,
+      "capacity": 70,
+      "batch_capacity": null,
+      "location": "Block MB",
+      "owner_dept_id": 2,
+      "equipment": [
+        "Projector",
+        "Smart board"
+      ],
+      "practical_approved": false,
+      "is_active": true,
+      "id": 3,
+      "version": 1,
+      "created_at": "2026-11-24T07:29:04.696Z",
+      "updated_at": "2026-11-24T07:29:04.696Z"
+    },
+    "4": {
+      "room_code": "MB107",
+      "room_name": "Classroom MB107",
+      "room_type_id": 1,
+      "capacity": 70,
+      "batch_capacity": null,
+      "location": "Block MB",
+      "owner_dept_id": 2,
+      "equipment": [
+        "Projector",
+        "Smart board"
+      ],
+      "practical_approved": false,
+      "is_active": true,
+      "id": 4,
+      "version": 1,
+      "created_at": "2026-11-24T07:29:04.696Z",
+      "updated_at": "2026-11-24T07:29:04.696Z"
+    },
+    "5": {
+      "room_code": "MB204",
+      "room_name": "Classroom MB204",
+      "room_type_id": 1,
+      "capacity": 70,
+      "batch_capacity": null,
+      "location": "Block MB",
+      "owner_dept_id": 2,
+      "equipment": [
+        "Projector",
+        "Smart board"
+      ],
+      "practical_approved": false,
+      "is_active": true,
+      "id": 5,
+      "version": 1,
+      "created_at": "2026-11-24T07:29:04.696Z",
+      "updated_at": "2026-11-24T07:29:04.696Z"
+    },
+    "6": {
+      "room_code": "MB205",
+      "room_name": "Classroom MB205",
+      "room_type_id": 1,
+      "capacity": 70,
+      "batch_capacity": null,
+      "location": "Block MB",
+      "owner_dept_id": 2,
+      "equipment": [
+        "Projector",
+        "Smart board"
+      ],
+      "practical_approved": false,
+      "is_active": true,
+      "id": 6,
+      "version": 1,
+      "created_at": "2026-11-24T07:29:04.696Z",
+      "updated_at": "2026-11-24T07:29:04.696Z"
+    },
+    "7": {
+      "room_code": "MB206",
+      "room_name": "Classroom MB206",
+      "room_type_id": 1,
+      "capacity": 70,
+      "batch_capacity": null,
+      "location": "Block MB",
+      "owner_dept_id": 2,
+      "equipment": [
+        "Projector",
+        "Smart board"
+      ],
+      "practical_approved": false,
+      "is_active": true,
+      "id": 7,
+      "version": 1,
+      "created_at": "2026-11-24T07:29:04.696Z",
+      "updated_at": "2026-11-24T07:29:04.696Z"
+    },
+    "8": {
+      "room_code": "MB207",
+      "room_name": "Classroom MB207",
+      "room_type_id": 1,
+      "capacity": 70,
+      "batch_capacity": null,
+      "location": "Block MB",
+      "owner_dept_id": 2,
+      "equipment": [
+        "Projector",
+        "Smart board"
+      ],
+      "practical_approved": false,
+      "is_active": true,
+      "id": 8,
+      "version": 1,
+      "created_at": "2026-11-24T07:29:04.696Z",
+      "updated_at": "2026-11-24T07:29:04.696Z"
+    },
+    "9": {
+      "room_code": "LAB 1",
+      "room_name": "Computing Lab 1",
+      "room_type_id": 3,
+      "capacity": 60,
+      "batch_capacity": 20,
+      "location": "Block MB, 2nd floor",
+      "owner_dept_id": 2,
+      "equipment": [
+        "Desktop PCs",
+        "Ubuntu",
+        "GCC",
+        "Python",
+        "MySQL"
+      ],
+      "practical_approved": true,
+      "is_active": true,
+      "id": 9,
+      "version": 1,
+      "created_at": "2026-11-24T07:29:04.696Z",
+      "updated_at": "2026-11-24T07:29:04.696Z"
+    },
+    "10": {
+      "room_code": "LAB 2",
+      "room_name": "Computing Lab 2",
+      "room_type_id": 3,
+      "capacity": 60,
+      "batch_capacity": 20,
+      "location": "Block MB, 2nd floor",
+      "owner_dept_id": 2,
+      "equipment": [
+        "Desktop PCs",
+        "Node.js",
+        "React",
+        "MySQL",
+        "PostgreSQL"
+      ],
+      "practical_approved": true,
+      "is_active": true,
+      "id": 10,
+      "version": 1,
+      "created_at": "2026-11-24T07:29:04.696Z",
+      "updated_at": "2026-11-24T07:29:04.696Z"
+    },
+    "11": {
+      "room_code": "LAB 3",
+      "room_name": "AI and Embedded Systems Lab",
+      "room_type_id": 3,
+      "capacity": 60,
+      "batch_capacity": 20,
+      "location": "Block MB, 2nd floor",
+      "owner_dept_id": 2,
+      "equipment": [
+        "GPU workstations",
+        "TensorFlow",
+        "PyTorch",
+        "ARM kits",
+        "Arduino"
+      ],
+      "practical_approved": true,
+      "is_active": true,
+      "id": 11,
+      "version": 1,
+      "created_at": "2026-11-24T07:29:04.696Z",
+      "updated_at": "2026-11-24T07:29:04.696Z"
+    }
+  }
+}

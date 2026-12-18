@@ -1,0 +1,9 @@
+serial,course_code,course_name,category,printed_structure,credits,contact_hours,isa,esa,total,exam_hours,elective_group,source,status
+1,25ECSC304,Cryptography and Network Security,PC,3-0-1,4,5,50,50,100,3,,Scan p.1 (clear image 2026),CHECKED AGAINST IMAGE - awaiting owner confirmation
+2,25ECSC312,Wireless and Mobile Networks,PC,3-0-1,4,5,50,50,100,3,,Scan p.1 (clear image 2026),CHECKED AGAINST IMAGE - awaiting owner confirmation
+3,26ECSC313,Microcontroller & Embedded Systems,PC,3-0-1,4,5,50,50,100,2,,Scan p.1 (clear image 2026),CHECKED AGAINST IMAGE - awaiting owner confirmation
+4,26ECSC309,Deep Learning,PC,4-0-0,4,4,50,50,100,3,,Scan p.1 (clear image 2026),CHECKED AGAINST IMAGE - awaiting owner confirmation
+5,25ECSW301,Mini Project,PW,0-0-3,3,3,50,50,100,3,,Scan p.1 (clear image 2026),CHECKED AGAINST IMAGE - awaiting owner confirmation
+6,26ECP309,Deep Learning Lab,PC,0-0-1.5,1.5,3,50,50,100,3,,Scan p.1 (clear image 2026),CHECKED AGAINST IMAGE - awaiting owner confirmation
+7,XXECSE3XX,Professional Elective-1,PE,3-0-0,3,3,50,50,100,3,PE1,Scan p.1 (clear image 2026),PLACEHOLDER CODE AS PRINTED - awaiting owner confirmation
+8,23EHSA303,Arithmetical Thinking & Analytical Reasoning,HSS,0-0-0,0,1,100,0,100,,,Scan p.1 (clear image 2026),CHECKED AGAINST IMAGE - awaiting owner confirmation

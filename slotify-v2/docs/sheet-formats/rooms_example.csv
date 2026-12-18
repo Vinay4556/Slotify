@@ -1,0 +1,10 @@
+room_code,room_name,room_type,capacity,batch_capacity,location,owner_dept,equipment,practical_approved
+MB104,Classroom MB104,Classroom,,,Block MB,CS,,
+MB105,Classroom MB105,Classroom,,,Block MB,CS,,
+MB106,Classroom MB106,Classroom,,,Block MB,CS,,
+MB107,Classroom MB107,Classroom,,,Block MB,CS,,
+MB204,Classroom MB204,Classroom,,,Block MB,CS,,
+LAB 1,Lab 1,Laboratory,,,,CS,,
+LAB 2,Lab 2,Laboratory,,,,CS,,
+LAB 3,Lab 3,Laboratory,,,,CS,,
+PROJECT LAB,Project Lab,Laboratory,,,,CS,,

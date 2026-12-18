@@ -1,0 +1,1667 @@
+{
+  "format": 1,
+  "table": "import_batches",
+  "seq": 5,
+  "rows": {
+    "1": {
+      "kind": "ROOMS",
+      "dept_id": 1,
+      "filename": "1_rooms_CSE.xlsx",
+      "uploaded_by": 1,
+      "content_sha256": "dac82a82ad7e624c97856d89d100d891a5ac5e540470b23f8ffc483b11896426",
+      "status": "PREVIEW",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "room_code",
+        "room_name",
+        "room_type",
+        "capacity",
+        "batch_capacity",
+        "location",
+        "owner_dept",
+        "equipment",
+        "practical_approved"
+      ],
+      "rows": [
+        [
+          "room_code",
+          "room_name",
+          "room_type",
+          "capacity",
+          "batch_capacity",
+          "location",
+          "owner_dept",
+          "equipment",
+          "practical_approved"
+        ],
+        [
+          "MB104",
+          "Classroom MB104",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB105",
+          "Classroom MB105",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB106",
+          "Classroom MB106",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB107",
+          "Classroom MB107",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB204",
+          "Classroom MB204",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB205",
+          "Classroom MB205",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB206",
+          "Classroom MB206",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB207",
+          "Classroom MB207",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "LAB 1",
+          "Computing Lab 1",
+          "Laboratory",
+          "60",
+          "20",
+          "Block MB, 2nd floor",
+          "CS",
+          "Desktop PCs;Ubuntu;GCC;Python;MySQL",
+          "yes"
+        ],
+        [
+          "LAB 2",
+          "Computing Lab 2",
+          "Laboratory",
+          "60",
+          "20",
+          "Block MB, 2nd floor",
+          "CS",
+          "Desktop PCs;Node.js;React;MySQL;PostgreSQL",
+          "yes"
+        ],
+        [
+          "LAB 3",
+          "AI and Embedded Systems Lab",
+          "Laboratory",
+          "60",
+          "20",
+          "Block MB, 2nd floor",
+          "CS",
+          "GPU workstations;TensorFlow;PyTorch;ARM kits;Arduino",
+          "yes"
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "room_code",
+          "1": "room_name",
+          "2": "room_type",
+          "3": "capacity",
+          "4": "batch_capacity",
+          "5": "location",
+          "6": "owner_dept",
+          "7": "equipment",
+          "8": "practical_approved"
+        }
+      },
+      "preview": {
+        "new": [],
+        "changed": [],
+        "unchanged": [],
+        "problems": [
+          {
+            "row": 2,
+            "code": "MB104",
+            "message": "Department \"CS\" is not set up or is inactive"
+          },
+          {
+            "row": 3,
+            "code": "MB105",
+            "message": "Department \"CS\" is not set up or is inactive"
+          },
+          {
+            "row": 4,
+            "code": "MB106",
+            "message": "Department \"CS\" is not set up or is inactive"
+          },
+          {
+            "row": 5,
+            "code": "MB107",
+            "message": "Department \"CS\" is not set up or is inactive"
+          },
+          {
+            "row": 6,
+            "code": "MB204",
+            "message": "Department \"CS\" is not set up or is inactive"
+          },
+          {
+            "row": 7,
+            "code": "MB205",
+            "message": "Department \"CS\" is not set up or is inactive"
+          },
+          {
+            "row": 8,
+            "code": "MB206",
+            "message": "Department \"CS\" is not set up or is inactive"
+          },
+          {
+            "row": 9,
+            "code": "MB207",
+            "message": "Department \"CS\" is not set up or is inactive"
+          },
+          {
+            "row": 10,
+            "code": "LAB 1",
+            "message": "Department \"CS\" is not set up or is inactive"
+          },
+          {
+            "row": 11,
+            "code": "LAB 2",
+            "message": "Department \"CS\" is not set up or is inactive"
+          },
+          {
+            "row": 12,
+            "code": "LAB 3",
+            "message": "Department \"CS\" is not set up or is inactive"
+          }
+        ],
+        "not_in_file": [],
+        "counts": {
+          "new": 0,
+          "changed": 0,
+          "unchanged": 0,
+          "problems": 11
+        }
+      },
+      "applied_at": null,
+      "term_id": null,
+      "semester_id": null,
+      "printed_notation": null,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-24T07:21:03.102Z",
+      "updated_at": "2026-11-24T07:21:03.102Z"
+    },
+    "2": {
+      "kind": "ROOMS",
+      "dept_id": 2,
+      "filename": "1_rooms_CSE.xlsx",
+      "uploaded_by": 1,
+      "content_sha256": "dac82a82ad7e624c97856d89d100d891a5ac5e540470b23f8ffc483b11896426",
+      "status": "PREVIEW",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "room_code",
+        "room_name",
+        "room_type",
+        "capacity",
+        "batch_capacity",
+        "location",
+        "owner_dept",
+        "equipment",
+        "practical_approved"
+      ],
+      "rows": [
+        [
+          "room_code",
+          "room_name",
+          "room_type",
+          "capacity",
+          "batch_capacity",
+          "location",
+          "owner_dept",
+          "equipment",
+          "practical_approved"
+        ],
+        [
+          "MB104",
+          "Classroom MB104",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB105",
+          "Classroom MB105",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB106",
+          "Classroom MB106",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB107",
+          "Classroom MB107",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB204",
+          "Classroom MB204",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB205",
+          "Classroom MB205",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB206",
+          "Classroom MB206",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB207",
+          "Classroom MB207",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "LAB 1",
+          "Computing Lab 1",
+          "Laboratory",
+          "60",
+          "20",
+          "Block MB, 2nd floor",
+          "CS",
+          "Desktop PCs;Ubuntu;GCC;Python;MySQL",
+          "yes"
+        ],
+        [
+          "LAB 2",
+          "Computing Lab 2",
+          "Laboratory",
+          "60",
+          "20",
+          "Block MB, 2nd floor",
+          "CS",
+          "Desktop PCs;Node.js;React;MySQL;PostgreSQL",
+          "yes"
+        ],
+        [
+          "LAB 3",
+          "AI and Embedded Systems Lab",
+          "Laboratory",
+          "60",
+          "20",
+          "Block MB, 2nd floor",
+          "CS",
+          "GPU workstations;TensorFlow;PyTorch;ARM kits;Arduino",
+          "yes"
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "room_code",
+          "1": "room_name",
+          "2": "room_type",
+          "3": "capacity",
+          "4": "batch_capacity",
+          "5": "location",
+          "6": "owner_dept",
+          "7": "equipment",
+          "8": "practical_approved"
+        }
+      },
+      "preview": {
+        "new": [
+          {
+            "row": 2,
+            "code": "MB104",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB104",
+              "room_name": "Classroom MB104",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 3,
+            "code": "MB105",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB105",
+              "room_name": "Classroom MB105",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 4,
+            "code": "MB106",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB106",
+              "room_name": "Classroom MB106",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 5,
+            "code": "MB107",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB107",
+              "room_name": "Classroom MB107",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 6,
+            "code": "MB204",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB204",
+              "room_name": "Classroom MB204",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 7,
+            "code": "MB205",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB205",
+              "room_name": "Classroom MB205",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 8,
+            "code": "MB206",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB206",
+              "room_name": "Classroom MB206",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 9,
+            "code": "MB207",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB207",
+              "room_name": "Classroom MB207",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          }
+        ],
+        "changed": [],
+        "unchanged": [],
+        "problems": [
+          {
+            "row": 10,
+            "code": "LAB 1",
+            "message": "Room type LAB cannot be approved for practicals"
+          },
+          {
+            "row": 11,
+            "code": "LAB 2",
+            "message": "Room type LAB cannot be approved for practicals"
+          },
+          {
+            "row": 12,
+            "code": "LAB 3",
+            "message": "Room type LAB cannot be approved for practicals"
+          }
+        ],
+        "not_in_file": [],
+        "counts": {
+          "new": 8,
+          "changed": 0,
+          "unchanged": 0,
+          "problems": 3
+        }
+      },
+      "applied_at": null,
+      "term_id": null,
+      "semester_id": null,
+      "printed_notation": null,
+      "id": 2,
+      "version": 1,
+      "created_at": "2026-11-24T07:24:17.241Z",
+      "updated_at": "2026-11-24T07:24:17.241Z"
+    },
+    "3": {
+      "kind": "ROOMS",
+      "dept_id": 2,
+      "filename": "1_rooms_CSE_PLAB.xlsx",
+      "uploaded_by": 1,
+      "content_sha256": "9ed9c82f98708c7d0e498bdea668fdefc11b4bbc823e6d0d869790b386cf130a",
+      "status": "APPLIED",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "room_code",
+        "room_name",
+        "room_type",
+        "capacity",
+        "batch_capacity",
+        "location",
+        "owner_dept",
+        "equipment",
+        "practical_approved"
+      ],
+      "rows": [
+        [
+          "room_code",
+          "room_name",
+          "room_type",
+          "capacity",
+          "batch_capacity",
+          "location",
+          "owner_dept",
+          "equipment",
+          "practical_approved"
+        ],
+        [
+          "MB104",
+          "Classroom MB104",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB105",
+          "Classroom MB105",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB106",
+          "Classroom MB106",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB107",
+          "Classroom MB107",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB204",
+          "Classroom MB204",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB205",
+          "Classroom MB205",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB206",
+          "Classroom MB206",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "MB207",
+          "Classroom MB207",
+          "Classroom",
+          "70",
+          "",
+          "Block MB",
+          "CS",
+          "Projector;Smart board",
+          ""
+        ],
+        [
+          "LAB 1",
+          "Computing Lab 1",
+          "PLAB",
+          "60",
+          "20",
+          "Block MB, 2nd floor",
+          "CS",
+          "Desktop PCs;Ubuntu;GCC;Python;MySQL",
+          "yes"
+        ],
+        [
+          "LAB 2",
+          "Computing Lab 2",
+          "PLAB",
+          "60",
+          "20",
+          "Block MB, 2nd floor",
+          "CS",
+          "Desktop PCs;Node.js;React;MySQL;PostgreSQL",
+          "yes"
+        ],
+        [
+          "LAB 3",
+          "AI and Embedded Systems Lab",
+          "PLAB",
+          "60",
+          "20",
+          "Block MB, 2nd floor",
+          "CS",
+          "GPU workstations;TensorFlow;PyTorch;ARM kits;Arduino",
+          "yes"
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "room_code",
+          "1": "room_name",
+          "2": "room_type",
+          "3": "capacity",
+          "4": "batch_capacity",
+          "5": "location",
+          "6": "owner_dept",
+          "7": "equipment",
+          "8": "practical_approved"
+        }
+      },
+      "preview": {
+        "new": [
+          {
+            "row": 2,
+            "code": "MB104",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB104",
+              "room_name": "Classroom MB104",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 3,
+            "code": "MB105",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB105",
+              "room_name": "Classroom MB105",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 4,
+            "code": "MB106",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB106",
+              "room_name": "Classroom MB106",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 5,
+            "code": "MB107",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB107",
+              "room_name": "Classroom MB107",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 6,
+            "code": "MB204",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB204",
+              "room_name": "Classroom MB204",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 7,
+            "code": "MB205",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB205",
+              "room_name": "Classroom MB205",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 8,
+            "code": "MB206",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB206",
+              "room_name": "Classroom MB206",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 9,
+            "code": "MB207",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB207",
+              "room_name": "Classroom MB207",
+              "room_type_id": 1,
+              "capacity": 70,
+              "batch_capacity": null,
+              "location": "Block MB",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Projector",
+                "Smart board"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 10,
+            "code": "LAB 1",
+            "action": "NEW",
+            "values": {
+              "room_code": "LAB 1",
+              "room_name": "Computing Lab 1",
+              "room_type_id": 3,
+              "capacity": 60,
+              "batch_capacity": 20,
+              "location": "Block MB, 2nd floor",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Desktop PCs",
+                "Ubuntu",
+                "GCC",
+                "Python",
+                "MySQL"
+              ],
+              "practical_approved": true
+            }
+          },
+          {
+            "row": 11,
+            "code": "LAB 2",
+            "action": "NEW",
+            "values": {
+              "room_code": "LAB 2",
+              "room_name": "Computing Lab 2",
+              "room_type_id": 3,
+              "capacity": 60,
+              "batch_capacity": 20,
+              "location": "Block MB, 2nd floor",
+              "owner_dept_id": 2,
+              "equipment": [
+                "Desktop PCs",
+                "Node.js",
+                "React",
+                "MySQL",
+                "PostgreSQL"
+              ],
+              "practical_approved": true
+            }
+          },
+          {
+            "row": 12,
+            "code": "LAB 3",
+            "action": "NEW",
+            "values": {
+              "room_code": "LAB 3",
+              "room_name": "AI and Embedded Systems Lab",
+              "room_type_id": 3,
+              "capacity": 60,
+              "batch_capacity": 20,
+              "location": "Block MB, 2nd floor",
+              "owner_dept_id": 2,
+              "equipment": [
+                "GPU workstations",
+                "TensorFlow",
+                "PyTorch",
+                "ARM kits",
+                "Arduino"
+              ],
+              "practical_approved": true
+            }
+          }
+        ],
+        "changed": [],
+        "unchanged": [],
+        "problems": [],
+        "not_in_file": [],
+        "counts": {
+          "new": 11,
+          "changed": 0,
+          "unchanged": 0,
+          "problems": 0
+        }
+      },
+      "applied_at": "2026-11-24T07:29:04.696Z",
+      "term_id": null,
+      "semester_id": null,
+      "printed_notation": null,
+      "id": 3,
+      "version": 2,
+      "created_at": "2026-11-24T07:29:01.978Z",
+      "updated_at": "2026-11-24T07:29:04.697Z"
+    },
+    "4": {
+      "kind": "FACULTY",
+      "dept_id": 2,
+      "filename": "3_faculty_CSE.xlsx",
+      "uploaded_by": 1,
+      "content_sha256": "0b3e486d8eb9b81ca78ffc7493fbd886cc898583fb2bd34189ba063e18fb704d",
+      "status": "PREVIEW",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "name",
+        "short_name",
+        "staff_code",
+        "designation_code",
+        "email"
+      ],
+      "rows": [
+        [
+          "name",
+          "short_name",
+          "staff_code",
+          "designation_code",
+          "email"
+        ],
+        [
+          "Dr. Suresh Hegde",
+          "Suresh H.",
+          "CS-101",
+          "Professor",
+          "suresh.hegde@kletech.ac.in"
+        ],
+        [
+          "Dr. Anitha Kulkarni",
+          "Anitha K.",
+          "CS-102",
+          "Professor",
+          "anitha.kulkarni@kletech.ac.in"
+        ],
+        [
+          "Dr. Ramesh Patil",
+          "Ramesh P.",
+          "CS-103",
+          "Professor",
+          "ramesh.patil@kletech.ac.in"
+        ],
+        [
+          "Dr. Meena Joshi",
+          "Meena J.",
+          "CS-104",
+          "Associate Professor",
+          "meena.joshi@kletech.ac.in"
+        ],
+        [
+          "Dr. Prakash Naik",
+          "Prakash N.",
+          "CS-105",
+          "Associate Professor",
+          "prakash.naik@kletech.ac.in"
+        ],
+        [
+          "Dr. Savita Desai",
+          "Savita D.",
+          "CS-106",
+          "Associate Professor",
+          "savita.desai@kletech.ac.in"
+        ],
+        [
+          "Dr. Vinayak Bhat",
+          "Vinayak B.",
+          "CS-107",
+          "Associate Professor",
+          "vinayak.bhat@kletech.ac.in"
+        ],
+        [
+          "Dr. Kavita Shetty",
+          "Kavita S.",
+          "CS-108",
+          "Associate Professor",
+          "kavita.shetty@kletech.ac.in"
+        ],
+        [
+          "Dr. Manjunath Gowda",
+          "Manjunath G.",
+          "CS-109",
+          "Associate Professor",
+          "manjunath.gowda@kletech.ac.in"
+        ],
+        [
+          "Prof. Rashmi Hiremath",
+          "Rashmi H.",
+          "CS-110",
+          "Assistant Professor",
+          "rashmi.hiremath@kletech.ac.in"
+        ],
+        [
+          "Prof. Santosh Angadi",
+          "Santosh A.",
+          "CS-111",
+          "Assistant Professor",
+          "santosh.angadi@kletech.ac.in"
+        ],
+        [
+          "Prof. Deepa Kamat",
+          "Deepa K.",
+          "CS-112",
+          "Assistant Professor",
+          "deepa.kamat@kletech.ac.in"
+        ],
+        [
+          "Prof. Girish Pai",
+          "Girish P.",
+          "CS-113",
+          "Assistant Professor",
+          "girish.pai@kletech.ac.in"
+        ],
+        [
+          "Prof. Pooja Rao",
+          "Pooja R.",
+          "CS-114",
+          "Assistant Professor",
+          "pooja.rao@kletech.ac.in"
+        ],
+        [
+          "Prof. Nikhil Menon",
+          "Nikhil M.",
+          "CS-115",
+          "Assistant Professor",
+          "nikhil.menon@kletech.ac.in"
+        ],
+        [
+          "Prof. Swati Kulkarni",
+          "Swati K.",
+          "CS-116",
+          "Assistant Professor",
+          "swati.kulkarni@kletech.ac.in"
+        ],
+        [
+          "Prof. Arjun Deshpande",
+          "Arjun D.",
+          "CS-117",
+          "Assistant Professor",
+          "arjun.deshpande@kletech.ac.in"
+        ],
+        [
+          "Prof. Lakshmi Naik",
+          "Lakshmi N.",
+          "CS-118",
+          "Assistant Professor",
+          "lakshmi.naik@kletech.ac.in"
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "name",
+          "1": "short_name",
+          "2": "staff_code",
+          "3": "designation_code",
+          "4": "email"
+        }
+      },
+      "preview": {
+        "new": [],
+        "changed": [],
+        "same": [],
+        "problems": [
+          {
+            "row": 2,
+            "name": "Dr. Suresh Hegde",
+            "message": "Designation \"Professor\" is not set up; add it first"
+          },
+          {
+            "row": 3,
+            "name": "Dr. Anitha Kulkarni",
+            "message": "Designation \"Professor\" is not set up; add it first"
+          },
+          {
+            "row": 4,
+            "name": "Dr. Ramesh Patil",
+            "message": "Designation \"Professor\" is not set up; add it first"
+          },
+          {
+            "row": 5,
+            "name": "Dr. Meena Joshi",
+            "message": "Designation \"Associate Professor\" is not set up; add it first"
+          },
+          {
+            "row": 6,
+            "name": "Dr. Prakash Naik",
+            "message": "Designation \"Associate Professor\" is not set up; add it first"
+          },
+          {
+            "row": 7,
+            "name": "Dr. Savita Desai",
+            "message": "Designation \"Associate Professor\" is not set up; add it first"
+          },
+          {
+            "row": 8,
+            "name": "Dr. Vinayak Bhat",
+            "message": "Designation \"Associate Professor\" is not set up; add it first"
+          },
+          {
+            "row": 9,
+            "name": "Dr. Kavita Shetty",
+            "message": "Designation \"Associate Professor\" is not set up; add it first"
+          },
+          {
+            "row": 10,
+            "name": "Dr. Manjunath Gowda",
+            "message": "Designation \"Associate Professor\" is not set up; add it first"
+          },
+          {
+            "row": 11,
+            "name": "Prof. Rashmi Hiremath",
+            "message": "Designation \"Assistant Professor\" is not set up; add it first"
+          },
+          {
+            "row": 12,
+            "name": "Prof. Santosh Angadi",
+            "message": "Designation \"Assistant Professor\" is not set up; add it first"
+          },
+          {
+            "row": 13,
+            "name": "Prof. Deepa Kamat",
+            "message": "Designation \"Assistant Professor\" is not set up; add it first"
+          },
+          {
+            "row": 14,
+            "name": "Prof. Girish Pai",
+            "message": "Designation \"Assistant Professor\" is not set up; add it first"
+          },
+          {
+            "row": 15,
+            "name": "Prof. Pooja Rao",
+            "message": "Designation \"Assistant Professor\" is not set up; add it first"
+          },
+          {
+            "row": 16,
+            "name": "Prof. Nikhil Menon",
+            "message": "Designation \"Assistant Professor\" is not set up; add it first"
+          },
+          {
+            "row": 17,
+            "name": "Prof. Swati Kulkarni",
+            "message": "Designation \"Assistant Professor\" is not set up; add it first"
+          },
+          {
+            "row": 18,
+            "name": "Prof. Arjun Deshpande",
+            "message": "Designation \"Assistant Professor\" is not set up; add it first"
+          },
+          {
+            "row": 19,
+            "name": "Prof. Lakshmi Naik",
+            "message": "Designation \"Assistant Professor\" is not set up; add it first"
+          }
+        ],
+        "not_in_file": [],
+        "counts": {
+          "new": 0,
+          "changed": 0,
+          "same": 0,
+          "problems": 18
+        }
+      },
+      "applied_at": null,
+      "term_id": null,
+      "semester_id": null,
+      "printed_notation": null,
+      "id": 4,
+      "version": 1,
+      "created_at": "2026-11-24T07:30:25.512Z",
+      "updated_at": "2026-11-24T07:30:25.512Z"
+    },
+    "5": {
+      "kind": "FACULTY",
+      "dept_id": 2,
+      "filename": "3_faculty_CSE.xlsx",
+      "uploaded_by": 1,
+      "content_sha256": "0b3e486d8eb9b81ca78ffc7493fbd886cc898583fb2bd34189ba063e18fb704d",
+      "status": "APPLIED",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "name",
+        "short_name",
+        "staff_code",
+        "designation_code",
+        "email"
+      ],
+      "rows": [
+        [
+          "name",
+          "short_name",
+          "staff_code",
+          "designation_code",
+          "email"
+        ],
+        [
+          "Dr. Suresh Hegde",
+          "Suresh H.",
+          "CS-101",
+          "Professor",
+          "suresh.hegde@kletech.ac.in"
+        ],
+        [
+          "Dr. Anitha Kulkarni",
+          "Anitha K.",
+          "CS-102",
+          "Professor",
+          "anitha.kulkarni@kletech.ac.in"
+        ],
+        [
+          "Dr. Ramesh Patil",
+          "Ramesh P.",
+          "CS-103",
+          "Professor",
+          "ramesh.patil@kletech.ac.in"
+        ],
+        [
+          "Dr. Meena Joshi",
+          "Meena J.",
+          "CS-104",
+          "Associate Professor",
+          "meena.joshi@kletech.ac.in"
+        ],
+        [
+          "Dr. Prakash Naik",
+          "Prakash N.",
+          "CS-105",
+          "Associate Professor",
+          "prakash.naik@kletech.ac.in"
+        ],
+        [
+          "Dr. Savita Desai",
+          "Savita D.",
+          "CS-106",
+          "Associate Professor",
+          "savita.desai@kletech.ac.in"
+        ],
+        [
+          "Dr. Vinayak Bhat",
+          "Vinayak B.",
+          "CS-107",
+          "Associate Professor",
+          "vinayak.bhat@kletech.ac.in"
+        ],
+        [
+          "Dr. Kavita Shetty",
+          "Kavita S.",
+          "CS-108",
+          "Associate Professor",
+          "kavita.shetty@kletech.ac.in"
+        ],
+        [
+          "Dr. Manjunath Gowda",
+          "Manjunath G.",
+          "CS-109",
+          "Associate Professor",
+          "manjunath.gowda@kletech.ac.in"
+        ],
+        [
+          "Prof. Rashmi Hiremath",
+          "Rashmi H.",
+          "CS-110",
+          "Assistant Professor",
+          "rashmi.hiremath@kletech.ac.in"
+        ],
+        [
+          "Prof. Santosh Angadi",
+          "Santosh A.",
+          "CS-111",
+          "Assistant Professor",
+          "santosh.angadi@kletech.ac.in"
+        ],
+        [
+          "Prof. Deepa Kamat",
+          "Deepa K.",
+          "CS-112",
+          "Assistant Professor",
+          "deepa.kamat@kletech.ac.in"
+        ],
+        [
+          "Prof. Girish Pai",
+          "Girish P.",
+          "CS-113",
+          "Assistant Professor",
+          "girish.pai@kletech.ac.in"
+        ],
+        [
+          "Prof. Pooja Rao",
+          "Pooja R.",
+          "CS-114",
+          "Assistant Professor",
+          "pooja.rao@kletech.ac.in"
+        ],
+        [
+          "Prof. Nikhil Menon",
+          "Nikhil M.",
+          "CS-115",
+          "Assistant Professor",
+          "nikhil.menon@kletech.ac.in"
+        ],
+        [
+          "Prof. Swati Kulkarni",
+          "Swati K.",
+          "CS-116",
+          "Assistant Professor",
+          "swati.kulkarni@kletech.ac.in"
+        ],
+        [
+          "Prof. Arjun Deshpande",
+          "Arjun D.",
+          "CS-117",
+          "Assistant Professor",
+          "arjun.deshpande@kletech.ac.in"
+        ],
+        [
+          "Prof. Lakshmi Naik",
+          "Lakshmi N.",
+          "CS-118",
+          "Assistant Professor",
+          "lakshmi.naik@kletech.ac.in"
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "name",
+          "1": "short_name",
+          "2": "staff_code",
+          "3": "designation_code",
+          "4": "email"
+        }
+      },
+      "preview": {
+        "new": [
+          {
+            "row": 2,
+            "name": "Dr. Suresh Hegde",
+            "values": {
+              "name": "Dr. Suresh Hegde",
+              "short_name": "Suresh H.",
+              "staff_code": "CS-101",
+              "designation_id": 2,
+              "email": "suresh.hegde@kletech.ac.in"
+            }
+          },
+          {
+            "row": 3,
+            "name": "Dr. Anitha Kulkarni",
+            "values": {
+              "name": "Dr. Anitha Kulkarni",
+              "short_name": "Anitha K.",
+              "staff_code": "CS-102",
+              "designation_id": 2,
+              "email": "anitha.kulkarni@kletech.ac.in"
+            }
+          },
+          {
+            "row": 4,
+            "name": "Dr. Ramesh Patil",
+            "values": {
+              "name": "Dr. Ramesh Patil",
+              "short_name": "Ramesh P.",
+              "staff_code": "CS-103",
+              "designation_id": 2,
+              "email": "ramesh.patil@kletech.ac.in"
+            }
+          },
+          {
+            "row": 5,
+            "name": "Dr. Meena Joshi",
+            "values": {
+              "name": "Dr. Meena Joshi",
+              "short_name": "Meena J.",
+              "staff_code": "CS-104",
+              "designation_id": 3,
+              "email": "meena.joshi@kletech.ac.in"
+            }
+          },
+          {
+            "row": 6,
+            "name": "Dr. Prakash Naik",
+            "values": {
+              "name": "Dr. Prakash Naik",
+              "short_name": "Prakash N.",
+              "staff_code": "CS-105",
+              "designation_id": 3,
+              "email": "prakash.naik@kletech.ac.in"
+            }
+          },
+          {
+            "row": 7,
+            "name": "Dr. Savita Desai",
+            "values": {
+              "name": "Dr. Savita Desai",
+              "short_name": "Savita D.",
+              "staff_code": "CS-106",
+              "designation_id": 3,
+              "email": "savita.desai@kletech.ac.in"
+            }
+          },
+          {
+            "row": 8,
+            "name": "Dr. Vinayak Bhat",
+            "values": {
+              "name": "Dr. Vinayak Bhat",
+              "short_name": "Vinayak B.",
+              "staff_code": "CS-107",
+              "designation_id": 3,
+              "email": "vinayak.bhat@kletech.ac.in"
+            }
+          },
+          {
+            "row": 9,
+            "name": "Dr. Kavita Shetty",
+            "values": {
+              "name": "Dr. Kavita Shetty",
+              "short_name": "Kavita S.",
+              "staff_code": "CS-108",
+              "designation_id": 3,
+              "email": "kavita.shetty@kletech.ac.in"
+            }
+          },
+          {
+            "row": 10,
+            "name": "Dr. Manjunath Gowda",
+            "values": {
+              "name": "Dr. Manjunath Gowda",
+              "short_name": "Manjunath G.",
+              "staff_code": "CS-109",
+              "designation_id": 3,
+              "email": "manjunath.gowda@kletech.ac.in"
+            }
+          },
+          {
+            "row": 11,
+            "name": "Prof. Rashmi Hiremath",
+            "values": {
+              "name": "Prof. Rashmi Hiremath",
+              "short_name": "Rashmi H.",
+              "staff_code": "CS-110",
+              "designation_id": 1,
+              "email": "rashmi.hiremath@kletech.ac.in"
+            }
+          },
+          {
+            "row": 12,
+            "name": "Prof. Santosh Angadi",
+            "values": {
+              "name": "Prof. Santosh Angadi",
+              "short_name": "Santosh A.",
+              "staff_code": "CS-111",
+              "designation_id": 1,
+              "email": "santosh.angadi@kletech.ac.in"
+            }
+          },
+          {
+            "row": 13,
+            "name": "Prof. Deepa Kamat",
+            "values": {
+              "name": "Prof. Deepa Kamat",
+              "short_name": "Deepa K.",
+              "staff_code": "CS-112",
+              "designation_id": 1,
+              "email": "deepa.kamat@kletech.ac.in"
+            }
+          },
+          {
+            "row": 14,
+            "name": "Prof. Girish Pai",
+            "values": {
+              "name": "Prof. Girish Pai",
+              "short_name": "Girish P.",
+              "staff_code": "CS-113",
+              "designation_id": 1,
+              "email": "girish.pai@kletech.ac.in"
+            }
+          },
+          {
+            "row": 15,
+            "name": "Prof. Pooja Rao",
+            "values": {
+              "name": "Prof. Pooja Rao",
+              "short_name": "Pooja R.",
+              "staff_code": "CS-114",
+              "designation_id": 1,
+              "email": "pooja.rao@kletech.ac.in"
+            }
+          },
+          {
+            "row": 16,
+            "name": "Prof. Nikhil Menon",
+            "values": {
+              "name": "Prof. Nikhil Menon",
+              "short_name": "Nikhil M.",
+              "staff_code": "CS-115",
+              "designation_id": 1,
+              "email": "nikhil.menon@kletech.ac.in"
+            }
+          },
+          {
+            "row": 17,
+            "name": "Prof. Swati Kulkarni",
+            "values": {
+              "name": "Prof. Swati Kulkarni",
+              "short_name": "Swati K.",
+              "staff_code": "CS-116",
+              "designation_id": 1,
+              "email": "swati.kulkarni@kletech.ac.in"
+            }
+          },
+          {
+            "row": 18,
+            "name": "Prof. Arjun Deshpande",
+            "values": {
+              "name": "Prof. Arjun Deshpande",
+              "short_name": "Arjun D.",
+              "staff_code": "CS-117",
+              "designation_id": 1,
+              "email": "arjun.deshpande@kletech.ac.in"
+            }
+          },
+          {
+            "row": 19,
+            "name": "Prof. Lakshmi Naik",
+            "values": {
+              "name": "Prof. Lakshmi Naik",
+              "short_name": "Lakshmi N.",
+              "staff_code": "CS-118",
+              "designation_id": 1,
+              "email": "lakshmi.naik@kletech.ac.in"
+            }
+          }
+        ],
+        "changed": [],
+        "same": [],
+        "problems": [],
+        "not_in_file": [],
+        "counts": {
+          "new": 18,
+          "changed": 0,
+          "same": 0,
+          "problems": 0
+        }
+      },
+      "applied_at": "2026-11-24T07:36:17.158Z",
+      "term_id": null,
+      "semester_id": null,
+      "printed_notation": null,
+      "id": 5,
+      "version": 2,
+      "created_at": "2026-11-24T07:36:13.488Z",
+      "updated_at": "2026-11-24T07:36:17.165Z"
+    }
+  }
+}

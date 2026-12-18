@@ -1,0 +1,151 @@
+{
+  "format": 1,
+  "table": "elective_options",
+  "seq": 12,
+  "rows": {
+    "1": {
+      "term_id": 1,
+      "semester_id": 2,
+      "elective_group": "PE1",
+      "subject_id": 1,
+      "seats": 50,
+      "is_active": true,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-24T10:13:23.879Z",
+      "updated_at": "2026-11-24T10:13:23.879Z"
+    },
+    "2": {
+      "term_id": 1,
+      "semester_id": 2,
+      "elective_group": "PE1",
+      "subject_id": 2,
+      "seats": 50,
+      "is_active": true,
+      "id": 2,
+      "version": 1,
+      "created_at": "2026-11-24T10:13:23.926Z",
+      "updated_at": "2026-11-24T10:13:23.926Z"
+    },
+    "3": {
+      "term_id": 1,
+      "semester_id": 2,
+      "elective_group": "PE1",
+      "subject_id": 3,
+      "seats": 50,
+      "is_active": true,
+      "id": 3,
+      "version": 1,
+      "created_at": "2026-11-24T10:13:23.970Z",
+      "updated_at": "2026-11-24T10:13:23.970Z"
+    },
+    "4": {
+      "term_id": 1,
+      "semester_id": 2,
+      "elective_group": "PE1",
+      "subject_id": 4,
+      "seats": 50,
+      "is_active": true,
+      "id": 4,
+      "version": 1,
+      "created_at": "2026-11-24T10:13:24.017Z",
+      "updated_at": "2026-11-24T10:13:24.017Z"
+    },
+    "5": {
+      "term_id": 1,
+      "semester_id": 3,
+      "elective_group": "PE4",
+      "subject_id": 5,
+      "seats": 50,
+      "is_active": true,
+      "id": 5,
+      "version": 1,
+      "created_at": "2026-11-24T10:13:24.061Z",
+      "updated_at": "2026-11-24T10:13:24.061Z"
+    },
+    "6": {
+      "term_id": 1,
+      "semester_id": 3,
+      "elective_group": "PE4",
+      "subject_id": 6,
+      "seats": 50,
+      "is_active": true,
+      "id": 6,
+      "version": 1,
+      "created_at": "2026-11-24T10:13:24.106Z",
+      "updated_at": "2026-11-24T10:13:24.106Z"
+    },
+    "7": {
+      "term_id": 1,
+      "semester_id": 3,
+      "elective_group": "PE4",
+      "subject_id": 7,
+      "seats": 50,
+      "is_active": true,
+      "id": 7,
+      "version": 1,
+      "created_at": "2026-11-24T10:13:24.146Z",
+      "updated_at": "2026-11-24T10:13:24.146Z"
+    },
+    "8": {
+      "term_id": 1,
+      "semester_id": 3,
+      "elective_group": "PE4",
+      "subject_id": 8,
+      "seats": 50,
+      "is_active": true,
+      "id": 8,
+      "version": 1,
+      "created_at": "2026-11-24T10:13:24.191Z",
+      "updated_at": "2026-11-24T10:13:24.191Z"
+    },
+    "9": {
+      "term_id": 1,
+      "semester_id": 3,
+      "elective_group": "PE5",
+      "subject_id": 9,
+      "seats": 50,
+      "is_active": true,
+      "id": 9,
+      "version": 1,
+      "created_at": "2026-11-24T10:13:24.231Z",
+      "updated_at": "2026-11-24T10:13:24.231Z"
+    },
+    "10": {
+      "term_id": 1,
+      "semester_id": 3,
+      "elective_group": "PE5",
+      "subject_id": 10,
+      "seats": 50,
+      "is_active": true,
+      "id": 10,
+      "version": 1,
+      "created_at": "2026-11-24T10:13:24.272Z",
+      "updated_at": "2026-11-24T10:13:24.272Z"
+    },
+    "11": {
+      "term_id": 1,
+      "semester_id": 3,
+      "elective_group": "PE5",
+      "subject_id": 11,
+      "seats": 50,
+      "is_active": true,
+      "id": 11,
+      "version": 1,
+      "created_at": "2026-11-24T10:13:24.314Z",
+      "updated_at": "2026-11-24T10:13:24.314Z"
+    },
+    "12": {
+      "term_id": 1,
+      "semester_id": 3,
+      "elective_group": "PE5",
+      "subject_id": 12,
+      "seats": 50,
+      "is_active": true,
+      "id": 12,
+      "version": 1,
+      "created_at": "2026-11-24T10:13:24.356Z",
+      "updated_at": "2026-11-24T10:13:24.356Z"
+    }
+  }
+}

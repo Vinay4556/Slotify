@@ -1,0 +1,3305 @@
+{
+  "format": 1,
+  "table": "import_batches",
+  "seq": 10,
+  "rows": {
+    "1": {
+      "kind": "ROOMS",
+      "dept_id": 1,
+      "filename": "01_rooms.csv",
+      "uploaded_by": 1,
+      "content_sha256": "32bb546eb4edeb9355618960a3a0a2579a9ea0fe17b535dcfbbf1de391281dd7",
+      "status": "APPLIED",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "room_code",
+        "room_name",
+        "room_type",
+        "capacity",
+        "batch_capacity",
+        "location",
+        "owner_dept",
+        "equipment",
+        "practical_approved"
+      ],
+      "rows": [
+        [
+          "room_code",
+          "room_name",
+          "room_type",
+          "capacity",
+          "batch_capacity",
+          "location",
+          "owner_dept",
+          "equipment",
+          "practical_approved"
+        ],
+        [
+          "MB104",
+          "Classroom MB104",
+          "Classroom",
+          "65",
+          "",
+          "Main Block",
+          "CS",
+          "Projector; Whiteboard",
+          "no"
+        ],
+        [
+          "MB105",
+          "Classroom MB105",
+          "Classroom",
+          "65",
+          "",
+          "Main Block",
+          "CS",
+          "Projector; Whiteboard",
+          "no"
+        ],
+        [
+          "MB106",
+          "Classroom MB106",
+          "Classroom",
+          "65",
+          "",
+          "Main Block",
+          "CS",
+          "Projector; Whiteboard",
+          "no"
+        ],
+        [
+          "MB107",
+          "Classroom MB107",
+          "Classroom",
+          "65",
+          "",
+          "Main Block",
+          "CS",
+          "Projector; Whiteboard",
+          "no"
+        ],
+        [
+          "MB204",
+          "Classroom MB204",
+          "Classroom",
+          "65",
+          "",
+          "Main Block",
+          "CS",
+          "Projector; Whiteboard",
+          "no"
+        ],
+        [
+          "MB205",
+          "Classroom MB205",
+          "Classroom",
+          "65",
+          "",
+          "Main Block",
+          "CS",
+          "Projector; Whiteboard",
+          "no"
+        ],
+        [
+          "MB206",
+          "Classroom MB206",
+          "Classroom",
+          "65",
+          "",
+          "Main Block",
+          "CS",
+          "Projector; Whiteboard",
+          "no"
+        ],
+        [
+          "MB207",
+          "Classroom MB207",
+          "Classroom",
+          "65",
+          "",
+          "Main Block",
+          "CS",
+          "Projector; Whiteboard",
+          "no"
+        ],
+        [
+          "LAB1",
+          "Computer Laboratory 1",
+          "Laboratory",
+          "60",
+          "1",
+          "Main Block",
+          "CS",
+          "Computers; Projector",
+          "yes"
+        ],
+        [
+          "LAB2",
+          "Computer Laboratory 2",
+          "Laboratory",
+          "60",
+          "1",
+          "Main Block",
+          "CS",
+          "Computers; Projector",
+          "yes"
+        ],
+        [
+          "LAB3",
+          "Computer Laboratory 3",
+          "Laboratory",
+          "60",
+          "1",
+          "Main Block",
+          "CS",
+          "Computers; Projector",
+          "yes"
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "room_code",
+          "1": "room_name",
+          "2": "room_type",
+          "3": "capacity",
+          "4": "batch_capacity",
+          "5": "location",
+          "6": "owner_dept",
+          "7": "equipment",
+          "8": "practical_approved"
+        }
+      },
+      "preview": {
+        "new": [
+          {
+            "row": 2,
+            "code": "MB104",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB104",
+              "room_name": "Classroom MB104",
+              "room_type_id": 1,
+              "capacity": 65,
+              "batch_capacity": null,
+              "location": "Main Block",
+              "owner_dept_id": 1,
+              "equipment": [
+                "Projector",
+                "Whiteboard"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 3,
+            "code": "MB105",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB105",
+              "room_name": "Classroom MB105",
+              "room_type_id": 1,
+              "capacity": 65,
+              "batch_capacity": null,
+              "location": "Main Block",
+              "owner_dept_id": 1,
+              "equipment": [
+                "Projector",
+                "Whiteboard"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 4,
+            "code": "MB106",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB106",
+              "room_name": "Classroom MB106",
+              "room_type_id": 1,
+              "capacity": 65,
+              "batch_capacity": null,
+              "location": "Main Block",
+              "owner_dept_id": 1,
+              "equipment": [
+                "Projector",
+                "Whiteboard"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 5,
+            "code": "MB107",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB107",
+              "room_name": "Classroom MB107",
+              "room_type_id": 1,
+              "capacity": 65,
+              "batch_capacity": null,
+              "location": "Main Block",
+              "owner_dept_id": 1,
+              "equipment": [
+                "Projector",
+                "Whiteboard"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 6,
+            "code": "MB204",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB204",
+              "room_name": "Classroom MB204",
+              "room_type_id": 1,
+              "capacity": 65,
+              "batch_capacity": null,
+              "location": "Main Block",
+              "owner_dept_id": 1,
+              "equipment": [
+                "Projector",
+                "Whiteboard"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 7,
+            "code": "MB205",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB205",
+              "room_name": "Classroom MB205",
+              "room_type_id": 1,
+              "capacity": 65,
+              "batch_capacity": null,
+              "location": "Main Block",
+              "owner_dept_id": 1,
+              "equipment": [
+                "Projector",
+                "Whiteboard"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 8,
+            "code": "MB206",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB206",
+              "room_name": "Classroom MB206",
+              "room_type_id": 1,
+              "capacity": 65,
+              "batch_capacity": null,
+              "location": "Main Block",
+              "owner_dept_id": 1,
+              "equipment": [
+                "Projector",
+                "Whiteboard"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 9,
+            "code": "MB207",
+            "action": "NEW",
+            "values": {
+              "room_code": "MB207",
+              "room_name": "Classroom MB207",
+              "room_type_id": 1,
+              "capacity": 65,
+              "batch_capacity": null,
+              "location": "Main Block",
+              "owner_dept_id": 1,
+              "equipment": [
+                "Projector",
+                "Whiteboard"
+              ],
+              "practical_approved": false
+            }
+          },
+          {
+            "row": 10,
+            "code": "LAB1",
+            "action": "NEW",
+            "values": {
+              "room_code": "LAB1",
+              "room_name": "Computer Laboratory 1",
+              "room_type_id": 2,
+              "capacity": 60,
+              "batch_capacity": 1,
+              "location": "Main Block",
+              "owner_dept_id": 1,
+              "equipment": [
+                "Computers",
+                "Projector"
+              ],
+              "practical_approved": true
+            }
+          },
+          {
+            "row": 11,
+            "code": "LAB2",
+            "action": "NEW",
+            "values": {
+              "room_code": "LAB2",
+              "room_name": "Computer Laboratory 2",
+              "room_type_id": 2,
+              "capacity": 60,
+              "batch_capacity": 1,
+              "location": "Main Block",
+              "owner_dept_id": 1,
+              "equipment": [
+                "Computers",
+                "Projector"
+              ],
+              "practical_approved": true
+            }
+          },
+          {
+            "row": 12,
+            "code": "LAB3",
+            "action": "NEW",
+            "values": {
+              "room_code": "LAB3",
+              "room_name": "Computer Laboratory 3",
+              "room_type_id": 2,
+              "capacity": 60,
+              "batch_capacity": 1,
+              "location": "Main Block",
+              "owner_dept_id": 1,
+              "equipment": [
+                "Computers",
+                "Projector"
+              ],
+              "practical_approved": true
+            }
+          }
+        ],
+        "changed": [],
+        "unchanged": [],
+        "problems": [],
+        "not_in_file": [],
+        "counts": {
+          "new": 11,
+          "changed": 0,
+          "unchanged": 0,
+          "problems": 0
+        }
+      },
+      "applied_at": "2026-11-24T15:23:19.007Z",
+      "term_id": null,
+      "semester_id": null,
+      "printed_notation": null,
+      "id": 1,
+      "version": 2,
+      "created_at": "2026-11-24T15:23:15.006Z",
+      "updated_at": "2026-11-24T15:23:19.009Z"
+    },
+    "2": {
+      "kind": "FACULTY",
+      "dept_id": 1,
+      "filename": "02_faculty_test_ready.csv",
+      "uploaded_by": 1,
+      "content_sha256": "fec7a32cb955e01323ab7153007b116bf57b0e3e7f3202b6869a72242431a713",
+      "status": "APPLIED",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "name",
+        "short_name",
+        "staff_code",
+        "designation",
+        "email"
+      ],
+      "rows": [
+        [
+          "name",
+          "short_name",
+          "staff_code",
+          "designation",
+          "email"
+        ],
+        [
+          "Dr. Rajashri Khanai",
+          "Rajashri Khanai",
+          "CSF001",
+          "TEST",
+          "csf001@kletech.ac.in"
+        ],
+        [
+          "Dr. Prema T. Akkasligar",
+          "Prema Akkasligar",
+          "CSF002",
+          "TEST",
+          "csf002@kletech.ac.in"
+        ],
+        [
+          "Dr. Manisha Tapale",
+          "Manisha Tapale",
+          "CSF003",
+          "TEST",
+          "csf003@kletech.ac.in"
+        ],
+        [
+          "Dr. Priyanka Gavade",
+          "Priyanka Gavade",
+          "CSF004",
+          "TEST",
+          "csf004@kletech.ac.in"
+        ],
+        [
+          "Dr. Ryan D",
+          "Ryan D",
+          "CSF005",
+          "TEST",
+          "csf005@kletech.ac.in"
+        ],
+        [
+          "Dr. Salma Shahapur",
+          "Salma Shahapur",
+          "CSF006",
+          "TEST",
+          "csf006@kletech.ac.in"
+        ],
+        [
+          "Dr. Niranjan Muchandi",
+          "Niranjan Muchandi",
+          "CSF007",
+          "TEST",
+          "csf007@kletech.ac.in"
+        ],
+        [
+          "Dr. Santosh Pattar",
+          "Santosh Pattar",
+          "CSF008",
+          "TEST",
+          "csf008@kletech.ac.in"
+        ],
+        [
+          "Mr. Gambhir Halse",
+          "Gambhir Halse",
+          "CSF009",
+          "TEST",
+          "csf009@kletech.ac.in"
+        ],
+        [
+          "Mr. U. V. Somanatti",
+          "U V Somanatti",
+          "CSF010",
+          "TEST",
+          "csf010@kletech.ac.in"
+        ],
+        [
+          "Mrs. Vaishali Parab",
+          "Vaishali Parab",
+          "CSF011",
+          "TEST",
+          "csf011@kletech.ac.in"
+        ],
+        [
+          "Miss. Savita Bagewadi",
+          "Savita Bagewadi",
+          "CSF012",
+          "TEST",
+          "csf012@kletech.ac.in"
+        ],
+        [
+          "Mrs. Priyanka Patil",
+          "Priyanka Patil",
+          "CSF013",
+          "TEST",
+          "csf013@kletech.ac.in"
+        ],
+        [
+          "Mr. Amey Muchandi",
+          "Amey Muchandi",
+          "CSF014",
+          "TEST",
+          "csf014@kletech.ac.in"
+        ],
+        [
+          "Ms. Madhu Rani",
+          "Madhu Rani",
+          "CSF015",
+          "TEST",
+          "csf015@kletech.ac.in"
+        ],
+        [
+          "Ms. Tahassum",
+          "Tahassum",
+          "CSF016",
+          "TEST",
+          "csf016@kletech.ac.in"
+        ],
+        [
+          "Mrs. Veena Badiger",
+          "Veena Badiger",
+          "CSF017",
+          "TEST",
+          "csf017@kletech.ac.in"
+        ],
+        [
+          "Ms. Supriya Belkar",
+          "Supriya Belkar",
+          "CSF018",
+          "TEST",
+          "csf018@kletech.ac.in"
+        ],
+        [
+          "Ms. Shrigouri Mullur (MCA)",
+          "Shrigouri Mullur",
+          "CSF019",
+          "TEST",
+          "csf019@kletech.ac.in"
+        ],
+        [
+          "Ms. Soumya Malagi",
+          "Soumya Malagi",
+          "CSF020",
+          "TEST",
+          "csf020@kletech.ac.in"
+        ],
+        [
+          "Ms. Sushmita P",
+          "Sushmita P",
+          "CSF021",
+          "TEST",
+          "csf021@kletech.ac.in"
+        ],
+        [
+          "Ms. Anjana M. Jalannavar",
+          "Anjana Jalannavar",
+          "CSF023",
+          "TEST",
+          "csf023@kletech.ac.in"
+        ],
+        [
+          "Ms. Laxmi Payannavar",
+          "Laxmi Payannavar",
+          "CSF024",
+          "TEST",
+          "csf024@kletech.ac.in"
+        ],
+        [
+          "Ms. Seema K. (new staff)",
+          "Seema K",
+          "CSF025",
+          "TEST",
+          "csf025@kletech.ac.in"
+        ],
+        [
+          "Mrs. Renuka (APP)",
+          "Renuka",
+          "CSF026",
+          "TEST",
+          "csf026@kletech.ac.in"
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "name",
+          "1": "short_name",
+          "2": "staff_code",
+          "3": "designation_code",
+          "4": "email"
+        }
+      },
+      "preview": {
+        "new": [
+          {
+            "row": 2,
+            "name": "Dr. Rajashri Khanai",
+            "values": {
+              "name": "Dr. Rajashri Khanai",
+              "short_name": "Rajashri Khanai",
+              "staff_code": "CSF001",
+              "designation_id": 1,
+              "email": "csf001@kletech.ac.in"
+            }
+          },
+          {
+            "row": 3,
+            "name": "Dr. Prema T. Akkasligar",
+            "values": {
+              "name": "Dr. Prema T. Akkasligar",
+              "short_name": "Prema Akkasligar",
+              "staff_code": "CSF002",
+              "designation_id": 1,
+              "email": "csf002@kletech.ac.in"
+            }
+          },
+          {
+            "row": 4,
+            "name": "Dr. Manisha Tapale",
+            "values": {
+              "name": "Dr. Manisha Tapale",
+              "short_name": "Manisha Tapale",
+              "staff_code": "CSF003",
+              "designation_id": 1,
+              "email": "csf003@kletech.ac.in"
+            }
+          },
+          {
+            "row": 5,
+            "name": "Dr. Priyanka Gavade",
+            "values": {
+              "name": "Dr. Priyanka Gavade",
+              "short_name": "Priyanka Gavade",
+              "staff_code": "CSF004",
+              "designation_id": 1,
+              "email": "csf004@kletech.ac.in"
+            }
+          },
+          {
+            "row": 6,
+            "name": "Dr. Ryan D",
+            "values": {
+              "name": "Dr. Ryan D",
+              "short_name": "Ryan D",
+              "staff_code": "CSF005",
+              "designation_id": 1,
+              "email": "csf005@kletech.ac.in"
+            }
+          },
+          {
+            "row": 7,
+            "name": "Dr. Salma Shahapur",
+            "values": {
+              "name": "Dr. Salma Shahapur",
+              "short_name": "Salma Shahapur",
+              "staff_code": "CSF006",
+              "designation_id": 1,
+              "email": "csf006@kletech.ac.in"
+            }
+          },
+          {
+            "row": 8,
+            "name": "Dr. Niranjan Muchandi",
+            "values": {
+              "name": "Dr. Niranjan Muchandi",
+              "short_name": "Niranjan Muchandi",
+              "staff_code": "CSF007",
+              "designation_id": 1,
+              "email": "csf007@kletech.ac.in"
+            }
+          },
+          {
+            "row": 9,
+            "name": "Dr. Santosh Pattar",
+            "values": {
+              "name": "Dr. Santosh Pattar",
+              "short_name": "Santosh Pattar",
+              "staff_code": "CSF008",
+              "designation_id": 1,
+              "email": "csf008@kletech.ac.in"
+            }
+          },
+          {
+            "row": 10,
+            "name": "Mr. Gambhir Halse",
+            "values": {
+              "name": "Mr. Gambhir Halse",
+              "short_name": "Gambhir Halse",
+              "staff_code": "CSF009",
+              "designation_id": 1,
+              "email": "csf009@kletech.ac.in"
+            }
+          },
+          {
+            "row": 11,
+            "name": "Mr. U. V. Somanatti",
+            "values": {
+              "name": "Mr. U. V. Somanatti",
+              "short_name": "U V Somanatti",
+              "staff_code": "CSF010",
+              "designation_id": 1,
+              "email": "csf010@kletech.ac.in"
+            }
+          },
+          {
+            "row": 12,
+            "name": "Mrs. Vaishali Parab",
+            "values": {
+              "name": "Mrs. Vaishali Parab",
+              "short_name": "Vaishali Parab",
+              "staff_code": "CSF011",
+              "designation_id": 1,
+              "email": "csf011@kletech.ac.in"
+            }
+          },
+          {
+            "row": 13,
+            "name": "Miss. Savita Bagewadi",
+            "values": {
+              "name": "Miss. Savita Bagewadi",
+              "short_name": "Savita Bagewadi",
+              "staff_code": "CSF012",
+              "designation_id": 1,
+              "email": "csf012@kletech.ac.in"
+            }
+          },
+          {
+            "row": 14,
+            "name": "Mrs. Priyanka Patil",
+            "values": {
+              "name": "Mrs. Priyanka Patil",
+              "short_name": "Priyanka Patil",
+              "staff_code": "CSF013",
+              "designation_id": 1,
+              "email": "csf013@kletech.ac.in"
+            }
+          },
+          {
+            "row": 15,
+            "name": "Mr. Amey Muchandi",
+            "values": {
+              "name": "Mr. Amey Muchandi",
+              "short_name": "Amey Muchandi",
+              "staff_code": "CSF014",
+              "designation_id": 1,
+              "email": "csf014@kletech.ac.in"
+            }
+          },
+          {
+            "row": 16,
+            "name": "Ms. Madhu Rani",
+            "values": {
+              "name": "Ms. Madhu Rani",
+              "short_name": "Madhu Rani",
+              "staff_code": "CSF015",
+              "designation_id": 1,
+              "email": "csf015@kletech.ac.in"
+            }
+          },
+          {
+            "row": 17,
+            "name": "Ms. Tahassum",
+            "values": {
+              "name": "Ms. Tahassum",
+              "short_name": "Tahassum",
+              "staff_code": "CSF016",
+              "designation_id": 1,
+              "email": "csf016@kletech.ac.in"
+            }
+          },
+          {
+            "row": 18,
+            "name": "Mrs. Veena Badiger",
+            "values": {
+              "name": "Mrs. Veena Badiger",
+              "short_name": "Veena Badiger",
+              "staff_code": "CSF017",
+              "designation_id": 1,
+              "email": "csf017@kletech.ac.in"
+            }
+          },
+          {
+            "row": 19,
+            "name": "Ms. Supriya Belkar",
+            "values": {
+              "name": "Ms. Supriya Belkar",
+              "short_name": "Supriya Belkar",
+              "staff_code": "CSF018",
+              "designation_id": 1,
+              "email": "csf018@kletech.ac.in"
+            }
+          },
+          {
+            "row": 20,
+            "name": "Ms. Shrigouri Mullur (MCA)",
+            "values": {
+              "name": "Ms. Shrigouri Mullur (MCA)",
+              "short_name": "Shrigouri Mullur",
+              "staff_code": "CSF019",
+              "designation_id": 1,
+              "email": "csf019@kletech.ac.in"
+            }
+          },
+          {
+            "row": 21,
+            "name": "Ms. Soumya Malagi",
+            "values": {
+              "name": "Ms. Soumya Malagi",
+              "short_name": "Soumya Malagi",
+              "staff_code": "CSF020",
+              "designation_id": 1,
+              "email": "csf020@kletech.ac.in"
+            }
+          },
+          {
+            "row": 22,
+            "name": "Ms. Sushmita P",
+            "values": {
+              "name": "Ms. Sushmita P",
+              "short_name": "Sushmita P",
+              "staff_code": "CSF021",
+              "designation_id": 1,
+              "email": "csf021@kletech.ac.in"
+            }
+          },
+          {
+            "row": 23,
+            "name": "Ms. Anjana M. Jalannavar",
+            "values": {
+              "name": "Ms. Anjana M. Jalannavar",
+              "short_name": "Anjana Jalannavar",
+              "staff_code": "CSF023",
+              "designation_id": 1,
+              "email": "csf023@kletech.ac.in"
+            }
+          },
+          {
+            "row": 24,
+            "name": "Ms. Laxmi Payannavar",
+            "values": {
+              "name": "Ms. Laxmi Payannavar",
+              "short_name": "Laxmi Payannavar",
+              "staff_code": "CSF024",
+              "designation_id": 1,
+              "email": "csf024@kletech.ac.in"
+            }
+          },
+          {
+            "row": 25,
+            "name": "Ms. Seema K. (new staff)",
+            "values": {
+              "name": "Ms. Seema K. (new staff)",
+              "short_name": "Seema K",
+              "staff_code": "CSF025",
+              "designation_id": 1,
+              "email": "csf025@kletech.ac.in"
+            }
+          },
+          {
+            "row": 26,
+            "name": "Mrs. Renuka (APP)",
+            "values": {
+              "name": "Mrs. Renuka (APP)",
+              "short_name": "Renuka",
+              "staff_code": "CSF026",
+              "designation_id": 1,
+              "email": "csf026@kletech.ac.in"
+            }
+          }
+        ],
+        "changed": [],
+        "same": [],
+        "problems": [],
+        "not_in_file": [],
+        "counts": {
+          "new": 25,
+          "changed": 0,
+          "same": 0,
+          "problems": 0
+        }
+      },
+      "applied_at": "2026-11-24T15:23:36.830Z",
+      "term_id": null,
+      "semester_id": null,
+      "printed_notation": null,
+      "id": 2,
+      "version": 2,
+      "created_at": "2026-11-24T15:23:26.953Z",
+      "updated_at": "2026-11-24T15:23:36.835Z"
+    },
+    "3": {
+      "kind": "SUBJECTS",
+      "dept_id": 1,
+      "filename": "06_subjects_all_odd_semesters.csv",
+      "uploaded_by": 1,
+      "content_sha256": "ba4a0d7619c8ae89d88fc7286426aa9d78d98f3c18b37dad081c97d62bd9fdca",
+      "status": "APPLIED",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "course_code",
+        "course_name",
+        "short_name",
+        "category",
+        "credits"
+      ],
+      "rows": [
+        [
+          "course_code",
+          "course_name",
+          "short_name",
+          "category",
+          "credits"
+        ],
+        [
+          "24EMAB201",
+          "Discrete Mathematical Structures",
+          "DMS",
+          "PC",
+          "4"
+        ],
+        [
+          "25ECSC208",
+          "Database Management System",
+          "DBMS",
+          "PC",
+          "4"
+        ],
+        [
+          "24ECSC205",
+          "Design and Analysis of Algorithms",
+          "DAA",
+          "PC",
+          "4"
+        ],
+        [
+          "25ECSC209",
+          "Operating System Principles and Programming",
+          "OSPP",
+          "PC",
+          "5"
+        ],
+        [
+          "25ECSC203",
+          "Principles of Compiler Design",
+          "PCD",
+          "PC",
+          "4"
+        ],
+        [
+          "24ECSP206",
+          "Algorithms Lab",
+          "AL",
+          "PC",
+          "1.5"
+        ],
+        [
+          "25ECSP204",
+          "Database Applications Lab",
+          "DBAL",
+          "PC",
+          "1.5"
+        ],
+        [
+          "24EHSA201",
+          "Corporate Communication",
+          "CC",
+          "HSS",
+          "0"
+        ],
+        [
+          "25ECSC304",
+          "Cryptography and Network Security",
+          "CNS",
+          "PC",
+          "4"
+        ],
+        [
+          "25ECSC312",
+          "Wireless and Mobile Networks",
+          "WMN",
+          "PC",
+          "4"
+        ],
+        [
+          "26ECSC313",
+          "Microcontroller & Embedded Systems",
+          "MCES",
+          "PC",
+          "4"
+        ],
+        [
+          "26ECSC309",
+          "Deep Learning",
+          "DL",
+          "PC",
+          "4"
+        ],
+        [
+          "25ECSW301",
+          "Mini Project",
+          "MINIPROJ",
+          "PW",
+          "3"
+        ],
+        [
+          "26ECP309",
+          "Deep Learning Lab",
+          "DLL",
+          "PC",
+          "1.5"
+        ],
+        [
+          "XXECSE3XX",
+          "Professional Elective-1",
+          "PE1",
+          "PE",
+          "3"
+        ],
+        [
+          "23EHSA303",
+          "Arithmetical Thinking & Analytical Reasoning",
+          "ATAR",
+          "HSS",
+          "0"
+        ],
+        [
+          "25ECSE347",
+          "Cyber Security",
+          "CYB",
+          "PE",
+          "3"
+        ],
+        [
+          "26ECSE346",
+          "AI Assisted Software Development",
+          "AISD",
+          "PE",
+          "3"
+        ],
+        [
+          "25ECSC404",
+          "Full Stack Web Development",
+          "FSWD",
+          "PC",
+          "3"
+        ],
+        [
+          "25ECSC405",
+          "Multicore Architecture and Programming",
+          "MAP",
+          "PC",
+          "3"
+        ],
+        [
+          "XXECSE4XX-PE4",
+          "Professional Elective-4 (temporary unique test code)",
+          "PE4",
+          "PE",
+          "3"
+        ],
+        [
+          "XXECSE4XX-PE5",
+          "Professional Elective-5 (temporary unique test code)",
+          "PE5",
+          "PE",
+          "3"
+        ],
+        [
+          "20ECSW401",
+          "Senior Design Project",
+          "SDP",
+          "PW",
+          "6"
+        ],
+        [
+          "15EHSA401",
+          "CIPE & EVS (Audit)",
+          "CIPE",
+          "HSS",
+          "0"
+        ],
+        [
+          "TESTPE4S7",
+          "Professional Elective-4 (TEST PLACEHOLDER - replace with official course)",
+          "PE4",
+          "PE",
+          "3"
+        ],
+        [
+          "TESTPE5S7",
+          "Professional Elective-5 (TEST PLACEHOLDER - replace with official course)",
+          "PE5",
+          "PE",
+          "3"
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "course_code",
+          "1": "course_name",
+          "2": "short_name",
+          "3": "category",
+          "4": "credits"
+        }
+      },
+      "preview": {
+        "new": [
+          {
+            "row": 2,
+            "code": "24EMAB201",
+            "values": {
+              "course_code": "24EMAB201",
+              "course_name": "Discrete Mathematical Structures",
+              "short_name": "DMS",
+              "category": "PC",
+              "credits": 4
+            }
+          },
+          {
+            "row": 3,
+            "code": "25ECSC208",
+            "values": {
+              "course_code": "25ECSC208",
+              "course_name": "Database Management System",
+              "short_name": "DBMS",
+              "category": "PC",
+              "credits": 4
+            }
+          },
+          {
+            "row": 4,
+            "code": "24ECSC205",
+            "values": {
+              "course_code": "24ECSC205",
+              "course_name": "Design and Analysis of Algorithms",
+              "short_name": "DAA",
+              "category": "PC",
+              "credits": 4
+            }
+          },
+          {
+            "row": 5,
+            "code": "25ECSC209",
+            "values": {
+              "course_code": "25ECSC209",
+              "course_name": "Operating System Principles and Programming",
+              "short_name": "OSPP",
+              "category": "PC",
+              "credits": 5
+            }
+          },
+          {
+            "row": 6,
+            "code": "25ECSC203",
+            "values": {
+              "course_code": "25ECSC203",
+              "course_name": "Principles of Compiler Design",
+              "short_name": "PCD",
+              "category": "PC",
+              "credits": 4
+            }
+          },
+          {
+            "row": 7,
+            "code": "24ECSP206",
+            "values": {
+              "course_code": "24ECSP206",
+              "course_name": "Algorithms Lab",
+              "short_name": "AL",
+              "category": "PC",
+              "credits": 1.5
+            }
+          },
+          {
+            "row": 8,
+            "code": "25ECSP204",
+            "values": {
+              "course_code": "25ECSP204",
+              "course_name": "Database Applications Lab",
+              "short_name": "DBAL",
+              "category": "PC",
+              "credits": 1.5
+            }
+          },
+          {
+            "row": 9,
+            "code": "24EHSA201",
+            "values": {
+              "course_code": "24EHSA201",
+              "course_name": "Corporate Communication",
+              "short_name": "CC",
+              "category": "HSS",
+              "credits": 0
+            }
+          },
+          {
+            "row": 10,
+            "code": "25ECSC304",
+            "values": {
+              "course_code": "25ECSC304",
+              "course_name": "Cryptography and Network Security",
+              "short_name": "CNS",
+              "category": "PC",
+              "credits": 4
+            }
+          },
+          {
+            "row": 11,
+            "code": "25ECSC312",
+            "values": {
+              "course_code": "25ECSC312",
+              "course_name": "Wireless and Mobile Networks",
+              "short_name": "WMN",
+              "category": "PC",
+              "credits": 4
+            }
+          },
+          {
+            "row": 12,
+            "code": "26ECSC313",
+            "values": {
+              "course_code": "26ECSC313",
+              "course_name": "Microcontroller & Embedded Systems",
+              "short_name": "MCES",
+              "category": "PC",
+              "credits": 4
+            }
+          },
+          {
+            "row": 13,
+            "code": "26ECSC309",
+            "values": {
+              "course_code": "26ECSC309",
+              "course_name": "Deep Learning",
+              "short_name": "DL",
+              "category": "PC",
+              "credits": 4
+            }
+          },
+          {
+            "row": 14,
+            "code": "25ECSW301",
+            "values": {
+              "course_code": "25ECSW301",
+              "course_name": "Mini Project",
+              "short_name": "MINIPROJ",
+              "category": "PW",
+              "credits": 3
+            }
+          },
+          {
+            "row": 15,
+            "code": "26ECP309",
+            "values": {
+              "course_code": "26ECP309",
+              "course_name": "Deep Learning Lab",
+              "short_name": "DLL",
+              "category": "PC",
+              "credits": 1.5
+            }
+          },
+          {
+            "row": 16,
+            "code": "XXECSE3XX",
+            "values": {
+              "course_code": "XXECSE3XX",
+              "course_name": "Professional Elective-1",
+              "short_name": "PE1",
+              "category": "PE",
+              "credits": 3
+            }
+          },
+          {
+            "row": 17,
+            "code": "23EHSA303",
+            "values": {
+              "course_code": "23EHSA303",
+              "course_name": "Arithmetical Thinking & Analytical Reasoning",
+              "short_name": "ATAR",
+              "category": "HSS",
+              "credits": 0
+            }
+          },
+          {
+            "row": 18,
+            "code": "25ECSE347",
+            "values": {
+              "course_code": "25ECSE347",
+              "course_name": "Cyber Security",
+              "short_name": "CYB",
+              "category": "PE",
+              "credits": 3
+            }
+          },
+          {
+            "row": 19,
+            "code": "26ECSE346",
+            "values": {
+              "course_code": "26ECSE346",
+              "course_name": "AI Assisted Software Development",
+              "short_name": "AISD",
+              "category": "PE",
+              "credits": 3
+            }
+          },
+          {
+            "row": 20,
+            "code": "25ECSC404",
+            "values": {
+              "course_code": "25ECSC404",
+              "course_name": "Full Stack Web Development",
+              "short_name": "FSWD",
+              "category": "PC",
+              "credits": 3
+            }
+          },
+          {
+            "row": 21,
+            "code": "25ECSC405",
+            "values": {
+              "course_code": "25ECSC405",
+              "course_name": "Multicore Architecture and Programming",
+              "short_name": "MAP",
+              "category": "PC",
+              "credits": 3
+            }
+          },
+          {
+            "row": 22,
+            "code": "XXECSE4XX-PE4",
+            "values": {
+              "course_code": "XXECSE4XX-PE4",
+              "course_name": "Professional Elective-4 (temporary unique test code)",
+              "short_name": "PE4",
+              "category": "PE",
+              "credits": 3
+            }
+          },
+          {
+            "row": 23,
+            "code": "XXECSE4XX-PE5",
+            "values": {
+              "course_code": "XXECSE4XX-PE5",
+              "course_name": "Professional Elective-5 (temporary unique test code)",
+              "short_name": "PE5",
+              "category": "PE",
+              "credits": 3
+            }
+          },
+          {
+            "row": 24,
+            "code": "20ECSW401",
+            "values": {
+              "course_code": "20ECSW401",
+              "course_name": "Senior Design Project",
+              "short_name": "SDP",
+              "category": "PW",
+              "credits": 6
+            }
+          },
+          {
+            "row": 25,
+            "code": "15EHSA401",
+            "values": {
+              "course_code": "15EHSA401",
+              "course_name": "CIPE & EVS (Audit)",
+              "short_name": "CIPE",
+              "category": "HSS",
+              "credits": 0
+            }
+          },
+          {
+            "row": 26,
+            "code": "TESTPE4S7",
+            "values": {
+              "course_code": "TESTPE4S7",
+              "course_name": "Professional Elective-4 (TEST PLACEHOLDER - replace with official course)",
+              "short_name": "PE4",
+              "category": "PE",
+              "credits": 3
+            }
+          },
+          {
+            "row": 27,
+            "code": "TESTPE5S7",
+            "values": {
+              "course_code": "TESTPE5S7",
+              "course_name": "Professional Elective-5 (TEST PLACEHOLDER - replace with official course)",
+              "short_name": "PE5",
+              "category": "PE",
+              "credits": 3
+            }
+          }
+        ],
+        "changed": [],
+        "same": [],
+        "problems": [],
+        "not_in_file": [],
+        "counts": {
+          "new": 26,
+          "changed": 0,
+          "same": 0,
+          "problems": 0
+        }
+      },
+      "applied_at": "2026-11-24T15:23:46.455Z",
+      "term_id": null,
+      "semester_id": null,
+      "printed_notation": null,
+      "id": 3,
+      "version": 2,
+      "created_at": "2026-11-24T15:23:41.992Z",
+      "updated_at": "2026-11-24T15:23:46.458Z"
+    },
+    "4": {
+      "kind": "CURRICULUM",
+      "dept_id": 1,
+      "semester_id": 1,
+      "printed_notation": "CREDIT_UNITS",
+      "filename": "07_curriculum_sem3.csv",
+      "uploaded_by": 1,
+      "content_sha256": "367f7ff7db48ed0c90b83ca257af9934e076e1ebbe780a64d93427406a55c7a1",
+      "status": "APPLIED",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "serial",
+        "course_code",
+        "course_name",
+        "category",
+        "printed_structure",
+        "credits",
+        "elective_group"
+      ],
+      "rows": [
+        [
+          "serial",
+          "course_code",
+          "course_name",
+          "category",
+          "printed_structure",
+          "credits",
+          "elective_group"
+        ],
+        [
+          "1",
+          "24EMAB201",
+          "Discrete Mathematical Structures",
+          "PC",
+          "3-1-0",
+          "4",
+          ""
+        ],
+        [
+          "2",
+          "25ECSC208",
+          "Database Management System",
+          "PC",
+          "4-0-0",
+          "4",
+          ""
+        ],
+        [
+          "3",
+          "24ECSC205",
+          "Design and Analysis of Algorithms",
+          "PC",
+          "4-0-0",
+          "4",
+          ""
+        ],
+        [
+          "4",
+          "25ECSC209",
+          "Operating System Principles and Programming",
+          "PC",
+          "4-0-1",
+          "5",
+          ""
+        ],
+        [
+          "5",
+          "25ECSC203",
+          "Principles of Compiler Design",
+          "PC",
+          "3-1-0",
+          "4",
+          ""
+        ],
+        [
+          "6",
+          "24ECSP206",
+          "Algorithms Lab",
+          "PC",
+          "0-0-1.5",
+          "1.5",
+          ""
+        ],
+        [
+          "7",
+          "25ECSP204",
+          "Database Applications Lab",
+          "PC",
+          "0-0-1.5",
+          "1.5",
+          ""
+        ],
+        [
+          "8",
+          "24EHSA201",
+          "Corporate Communication",
+          "HSS",
+          "0-0-0",
+          "0",
+          ""
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "serial_no",
+          "1": "course_code",
+          "2": "course_name",
+          "3": "category",
+          "4": "printed_structure",
+          "5": "credits",
+          "6": "elective_group"
+        }
+      },
+      "preview": {
+        "new": [
+          {
+            "row": 2,
+            "code": "24EMAB201",
+            "values": {
+              "course_code": "24EMAB201",
+              "course_name": "Discrete Mathematical Structures",
+              "category": "PC",
+              "credits": 4,
+              "serial_no": 1,
+              "printed_structure": "3-1-0",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 3,
+            "code": "25ECSC208",
+            "values": {
+              "course_code": "25ECSC208",
+              "course_name": "Database Management System",
+              "category": "PC",
+              "credits": 4,
+              "serial_no": 2,
+              "printed_structure": "4-0-0",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 4,
+            "code": "24ECSC205",
+            "values": {
+              "course_code": "24ECSC205",
+              "course_name": "Design and Analysis of Algorithms",
+              "category": "PC",
+              "credits": 4,
+              "serial_no": 3,
+              "printed_structure": "4-0-0",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 5,
+            "code": "25ECSC209",
+            "values": {
+              "course_code": "25ECSC209",
+              "course_name": "Operating System Principles and Programming",
+              "category": "PC",
+              "credits": 5,
+              "serial_no": 4,
+              "printed_structure": "4-0-1",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 6,
+            "code": "25ECSC203",
+            "values": {
+              "course_code": "25ECSC203",
+              "course_name": "Principles of Compiler Design",
+              "category": "PC",
+              "credits": 4,
+              "serial_no": 5,
+              "printed_structure": "3-1-0",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 7,
+            "code": "24ECSP206",
+            "values": {
+              "course_code": "24ECSP206",
+              "course_name": "Algorithms Lab",
+              "category": "PC",
+              "credits": 1.5,
+              "serial_no": 6,
+              "printed_structure": "0-0-1.5",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 8,
+            "code": "25ECSP204",
+            "values": {
+              "course_code": "25ECSP204",
+              "course_name": "Database Applications Lab",
+              "category": "PC",
+              "credits": 1.5,
+              "serial_no": 7,
+              "printed_structure": "0-0-1.5",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 9,
+            "code": "24EHSA201",
+            "values": {
+              "course_code": "24EHSA201",
+              "course_name": "Corporate Communication",
+              "category": "HSS",
+              "credits": 0,
+              "serial_no": 8,
+              "printed_structure": "0-0-0",
+              "elective_group": null
+            },
+            "subject_exists": true
+          }
+        ],
+        "changed": [],
+        "same": [],
+        "problems": [],
+        "not_in_file": [],
+        "counts": {
+          "new": 8,
+          "changed": 0,
+          "same": 0,
+          "problems": 0
+        }
+      },
+      "applied_at": "2026-11-24T15:24:04.636Z",
+      "term_id": null,
+      "id": 4,
+      "version": 2,
+      "created_at": "2026-11-24T15:23:52.154Z",
+      "updated_at": "2026-11-24T15:24:04.639Z"
+    },
+    "5": {
+      "kind": "CURRICULUM",
+      "dept_id": 1,
+      "semester_id": 2,
+      "printed_notation": "CREDIT_UNITS",
+      "filename": "08_curriculum_sem5.csv",
+      "uploaded_by": 1,
+      "content_sha256": "599d86ff3f2743c4f0b0d9b32da89f0082f9fa3e9cebee712f8ef30f2f7851f9",
+      "status": "APPLIED",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "serial",
+        "course_code",
+        "course_name",
+        "category",
+        "printed_structure",
+        "credits",
+        "elective_group"
+      ],
+      "rows": [
+        [
+          "serial",
+          "course_code",
+          "course_name",
+          "category",
+          "printed_structure",
+          "credits",
+          "elective_group"
+        ],
+        [
+          "1",
+          "25ECSC304",
+          "Cryptography and Network Security",
+          "PC",
+          "3-0-1",
+          "4",
+          ""
+        ],
+        [
+          "2",
+          "25ECSC312",
+          "Wireless and Mobile Networks",
+          "PC",
+          "3-0-1",
+          "4",
+          ""
+        ],
+        [
+          "3",
+          "26ECSC313",
+          "Microcontroller & Embedded Systems",
+          "PC",
+          "3-0-1",
+          "4",
+          ""
+        ],
+        [
+          "4",
+          "26ECSC309",
+          "Deep Learning",
+          "PC",
+          "4-0-0",
+          "4",
+          ""
+        ],
+        [
+          "5",
+          "25ECSW301",
+          "Mini Project",
+          "PW",
+          "0-0-3",
+          "3",
+          ""
+        ],
+        [
+          "6",
+          "26ECP309",
+          "Deep Learning Lab",
+          "PC",
+          "0-0-1.5",
+          "1.5",
+          ""
+        ],
+        [
+          "7",
+          "XXECSE3XX",
+          "Professional Elective-1",
+          "PE",
+          "3-0-0",
+          "3",
+          "PE1"
+        ],
+        [
+          "8",
+          "23EHSA303",
+          "Arithmetical Thinking & Analytical Reasoning",
+          "HSS",
+          "0-0-0",
+          "0",
+          ""
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "serial_no",
+          "1": "course_code",
+          "2": "course_name",
+          "3": "category",
+          "4": "printed_structure",
+          "5": "credits",
+          "6": "elective_group"
+        }
+      },
+      "preview": {
+        "new": [
+          {
+            "row": 2,
+            "code": "25ECSC304",
+            "values": {
+              "course_code": "25ECSC304",
+              "course_name": "Cryptography and Network Security",
+              "category": "PC",
+              "credits": 4,
+              "serial_no": 1,
+              "printed_structure": "3-0-1",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 3,
+            "code": "25ECSC312",
+            "values": {
+              "course_code": "25ECSC312",
+              "course_name": "Wireless and Mobile Networks",
+              "category": "PC",
+              "credits": 4,
+              "serial_no": 2,
+              "printed_structure": "3-0-1",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 4,
+            "code": "26ECSC313",
+            "values": {
+              "course_code": "26ECSC313",
+              "course_name": "Microcontroller & Embedded Systems",
+              "category": "PC",
+              "credits": 4,
+              "serial_no": 3,
+              "printed_structure": "3-0-1",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 5,
+            "code": "26ECSC309",
+            "values": {
+              "course_code": "26ECSC309",
+              "course_name": "Deep Learning",
+              "category": "PC",
+              "credits": 4,
+              "serial_no": 4,
+              "printed_structure": "4-0-0",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 6,
+            "code": "25ECSW301",
+            "values": {
+              "course_code": "25ECSW301",
+              "course_name": "Mini Project",
+              "category": "PW",
+              "credits": 3,
+              "serial_no": 5,
+              "printed_structure": "0-0-3",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 7,
+            "code": "26ECP309",
+            "values": {
+              "course_code": "26ECP309",
+              "course_name": "Deep Learning Lab",
+              "category": "PC",
+              "credits": 1.5,
+              "serial_no": 6,
+              "printed_structure": "0-0-1.5",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 8,
+            "code": "XXECSE3XX",
+            "values": {
+              "course_code": "XXECSE3XX",
+              "course_name": "Professional Elective-1",
+              "category": "PE",
+              "credits": 3,
+              "serial_no": 7,
+              "printed_structure": "3-0-0",
+              "elective_group": "PE1"
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 9,
+            "code": "23EHSA303",
+            "values": {
+              "course_code": "23EHSA303",
+              "course_name": "Arithmetical Thinking & Analytical Reasoning",
+              "category": "HSS",
+              "credits": 0,
+              "serial_no": 8,
+              "printed_structure": "0-0-0",
+              "elective_group": null
+            },
+            "subject_exists": true
+          }
+        ],
+        "changed": [],
+        "same": [],
+        "problems": [],
+        "not_in_file": [],
+        "counts": {
+          "new": 8,
+          "changed": 0,
+          "same": 0,
+          "problems": 0
+        }
+      },
+      "applied_at": "2026-11-24T15:24:04.958Z",
+      "term_id": null,
+      "id": 5,
+      "version": 2,
+      "created_at": "2026-11-24T15:24:04.820Z",
+      "updated_at": "2026-11-24T15:24:04.964Z"
+    },
+    "6": {
+      "kind": "CURRICULUM",
+      "dept_id": 1,
+      "semester_id": 3,
+      "printed_notation": "CREDIT_UNITS",
+      "filename": "09_curriculum_sem7.csv",
+      "uploaded_by": 1,
+      "content_sha256": "f25a2464d83d6ccd8df0007cafd8bf49cdef419fbd5706ede05ccc1d04217a95",
+      "status": "APPLIED",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "serial",
+        "course_code",
+        "course_name",
+        "category",
+        "printed_structure",
+        "credits",
+        "elective_group"
+      ],
+      "rows": [
+        [
+          "serial",
+          "course_code",
+          "course_name",
+          "category",
+          "printed_structure",
+          "credits",
+          "elective_group"
+        ],
+        [
+          "1",
+          "25ECSC404",
+          "Full Stack Web Development",
+          "PC",
+          "1-0-2",
+          "3",
+          ""
+        ],
+        [
+          "2",
+          "25ECSC405",
+          "Multicore Architecture and Programming",
+          "PC",
+          "3-0-0",
+          "3",
+          ""
+        ],
+        [
+          "3",
+          "TESTPE4S7",
+          "Professional Elective-4 (TEST PLACEHOLDER - replace with official course)",
+          "PE",
+          "3-0-0",
+          "3",
+          "PE4"
+        ],
+        [
+          "4",
+          "TESTPE5S7",
+          "Professional Elective-5 (TEST PLACEHOLDER - replace with official course)",
+          "PE",
+          "3-0-0",
+          "3",
+          "PE5"
+        ],
+        [
+          "5",
+          "20ECSW401",
+          "Senior Design Project",
+          "PW",
+          "0-0-6",
+          "6",
+          ""
+        ],
+        [
+          "6",
+          "15EHSA401",
+          "CIPE & EVS (Audit)",
+          "HSS",
+          "0-0-0",
+          "0",
+          ""
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "serial_no",
+          "1": "course_code",
+          "2": "course_name",
+          "3": "category",
+          "4": "printed_structure",
+          "5": "credits",
+          "6": "elective_group"
+        }
+      },
+      "preview": {
+        "new": [
+          {
+            "row": 2,
+            "code": "25ECSC404",
+            "values": {
+              "course_code": "25ECSC404",
+              "course_name": "Full Stack Web Development",
+              "category": "PC",
+              "credits": 3,
+              "serial_no": 1,
+              "printed_structure": "1-0-2",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 3,
+            "code": "25ECSC405",
+            "values": {
+              "course_code": "25ECSC405",
+              "course_name": "Multicore Architecture and Programming",
+              "category": "PC",
+              "credits": 3,
+              "serial_no": 2,
+              "printed_structure": "3-0-0",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 4,
+            "code": "TESTPE4S7",
+            "values": {
+              "course_code": "TESTPE4S7",
+              "course_name": "Professional Elective-4 (TEST PLACEHOLDER - replace with official course)",
+              "category": "PE",
+              "credits": 3,
+              "serial_no": 3,
+              "printed_structure": "3-0-0",
+              "elective_group": "PE4"
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 5,
+            "code": "TESTPE5S7",
+            "values": {
+              "course_code": "TESTPE5S7",
+              "course_name": "Professional Elective-5 (TEST PLACEHOLDER - replace with official course)",
+              "category": "PE",
+              "credits": 3,
+              "serial_no": 4,
+              "printed_structure": "3-0-0",
+              "elective_group": "PE5"
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 6,
+            "code": "20ECSW401",
+            "values": {
+              "course_code": "20ECSW401",
+              "course_name": "Senior Design Project",
+              "category": "PW",
+              "credits": 6,
+              "serial_no": 5,
+              "printed_structure": "0-0-6",
+              "elective_group": null
+            },
+            "subject_exists": true
+          },
+          {
+            "row": 7,
+            "code": "15EHSA401",
+            "values": {
+              "course_code": "15EHSA401",
+              "course_name": "CIPE & EVS (Audit)",
+              "category": "HSS",
+              "credits": 0,
+              "serial_no": 6,
+              "printed_structure": "0-0-0",
+              "elective_group": null
+            },
+            "subject_exists": true
+          }
+        ],
+        "changed": [],
+        "same": [],
+        "problems": [],
+        "not_in_file": [],
+        "counts": {
+          "new": 6,
+          "changed": 0,
+          "same": 0,
+          "problems": 0
+        }
+      },
+      "applied_at": "2026-11-24T15:24:05.348Z",
+      "term_id": null,
+      "id": 6,
+      "version": 2,
+      "created_at": "2026-11-24T15:24:05.170Z",
+      "updated_at": "2026-11-24T15:24:05.353Z"
+    },
+    "7": {
+      "kind": "STUDENTS",
+      "dept_id": 1,
+      "term_id": 1,
+      "semester_id": 1,
+      "filename": "students_sem3.csv",
+      "uploaded_by": 1,
+      "content_sha256": "2616142f34b2574ac73f7ea7e05030eeb9295c193ed7fe954ad2cfa0fa5c3d99",
+      "status": "APPLIED",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "roll_no",
+        "name",
+        "division"
+      ],
+      "rows": [
+        [
+          "roll_no",
+          "name",
+          "division"
+        ],
+        [
+          "CS25A001",
+          "Pooja Salian",
+          "A"
+        ],
+        [
+          "CS25A002",
+          "Aditi Desai",
+          "A"
+        ],
+        [
+          "CS25A003",
+          "Kavya Hegde",
+          "A"
+        ],
+        [
+          "CS25A004",
+          "Ishita Pawar",
+          "A"
+        ],
+        [
+          "CS25B001",
+          "Arjun Kulkarni",
+          "B"
+        ],
+        [
+          "CS25B002",
+          "Nikhil Rao",
+          "B"
+        ],
+        [
+          "CS25B003",
+          "Aarav Shetty",
+          "B"
+        ],
+        [
+          "CS25B004",
+          "Rohan Shah",
+          "B"
+        ],
+        [
+          "CS25C001",
+          "Aditi Patil",
+          "C"
+        ],
+        [
+          "CS25C002",
+          "Kavya Joshi",
+          "C"
+        ],
+        [
+          "CS25C003",
+          "Ishita Naik",
+          "C"
+        ],
+        [
+          "CS25C004",
+          "Ananya Gowda",
+          "C"
+        ],
+        [
+          "CS25D001",
+          "Nikhil Desai",
+          "D"
+        ],
+        [
+          "CS25D002",
+          "Aarav Hegde",
+          "D"
+        ],
+        [
+          "CS25D003",
+          "Rohan Pawar",
+          "D"
+        ],
+        [
+          "CS25D004",
+          "Vihaan Bhat",
+          "D"
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "roll_no",
+          "1": "name",
+          "2": "division"
+        }
+      },
+      "preview": {
+        "new": [
+          {
+            "row": 2,
+            "roll_no": "CS25A001",
+            "values": {
+              "roll_no": "CS25A001",
+              "name": "Pooja Salian",
+              "section_id": 1,
+              "division": "A"
+            }
+          },
+          {
+            "row": 3,
+            "roll_no": "CS25A002",
+            "values": {
+              "roll_no": "CS25A002",
+              "name": "Aditi Desai",
+              "section_id": 1,
+              "division": "A"
+            }
+          },
+          {
+            "row": 4,
+            "roll_no": "CS25A003",
+            "values": {
+              "roll_no": "CS25A003",
+              "name": "Kavya Hegde",
+              "section_id": 1,
+              "division": "A"
+            }
+          },
+          {
+            "row": 5,
+            "roll_no": "CS25A004",
+            "values": {
+              "roll_no": "CS25A004",
+              "name": "Ishita Pawar",
+              "section_id": 1,
+              "division": "A"
+            }
+          },
+          {
+            "row": 6,
+            "roll_no": "CS25B001",
+            "values": {
+              "roll_no": "CS25B001",
+              "name": "Arjun Kulkarni",
+              "section_id": 2,
+              "division": "B"
+            }
+          },
+          {
+            "row": 7,
+            "roll_no": "CS25B002",
+            "values": {
+              "roll_no": "CS25B002",
+              "name": "Nikhil Rao",
+              "section_id": 2,
+              "division": "B"
+            }
+          },
+          {
+            "row": 8,
+            "roll_no": "CS25B003",
+            "values": {
+              "roll_no": "CS25B003",
+              "name": "Aarav Shetty",
+              "section_id": 2,
+              "division": "B"
+            }
+          },
+          {
+            "row": 9,
+            "roll_no": "CS25B004",
+            "values": {
+              "roll_no": "CS25B004",
+              "name": "Rohan Shah",
+              "section_id": 2,
+              "division": "B"
+            }
+          },
+          {
+            "row": 10,
+            "roll_no": "CS25C001",
+            "values": {
+              "roll_no": "CS25C001",
+              "name": "Aditi Patil",
+              "section_id": 3,
+              "division": "C"
+            }
+          },
+          {
+            "row": 11,
+            "roll_no": "CS25C002",
+            "values": {
+              "roll_no": "CS25C002",
+              "name": "Kavya Joshi",
+              "section_id": 3,
+              "division": "C"
+            }
+          },
+          {
+            "row": 12,
+            "roll_no": "CS25C003",
+            "values": {
+              "roll_no": "CS25C003",
+              "name": "Ishita Naik",
+              "section_id": 3,
+              "division": "C"
+            }
+          },
+          {
+            "row": 13,
+            "roll_no": "CS25C004",
+            "values": {
+              "roll_no": "CS25C004",
+              "name": "Ananya Gowda",
+              "section_id": 3,
+              "division": "C"
+            }
+          },
+          {
+            "row": 14,
+            "roll_no": "CS25D001",
+            "values": {
+              "roll_no": "CS25D001",
+              "name": "Nikhil Desai",
+              "section_id": 4,
+              "division": "D"
+            }
+          },
+          {
+            "row": 15,
+            "roll_no": "CS25D002",
+            "values": {
+              "roll_no": "CS25D002",
+              "name": "Aarav Hegde",
+              "section_id": 4,
+              "division": "D"
+            }
+          },
+          {
+            "row": 16,
+            "roll_no": "CS25D003",
+            "values": {
+              "roll_no": "CS25D003",
+              "name": "Rohan Pawar",
+              "section_id": 4,
+              "division": "D"
+            }
+          },
+          {
+            "row": 17,
+            "roll_no": "CS25D004",
+            "values": {
+              "roll_no": "CS25D004",
+              "name": "Vihaan Bhat",
+              "section_id": 4,
+              "division": "D"
+            }
+          }
+        ],
+        "changed": [],
+        "same": [],
+        "problems": [],
+        "not_in_file": [],
+        "counts": {
+          "new": 16,
+          "changed": 0,
+          "same": 0,
+          "problems": 0
+        }
+      },
+      "applied_at": "2026-11-24T15:25:27.698Z",
+      "printed_notation": null,
+      "id": 7,
+      "version": 2,
+      "created_at": "2026-11-24T15:25:15.585Z",
+      "updated_at": "2026-11-24T15:25:27.700Z"
+    },
+    "8": {
+      "kind": "STUDENTS",
+      "dept_id": 1,
+      "term_id": 1,
+      "semester_id": 2,
+      "filename": "students_sem5.csv",
+      "uploaded_by": 1,
+      "content_sha256": "86d2da7970dd0333b26f9a3ad2305a8f4cbe1a5c3c54eab409945efadb92d884",
+      "status": "APPLIED",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "roll_no",
+        "name",
+        "division"
+      ],
+      "rows": [
+        [
+          "roll_no",
+          "name",
+          "division"
+        ],
+        [
+          "CS24A001",
+          "Ishita Naik",
+          "A"
+        ],
+        [
+          "CS24A002",
+          "Ananya Gowda",
+          "A"
+        ],
+        [
+          "CS24A003",
+          "Sanjana Mane",
+          "A"
+        ],
+        [
+          "CS24A004",
+          "Meera Kulkarni",
+          "A"
+        ],
+        [
+          "CS24B001",
+          "Rohan Pawar",
+          "B"
+        ],
+        [
+          "CS24B002",
+          "Vihaan Bhat",
+          "B"
+        ],
+        [
+          "CS24B003",
+          "Aditya Kumar",
+          "B"
+        ],
+        [
+          "CS24B004",
+          "Kiran Patil",
+          "B"
+        ],
+        [
+          "CS24C001",
+          "Ananya Shah",
+          "C"
+        ],
+        [
+          "CS24C002",
+          "Sanjana Jadhav",
+          "C"
+        ],
+        [
+          "CS24C003",
+          "Meera Salian",
+          "C"
+        ],
+        [
+          "CS24C004",
+          "Neha Desai",
+          "C"
+        ],
+        [
+          "CS24D001",
+          "Vihaan Gowda",
+          "D"
+        ],
+        [
+          "CS24D002",
+          "Aditya Mane",
+          "D"
+        ],
+        [
+          "CS24D003",
+          "Kiran Kulkarni",
+          "D"
+        ],
+        [
+          "CS24D004",
+          "Rahul Rao",
+          "D"
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "roll_no",
+          "1": "name",
+          "2": "division"
+        }
+      },
+      "preview": {
+        "new": [
+          {
+            "row": 2,
+            "roll_no": "CS24A001",
+            "values": {
+              "roll_no": "CS24A001",
+              "name": "Ishita Naik",
+              "section_id": 5,
+              "division": "A"
+            }
+          },
+          {
+            "row": 3,
+            "roll_no": "CS24A002",
+            "values": {
+              "roll_no": "CS24A002",
+              "name": "Ananya Gowda",
+              "section_id": 5,
+              "division": "A"
+            }
+          },
+          {
+            "row": 4,
+            "roll_no": "CS24A003",
+            "values": {
+              "roll_no": "CS24A003",
+              "name": "Sanjana Mane",
+              "section_id": 5,
+              "division": "A"
+            }
+          },
+          {
+            "row": 5,
+            "roll_no": "CS24A004",
+            "values": {
+              "roll_no": "CS24A004",
+              "name": "Meera Kulkarni",
+              "section_id": 5,
+              "division": "A"
+            }
+          },
+          {
+            "row": 6,
+            "roll_no": "CS24B001",
+            "values": {
+              "roll_no": "CS24B001",
+              "name": "Rohan Pawar",
+              "section_id": 6,
+              "division": "B"
+            }
+          },
+          {
+            "row": 7,
+            "roll_no": "CS24B002",
+            "values": {
+              "roll_no": "CS24B002",
+              "name": "Vihaan Bhat",
+              "section_id": 6,
+              "division": "B"
+            }
+          },
+          {
+            "row": 8,
+            "roll_no": "CS24B003",
+            "values": {
+              "roll_no": "CS24B003",
+              "name": "Aditya Kumar",
+              "section_id": 6,
+              "division": "B"
+            }
+          },
+          {
+            "row": 9,
+            "roll_no": "CS24B004",
+            "values": {
+              "roll_no": "CS24B004",
+              "name": "Kiran Patil",
+              "section_id": 6,
+              "division": "B"
+            }
+          },
+          {
+            "row": 10,
+            "roll_no": "CS24C001",
+            "values": {
+              "roll_no": "CS24C001",
+              "name": "Ananya Shah",
+              "section_id": 7,
+              "division": "C"
+            }
+          },
+          {
+            "row": 11,
+            "roll_no": "CS24C002",
+            "values": {
+              "roll_no": "CS24C002",
+              "name": "Sanjana Jadhav",
+              "section_id": 7,
+              "division": "C"
+            }
+          },
+          {
+            "row": 12,
+            "roll_no": "CS24C003",
+            "values": {
+              "roll_no": "CS24C003",
+              "name": "Meera Salian",
+              "section_id": 7,
+              "division": "C"
+            }
+          },
+          {
+            "row": 13,
+            "roll_no": "CS24C004",
+            "values": {
+              "roll_no": "CS24C004",
+              "name": "Neha Desai",
+              "section_id": 7,
+              "division": "C"
+            }
+          },
+          {
+            "row": 14,
+            "roll_no": "CS24D001",
+            "values": {
+              "roll_no": "CS24D001",
+              "name": "Vihaan Gowda",
+              "section_id": 8,
+              "division": "D"
+            }
+          },
+          {
+            "row": 15,
+            "roll_no": "CS24D002",
+            "values": {
+              "roll_no": "CS24D002",
+              "name": "Aditya Mane",
+              "section_id": 8,
+              "division": "D"
+            }
+          },
+          {
+            "row": 16,
+            "roll_no": "CS24D003",
+            "values": {
+              "roll_no": "CS24D003",
+              "name": "Kiran Kulkarni",
+              "section_id": 8,
+              "division": "D"
+            }
+          },
+          {
+            "row": 17,
+            "roll_no": "CS24D004",
+            "values": {
+              "roll_no": "CS24D004",
+              "name": "Rahul Rao",
+              "section_id": 8,
+              "division": "D"
+            }
+          }
+        ],
+        "changed": [],
+        "same": [],
+        "problems": [],
+        "not_in_file": [],
+        "counts": {
+          "new": 16,
+          "changed": 0,
+          "same": 0,
+          "problems": 0
+        }
+      },
+      "applied_at": "2026-11-24T15:25:28.216Z",
+      "printed_notation": null,
+      "id": 8,
+      "version": 2,
+      "created_at": "2026-11-24T15:25:27.965Z",
+      "updated_at": "2026-11-24T15:25:28.218Z"
+    },
+    "9": {
+      "kind": "STUDENTS",
+      "dept_id": 1,
+      "term_id": 1,
+      "semester_id": 3,
+      "filename": "students_sem7.csv",
+      "uploaded_by": 1,
+      "content_sha256": "b209ccad08820f46475251751a08ab77ae1459665528f731a27818bc035e9eec",
+      "status": "APPLIED",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "roll_no",
+        "name",
+        "division"
+      ],
+      "rows": [
+        [
+          "roll_no",
+          "name",
+          "division"
+        ],
+        [
+          "CS23A001",
+          "Meera Salian",
+          "A"
+        ],
+        [
+          "CS23A002",
+          "Neha Desai",
+          "A"
+        ],
+        [
+          "CS23A003",
+          "Pooja Hegde",
+          "A"
+        ],
+        [
+          "CS23A004",
+          "Aditi Pawar",
+          "A"
+        ],
+        [
+          "CS23B001",
+          "Kiran Kulkarni",
+          "B"
+        ],
+        [
+          "CS23B002",
+          "Rahul Rao",
+          "B"
+        ],
+        [
+          "CS23B003",
+          "Arjun Shetty",
+          "B"
+        ],
+        [
+          "CS23B004",
+          "Nikhil Shah",
+          "B"
+        ],
+        [
+          "CS23C001",
+          "Neha Patil",
+          "C"
+        ],
+        [
+          "CS23C002",
+          "Pooja Joshi",
+          "C"
+        ],
+        [
+          "CS23C003",
+          "Aditi Naik",
+          "C"
+        ],
+        [
+          "CS23C004",
+          "Kavya Gowda",
+          "C"
+        ],
+        [
+          "CS23D001",
+          "Rahul Desai",
+          "D"
+        ],
+        [
+          "CS23D002",
+          "Arjun Hegde",
+          "D"
+        ],
+        [
+          "CS23D003",
+          "Nikhil Pawar",
+          "D"
+        ],
+        [
+          "CS23D004",
+          "Aarav Bhat",
+          "D"
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "roll_no",
+          "1": "name",
+          "2": "division"
+        }
+      },
+      "preview": {
+        "new": [
+          {
+            "row": 2,
+            "roll_no": "CS23A001",
+            "values": {
+              "roll_no": "CS23A001",
+              "name": "Meera Salian",
+              "section_id": 9,
+              "division": "A"
+            }
+          },
+          {
+            "row": 3,
+            "roll_no": "CS23A002",
+            "values": {
+              "roll_no": "CS23A002",
+              "name": "Neha Desai",
+              "section_id": 9,
+              "division": "A"
+            }
+          },
+          {
+            "row": 4,
+            "roll_no": "CS23A003",
+            "values": {
+              "roll_no": "CS23A003",
+              "name": "Pooja Hegde",
+              "section_id": 9,
+              "division": "A"
+            }
+          },
+          {
+            "row": 5,
+            "roll_no": "CS23A004",
+            "values": {
+              "roll_no": "CS23A004",
+              "name": "Aditi Pawar",
+              "section_id": 9,
+              "division": "A"
+            }
+          },
+          {
+            "row": 6,
+            "roll_no": "CS23B001",
+            "values": {
+              "roll_no": "CS23B001",
+              "name": "Kiran Kulkarni",
+              "section_id": 10,
+              "division": "B"
+            }
+          },
+          {
+            "row": 7,
+            "roll_no": "CS23B002",
+            "values": {
+              "roll_no": "CS23B002",
+              "name": "Rahul Rao",
+              "section_id": 10,
+              "division": "B"
+            }
+          },
+          {
+            "row": 8,
+            "roll_no": "CS23B003",
+            "values": {
+              "roll_no": "CS23B003",
+              "name": "Arjun Shetty",
+              "section_id": 10,
+              "division": "B"
+            }
+          },
+          {
+            "row": 9,
+            "roll_no": "CS23B004",
+            "values": {
+              "roll_no": "CS23B004",
+              "name": "Nikhil Shah",
+              "section_id": 10,
+              "division": "B"
+            }
+          },
+          {
+            "row": 10,
+            "roll_no": "CS23C001",
+            "values": {
+              "roll_no": "CS23C001",
+              "name": "Neha Patil",
+              "section_id": 11,
+              "division": "C"
+            }
+          },
+          {
+            "row": 11,
+            "roll_no": "CS23C002",
+            "values": {
+              "roll_no": "CS23C002",
+              "name": "Pooja Joshi",
+              "section_id": 11,
+              "division": "C"
+            }
+          },
+          {
+            "row": 12,
+            "roll_no": "CS23C003",
+            "values": {
+              "roll_no": "CS23C003",
+              "name": "Aditi Naik",
+              "section_id": 11,
+              "division": "C"
+            }
+          },
+          {
+            "row": 13,
+            "roll_no": "CS23C004",
+            "values": {
+              "roll_no": "CS23C004",
+              "name": "Kavya Gowda",
+              "section_id": 11,
+              "division": "C"
+            }
+          },
+          {
+            "row": 14,
+            "roll_no": "CS23D001",
+            "values": {
+              "roll_no": "CS23D001",
+              "name": "Rahul Desai",
+              "section_id": 12,
+              "division": "D"
+            }
+          },
+          {
+            "row": 15,
+            "roll_no": "CS23D002",
+            "values": {
+              "roll_no": "CS23D002",
+              "name": "Arjun Hegde",
+              "section_id": 12,
+              "division": "D"
+            }
+          },
+          {
+            "row": 16,
+            "roll_no": "CS23D003",
+            "values": {
+              "roll_no": "CS23D003",
+              "name": "Nikhil Pawar",
+              "section_id": 12,
+              "division": "D"
+            }
+          },
+          {
+            "row": 17,
+            "roll_no": "CS23D004",
+            "values": {
+              "roll_no": "CS23D004",
+              "name": "Aarav Bhat",
+              "section_id": 12,
+              "division": "D"
+            }
+          }
+        ],
+        "changed": [],
+        "same": [],
+        "problems": [],
+        "not_in_file": [],
+        "counts": {
+          "new": 16,
+          "changed": 0,
+          "same": 0,
+          "problems": 0
+        }
+      },
+      "applied_at": "2026-11-24T15:25:28.582Z",
+      "printed_notation": null,
+      "id": 9,
+      "version": 2,
+      "created_at": "2026-11-24T15:25:28.430Z",
+      "updated_at": "2026-11-24T15:25:28.584Z"
+    },
+    "10": {
+      "kind": "ELECTIVE_CHOICES",
+      "dept_id": 1,
+      "term_id": 1,
+      "semester_id": 2,
+      "filename": "11_elective_choices_sem5.csv",
+      "uploaded_by": 1,
+      "content_sha256": "659619d9a4b224ac5e74d9ed40106c8995ebe142b3fd4fc177de1a6e89d498e8",
+      "status": "APPLIED",
+      "sheet_name": "Sheet1",
+      "headers": [
+        "timestamp",
+        "roll_no",
+        "option_code",
+        "elective_group"
+      ],
+      "rows": [
+        [
+          "timestamp",
+          "roll_no",
+          "option_code",
+          "elective_group"
+        ],
+        [
+          "2026-11-02 09:01:00",
+          "CS24A001",
+          "25ECSE347",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:02:00",
+          "CS24A002",
+          "26ECSE346",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:03:00",
+          "CS24A003",
+          "25ECSE347",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:04:00",
+          "CS24A004",
+          "26ECSE346",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:05:00",
+          "CS24B001",
+          "26ECSE346",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:06:00",
+          "CS24B002",
+          "25ECSE347",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:07:00",
+          "CS24B003",
+          "26ECSE346",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:08:00",
+          "CS24B004",
+          "25ECSE347",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:09:00",
+          "CS24C001",
+          "25ECSE347",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:10:00",
+          "CS24C002",
+          "26ECSE346",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:11:00",
+          "CS24C003",
+          "25ECSE347",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:12:00",
+          "CS24C004",
+          "26ECSE346",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:13:00",
+          "CS24D001",
+          "26ECSE346",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:14:00",
+          "CS24D002",
+          "25ECSE347",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:15:00",
+          "CS24D003",
+          "26ECSE346",
+          "PE1"
+        ],
+        [
+          "2026-11-02 09:16:00",
+          "CS24D004",
+          "25ECSE347",
+          "PE1"
+        ]
+      ],
+      "mapping": {
+        "columns": {
+          "0": "timestamp",
+          "1": "roll_no",
+          "2": "option_code",
+          "3": "elective_group"
+        }
+      },
+      "preview": {
+        "assigned": [
+          {
+            "row": 2,
+            "roll_no": "CS24A001",
+            "option_code": "25ECSE347",
+            "group": "PE1",
+            "student_id": 17,
+            "option_id": 1,
+            "submitted_at": "2026-11-02 09:01:00"
+          },
+          {
+            "row": 3,
+            "roll_no": "CS24A002",
+            "option_code": "26ECSE346",
+            "group": "PE1",
+            "student_id": 18,
+            "option_id": 2,
+            "submitted_at": "2026-11-02 09:02:00"
+          },
+          {
+            "row": 4,
+            "roll_no": "CS24A003",
+            "option_code": "25ECSE347",
+            "group": "PE1",
+            "student_id": 19,
+            "option_id": 1,
+            "submitted_at": "2026-11-02 09:03:00"
+          },
+          {
+            "row": 5,
+            "roll_no": "CS24A004",
+            "option_code": "26ECSE346",
+            "group": "PE1",
+            "student_id": 20,
+            "option_id": 2,
+            "submitted_at": "2026-11-02 09:04:00"
+          },
+          {
+            "row": 6,
+            "roll_no": "CS24B001",
+            "option_code": "26ECSE346",
+            "group": "PE1",
+            "student_id": 21,
+            "option_id": 2,
+            "submitted_at": "2026-11-02 09:05:00"
+          },
+          {
+            "row": 7,
+            "roll_no": "CS24B002",
+            "option_code": "25ECSE347",
+            "group": "PE1",
+            "student_id": 22,
+            "option_id": 1,
+            "submitted_at": "2026-11-02 09:06:00"
+          },
+          {
+            "row": 8,
+            "roll_no": "CS24B003",
+            "option_code": "26ECSE346",
+            "group": "PE1",
+            "student_id": 23,
+            "option_id": 2,
+            "submitted_at": "2026-11-02 09:07:00"
+          },
+          {
+            "row": 9,
+            "roll_no": "CS24B004",
+            "option_code": "25ECSE347",
+            "group": "PE1",
+            "student_id": 24,
+            "option_id": 1,
+            "submitted_at": "2026-11-02 09:08:00"
+          },
+          {
+            "row": 10,
+            "roll_no": "CS24C001",
+            "option_code": "25ECSE347",
+            "group": "PE1",
+            "student_id": 25,
+            "option_id": 1,
+            "submitted_at": "2026-11-02 09:09:00"
+          },
+          {
+            "row": 11,
+            "roll_no": "CS24C002",
+            "option_code": "26ECSE346",
+            "group": "PE1",
+            "student_id": 26,
+            "option_id": 2,
+            "submitted_at": "2026-11-02 09:10:00"
+          },
+          {
+            "row": 12,
+            "roll_no": "CS24C003",
+            "option_code": "25ECSE347",
+            "group": "PE1",
+            "student_id": 27,
+            "option_id": 1,
+            "submitted_at": "2026-11-02 09:11:00"
+          },
+          {
+            "row": 13,
+            "roll_no": "CS24C004",
+            "option_code": "26ECSE346",
+            "group": "PE1",
+            "student_id": 28,
+            "option_id": 2,
+            "submitted_at": "2026-11-02 09:12:00"
+          },
+          {
+            "row": 14,
+            "roll_no": "CS24D001",
+            "option_code": "26ECSE346",
+            "group": "PE1",
+            "student_id": 29,
+            "option_id": 2,
+            "submitted_at": "2026-11-02 09:13:00"
+          },
+          {
+            "row": 15,
+            "roll_no": "CS24D002",
+            "option_code": "25ECSE347",
+            "group": "PE1",
+            "student_id": 30,
+            "option_id": 1,
+            "submitted_at": "2026-11-02 09:14:00"
+          },
+          {
+            "row": 16,
+            "roll_no": "CS24D003",
+            "option_code": "26ECSE346",
+            "group": "PE1",
+            "student_id": 31,
+            "option_id": 2,
+            "submitted_at": "2026-11-02 09:15:00"
+          },
+          {
+            "row": 17,
+            "roll_no": "CS24D004",
+            "option_code": "25ECSE347",
+            "group": "PE1",
+            "student_id": 32,
+            "option_id": 1,
+            "submitted_at": "2026-11-02 09:16:00"
+          }
+        ],
+        "full": [],
+        "duplicate": [],
+        "problems": [],
+        "seats_left": [
+          {
+            "option_code": "25ECSE347",
+            "group": "PE1",
+            "seats": null,
+            "taken": 8,
+            "left": null
+          },
+          {
+            "option_code": "26ECSE346",
+            "group": "PE1",
+            "seats": null,
+            "taken": 8,
+            "left": null
+          }
+        ],
+        "counts": {
+          "assigned": 16,
+          "full": 0,
+          "duplicate": 0,
+          "problems": 0
+        }
+      },
+      "applied_at": "2026-11-24T15:25:40.140Z",
+      "printed_notation": null,
+      "id": 10,
+      "version": 2,
+      "created_at": "2026-11-24T15:25:34.522Z",
+      "updated_at": "2026-11-24T15:25:40.144Z"
+    }
+  }
+}

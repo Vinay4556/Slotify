@@ -1,0 +1,937 @@
+{
+  "format": 1,
+  "table": "notifications",
+  "seq": 93,
+  "rows": {
+    "1": {
+      "user_id": 2,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "2": {
+      "user_id": 3,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 2,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "3": {
+      "user_id": 4,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 3,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "4": {
+      "user_id": 5,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 4,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "5": {
+      "user_id": 6,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 5,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "6": {
+      "user_id": 7,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 6,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "7": {
+      "user_id": 8,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 7,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "8": {
+      "user_id": 9,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 8,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "9": {
+      "user_id": 10,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 9,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "10": {
+      "user_id": 11,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 10,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "11": {
+      "user_id": 12,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 11,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "12": {
+      "user_id": 13,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 12,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "13": {
+      "user_id": 14,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 13,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "14": {
+      "user_id": 15,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 14,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "15": {
+      "user_id": 16,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 15,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "16": {
+      "user_id": 17,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 16,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "17": {
+      "user_id": 18,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 17,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "18": {
+      "user_id": 19,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 18,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "19": {
+      "user_id": 20,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 19,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "20": {
+      "user_id": 21,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 20,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "21": {
+      "user_id": 22,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 21,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "22": {
+      "user_id": 23,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 22,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "23": {
+      "user_id": 24,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 23,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "24": {
+      "user_id": 25,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 24,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "25": {
+      "user_id": 26,
+      "kind": "SUBJECT_FORM_OPEN",
+      "message": "The faculty subject information form is open. Select the subjects you can teach this term.",
+      "read": false,
+      "id": 25,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.844Z",
+      "updated_at": "2026-11-25T05:00:41.844Z"
+    },
+    "26": {
+      "user_id": 2,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 26,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "27": {
+      "user_id": 13,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 27,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "28": {
+      "user_id": 25,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 28,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "29": {
+      "user_id": 9,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 29,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "30": {
+      "user_id": 14,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 30,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "31": {
+      "user_id": 26,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 31,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "32": {
+      "user_id": 5,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 32,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "33": {
+      "user_id": 3,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 33,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "34": {
+      "user_id": 4,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 34,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "35": {
+      "user_id": 11,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 35,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "36": {
+      "user_id": 16,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 36,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "37": {
+      "user_id": 15,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 37,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "38": {
+      "user_id": 7,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 38,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "39": {
+      "user_id": 19,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 39,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "40": {
+      "user_id": 18,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 40,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "41": {
+      "user_id": 21,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 41,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "42": {
+      "user_id": 17,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 42,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.063Z",
+      "updated_at": "2026-11-25T06:10:26.063Z"
+    },
+    "43": {
+      "user_id": 22,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 43,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "44": {
+      "user_id": 20,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 44,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "45": {
+      "user_id": 8,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 45,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "46": {
+      "user_id": 27,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 46,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "47": {
+      "user_id": 28,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 47,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "48": {
+      "user_id": 29,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 48,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "49": {
+      "user_id": 30,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 49,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "50": {
+      "user_id": 31,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 50,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "51": {
+      "user_id": 32,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 51,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "52": {
+      "user_id": 33,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 52,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "53": {
+      "user_id": 34,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 53,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "54": {
+      "user_id": 35,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 54,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "55": {
+      "user_id": 36,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 55,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "56": {
+      "user_id": 37,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 56,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "57": {
+      "user_id": 38,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 57,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "58": {
+      "user_id": 39,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 58,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "59": {
+      "user_id": 40,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 59,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "60": {
+      "user_id": 41,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 60,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "61": {
+      "user_id": 42,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 61,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "62": {
+      "user_id": 43,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 62,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "63": {
+      "user_id": 44,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 63,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "64": {
+      "user_id": 45,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 64,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "65": {
+      "user_id": 46,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 65,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "66": {
+      "user_id": 47,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 66,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "67": {
+      "user_id": 48,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 67,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "68": {
+      "user_id": 49,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 68,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "69": {
+      "user_id": 50,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 69,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "70": {
+      "user_id": 51,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 70,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "71": {
+      "user_id": 52,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 71,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "72": {
+      "user_id": 53,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 72,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "73": {
+      "user_id": 54,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 73,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "74": {
+      "user_id": 55,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 74,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "75": {
+      "user_id": 56,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 75,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "76": {
+      "user_id": 57,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 76,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "77": {
+      "user_id": 58,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 77,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "78": {
+      "user_id": 59,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 78,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "79": {
+      "user_id": 60,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 79,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "80": {
+      "user_id": 61,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 80,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.064Z",
+      "updated_at": "2026-11-25T06:10:26.064Z"
+    },
+    "81": {
+      "user_id": 62,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 81,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.065Z",
+      "updated_at": "2026-11-25T06:10:26.065Z"
+    },
+    "82": {
+      "user_id": 63,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 82,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.065Z",
+      "updated_at": "2026-11-25T06:10:26.065Z"
+    },
+    "83": {
+      "user_id": 64,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 83,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.065Z",
+      "updated_at": "2026-11-25T06:10:26.065Z"
+    },
+    "84": {
+      "user_id": 65,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 84,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.065Z",
+      "updated_at": "2026-11-25T06:10:26.065Z"
+    },
+    "85": {
+      "user_id": 66,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 85,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.065Z",
+      "updated_at": "2026-11-25T06:10:26.065Z"
+    },
+    "86": {
+      "user_id": 67,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 86,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.065Z",
+      "updated_at": "2026-11-25T06:10:26.065Z"
+    },
+    "87": {
+      "user_id": 68,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 87,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.065Z",
+      "updated_at": "2026-11-25T06:10:26.065Z"
+    },
+    "88": {
+      "user_id": 69,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 88,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.065Z",
+      "updated_at": "2026-11-25T06:10:26.065Z"
+    },
+    "89": {
+      "user_id": 70,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 89,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.065Z",
+      "updated_at": "2026-11-25T06:10:26.065Z"
+    },
+    "90": {
+      "user_id": 71,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 90,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.065Z",
+      "updated_at": "2026-11-25T06:10:26.065Z"
+    },
+    "91": {
+      "user_id": 72,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 91,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.065Z",
+      "updated_at": "2026-11-25T06:10:26.065Z"
+    },
+    "92": {
+      "user_id": 73,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 92,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.065Z",
+      "updated_at": "2026-11-25T06:10:26.065Z"
+    },
+    "93": {
+      "user_id": 74,
+      "kind": "TIMETABLE_PUBLISHED",
+      "message": "The timetable for the term is published from 2026-11-25. Please check your classes.",
+      "read": false,
+      "id": 93,
+      "version": 1,
+      "created_at": "2026-11-25T06:10:26.065Z",
+      "updated_at": "2026-11-25T06:10:26.065Z"
+    }
+  }
+}

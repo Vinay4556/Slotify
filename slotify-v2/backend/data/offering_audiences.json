@@ -1,0 +1,943 @@
+{
+  "format": 1,
+  "table": "offering_audiences",
+  "seq": 104,
+  "rows": {
+    "1": {
+      "offering_id": 1,
+      "section_id": 1,
+      "batch_id": null,
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.195Z",
+      "updated_at": "2026-11-24T15:44:27.195Z"
+    },
+    "2": {
+      "offering_id": 1,
+      "section_id": 2,
+      "batch_id": null,
+      "id": 2,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.245Z",
+      "updated_at": "2026-11-24T15:44:27.245Z"
+    },
+    "3": {
+      "offering_id": 1,
+      "section_id": 3,
+      "batch_id": null,
+      "id": 3,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.287Z",
+      "updated_at": "2026-11-24T15:44:27.287Z"
+    },
+    "4": {
+      "offering_id": 1,
+      "section_id": 4,
+      "batch_id": null,
+      "id": 4,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.329Z",
+      "updated_at": "2026-11-24T15:44:27.329Z"
+    },
+    "5": {
+      "offering_id": 2,
+      "section_id": 1,
+      "batch_id": null,
+      "id": 5,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.428Z",
+      "updated_at": "2026-11-24T15:44:27.428Z"
+    },
+    "6": {
+      "offering_id": 2,
+      "section_id": 2,
+      "batch_id": null,
+      "id": 6,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.474Z",
+      "updated_at": "2026-11-24T15:44:27.474Z"
+    },
+    "7": {
+      "offering_id": 2,
+      "section_id": 3,
+      "batch_id": null,
+      "id": 7,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.514Z",
+      "updated_at": "2026-11-24T15:44:27.514Z"
+    },
+    "8": {
+      "offering_id": 2,
+      "section_id": 4,
+      "batch_id": null,
+      "id": 8,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.558Z",
+      "updated_at": "2026-11-24T15:44:27.558Z"
+    },
+    "9": {
+      "offering_id": 3,
+      "section_id": 1,
+      "batch_id": null,
+      "id": 9,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.663Z",
+      "updated_at": "2026-11-24T15:44:27.663Z"
+    },
+    "10": {
+      "offering_id": 3,
+      "section_id": 2,
+      "batch_id": null,
+      "id": 10,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.710Z",
+      "updated_at": "2026-11-24T15:44:27.710Z"
+    },
+    "11": {
+      "offering_id": 3,
+      "section_id": 3,
+      "batch_id": null,
+      "id": 11,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.759Z",
+      "updated_at": "2026-11-24T15:44:27.759Z"
+    },
+    "12": {
+      "offering_id": 3,
+      "section_id": 4,
+      "batch_id": null,
+      "id": 12,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.800Z",
+      "updated_at": "2026-11-24T15:44:27.800Z"
+    },
+    "13": {
+      "offering_id": 4,
+      "section_id": 1,
+      "batch_id": null,
+      "id": 13,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.915Z",
+      "updated_at": "2026-11-24T15:44:27.915Z"
+    },
+    "14": {
+      "offering_id": 4,
+      "section_id": 2,
+      "batch_id": null,
+      "id": 14,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.957Z",
+      "updated_at": "2026-11-24T15:44:27.957Z"
+    },
+    "15": {
+      "offering_id": 4,
+      "section_id": 3,
+      "batch_id": null,
+      "id": 15,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:27.999Z",
+      "updated_at": "2026-11-24T15:44:27.999Z"
+    },
+    "16": {
+      "offering_id": 4,
+      "section_id": 4,
+      "batch_id": null,
+      "id": 16,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.043Z",
+      "updated_at": "2026-11-24T15:44:28.043Z"
+    },
+    "17": {
+      "offering_id": 5,
+      "section_id": 1,
+      "batch_id": null,
+      "id": 17,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.148Z",
+      "updated_at": "2026-11-24T15:44:28.148Z"
+    },
+    "18": {
+      "offering_id": 5,
+      "section_id": 2,
+      "batch_id": null,
+      "id": 18,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.191Z",
+      "updated_at": "2026-11-24T15:44:28.191Z"
+    },
+    "19": {
+      "offering_id": 5,
+      "section_id": 3,
+      "batch_id": null,
+      "id": 19,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.242Z",
+      "updated_at": "2026-11-24T15:44:28.242Z"
+    },
+    "20": {
+      "offering_id": 5,
+      "section_id": 4,
+      "batch_id": null,
+      "id": 20,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.290Z",
+      "updated_at": "2026-11-24T15:44:28.290Z"
+    },
+    "21": {
+      "offering_id": 6,
+      "section_id": 1,
+      "batch_id": null,
+      "id": 21,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.380Z",
+      "updated_at": "2026-11-24T15:44:28.380Z"
+    },
+    "22": {
+      "offering_id": 6,
+      "section_id": 2,
+      "batch_id": null,
+      "id": 22,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.424Z",
+      "updated_at": "2026-11-24T15:44:28.424Z"
+    },
+    "23": {
+      "offering_id": 6,
+      "section_id": 3,
+      "batch_id": null,
+      "id": 23,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.496Z",
+      "updated_at": "2026-11-24T15:44:28.496Z"
+    },
+    "24": {
+      "offering_id": 6,
+      "section_id": 4,
+      "batch_id": null,
+      "id": 24,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.534Z",
+      "updated_at": "2026-11-24T15:44:28.534Z"
+    },
+    "25": {
+      "offering_id": 7,
+      "section_id": 1,
+      "batch_id": null,
+      "id": 25,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.636Z",
+      "updated_at": "2026-11-24T15:44:28.636Z"
+    },
+    "26": {
+      "offering_id": 7,
+      "section_id": 2,
+      "batch_id": null,
+      "id": 26,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.683Z",
+      "updated_at": "2026-11-24T15:44:28.683Z"
+    },
+    "27": {
+      "offering_id": 7,
+      "section_id": 3,
+      "batch_id": null,
+      "id": 27,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.726Z",
+      "updated_at": "2026-11-24T15:44:28.726Z"
+    },
+    "28": {
+      "offering_id": 7,
+      "section_id": 4,
+      "batch_id": null,
+      "id": 28,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.767Z",
+      "updated_at": "2026-11-24T15:44:28.767Z"
+    },
+    "29": {
+      "offering_id": 8,
+      "section_id": 1,
+      "batch_id": null,
+      "id": 29,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.846Z",
+      "updated_at": "2026-11-24T15:44:28.846Z"
+    },
+    "30": {
+      "offering_id": 8,
+      "section_id": 2,
+      "batch_id": null,
+      "id": 30,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.933Z",
+      "updated_at": "2026-11-24T15:44:28.933Z"
+    },
+    "31": {
+      "offering_id": 8,
+      "section_id": 3,
+      "batch_id": null,
+      "id": 31,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:28.972Z",
+      "updated_at": "2026-11-24T15:44:28.972Z"
+    },
+    "32": {
+      "offering_id": 8,
+      "section_id": 4,
+      "batch_id": null,
+      "id": 32,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.008Z",
+      "updated_at": "2026-11-24T15:44:29.008Z"
+    },
+    "33": {
+      "offering_id": 9,
+      "section_id": 1,
+      "batch_id": null,
+      "id": 33,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.099Z",
+      "updated_at": "2026-11-24T15:44:29.099Z"
+    },
+    "34": {
+      "offering_id": 9,
+      "section_id": 2,
+      "batch_id": null,
+      "id": 34,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.137Z",
+      "updated_at": "2026-11-24T15:44:29.137Z"
+    },
+    "35": {
+      "offering_id": 9,
+      "section_id": 3,
+      "batch_id": null,
+      "id": 35,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.195Z",
+      "updated_at": "2026-11-24T15:44:29.195Z"
+    },
+    "36": {
+      "offering_id": 9,
+      "section_id": 4,
+      "batch_id": null,
+      "id": 36,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.280Z",
+      "updated_at": "2026-11-24T15:44:29.280Z"
+    },
+    "37": {
+      "offering_id": 10,
+      "section_id": 1,
+      "batch_id": null,
+      "id": 37,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.401Z",
+      "updated_at": "2026-11-24T15:44:29.401Z"
+    },
+    "38": {
+      "offering_id": 10,
+      "section_id": 2,
+      "batch_id": null,
+      "id": 38,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.438Z",
+      "updated_at": "2026-11-24T15:44:29.438Z"
+    },
+    "39": {
+      "offering_id": 10,
+      "section_id": 3,
+      "batch_id": null,
+      "id": 39,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.483Z",
+      "updated_at": "2026-11-24T15:44:29.483Z"
+    },
+    "40": {
+      "offering_id": 10,
+      "section_id": 4,
+      "batch_id": null,
+      "id": 40,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.530Z",
+      "updated_at": "2026-11-24T15:44:29.530Z"
+    },
+    "41": {
+      "offering_id": 11,
+      "section_id": 5,
+      "batch_id": null,
+      "id": 41,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.665Z",
+      "updated_at": "2026-11-24T15:44:29.665Z"
+    },
+    "42": {
+      "offering_id": 11,
+      "section_id": 6,
+      "batch_id": null,
+      "id": 42,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.706Z",
+      "updated_at": "2026-11-24T15:44:29.706Z"
+    },
+    "43": {
+      "offering_id": 11,
+      "section_id": 7,
+      "batch_id": null,
+      "id": 43,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.743Z",
+      "updated_at": "2026-11-24T15:44:29.743Z"
+    },
+    "44": {
+      "offering_id": 11,
+      "section_id": 8,
+      "batch_id": null,
+      "id": 44,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.780Z",
+      "updated_at": "2026-11-24T15:44:29.780Z"
+    },
+    "45": {
+      "offering_id": 12,
+      "section_id": 5,
+      "batch_id": null,
+      "id": 45,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.858Z",
+      "updated_at": "2026-11-24T15:44:29.858Z"
+    },
+    "46": {
+      "offering_id": 12,
+      "section_id": 6,
+      "batch_id": null,
+      "id": 46,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.896Z",
+      "updated_at": "2026-11-24T15:44:29.896Z"
+    },
+    "47": {
+      "offering_id": 12,
+      "section_id": 7,
+      "batch_id": null,
+      "id": 47,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.934Z",
+      "updated_at": "2026-11-24T15:44:29.934Z"
+    },
+    "48": {
+      "offering_id": 12,
+      "section_id": 8,
+      "batch_id": null,
+      "id": 48,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:29.970Z",
+      "updated_at": "2026-11-24T15:44:29.970Z"
+    },
+    "49": {
+      "offering_id": 13,
+      "section_id": 5,
+      "batch_id": null,
+      "id": 49,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.064Z",
+      "updated_at": "2026-11-24T15:44:30.064Z"
+    },
+    "50": {
+      "offering_id": 13,
+      "section_id": 6,
+      "batch_id": null,
+      "id": 50,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.102Z",
+      "updated_at": "2026-11-24T15:44:30.102Z"
+    },
+    "51": {
+      "offering_id": 13,
+      "section_id": 7,
+      "batch_id": null,
+      "id": 51,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.140Z",
+      "updated_at": "2026-11-24T15:44:30.140Z"
+    },
+    "52": {
+      "offering_id": 13,
+      "section_id": 8,
+      "batch_id": null,
+      "id": 52,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.177Z",
+      "updated_at": "2026-11-24T15:44:30.177Z"
+    },
+    "53": {
+      "offering_id": 14,
+      "section_id": 5,
+      "batch_id": null,
+      "id": 53,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.255Z",
+      "updated_at": "2026-11-24T15:44:30.255Z"
+    },
+    "54": {
+      "offering_id": 14,
+      "section_id": 6,
+      "batch_id": null,
+      "id": 54,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.294Z",
+      "updated_at": "2026-11-24T15:44:30.294Z"
+    },
+    "55": {
+      "offering_id": 14,
+      "section_id": 7,
+      "batch_id": null,
+      "id": 55,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.333Z",
+      "updated_at": "2026-11-24T15:44:30.333Z"
+    },
+    "56": {
+      "offering_id": 14,
+      "section_id": 8,
+      "batch_id": null,
+      "id": 56,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.375Z",
+      "updated_at": "2026-11-24T15:44:30.375Z"
+    },
+    "57": {
+      "offering_id": 15,
+      "section_id": 5,
+      "batch_id": null,
+      "id": 57,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.496Z",
+      "updated_at": "2026-11-24T15:44:30.496Z"
+    },
+    "58": {
+      "offering_id": 15,
+      "section_id": 6,
+      "batch_id": null,
+      "id": 58,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.535Z",
+      "updated_at": "2026-11-24T15:44:30.535Z"
+    },
+    "59": {
+      "offering_id": 15,
+      "section_id": 7,
+      "batch_id": null,
+      "id": 59,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.589Z",
+      "updated_at": "2026-11-24T15:44:30.589Z"
+    },
+    "60": {
+      "offering_id": 15,
+      "section_id": 8,
+      "batch_id": null,
+      "id": 60,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.630Z",
+      "updated_at": "2026-11-24T15:44:30.630Z"
+    },
+    "61": {
+      "offering_id": 16,
+      "section_id": 5,
+      "batch_id": null,
+      "id": 61,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.704Z",
+      "updated_at": "2026-11-24T15:44:30.704Z"
+    },
+    "62": {
+      "offering_id": 16,
+      "section_id": 6,
+      "batch_id": null,
+      "id": 62,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.753Z",
+      "updated_at": "2026-11-24T15:44:30.753Z"
+    },
+    "63": {
+      "offering_id": 16,
+      "section_id": 7,
+      "batch_id": null,
+      "id": 63,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.795Z",
+      "updated_at": "2026-11-24T15:44:30.795Z"
+    },
+    "64": {
+      "offering_id": 16,
+      "section_id": 8,
+      "batch_id": null,
+      "id": 64,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.834Z",
+      "updated_at": "2026-11-24T15:44:30.834Z"
+    },
+    "65": {
+      "offering_id": 17,
+      "section_id": 5,
+      "batch_id": null,
+      "id": 65,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.933Z",
+      "updated_at": "2026-11-24T15:44:30.933Z"
+    },
+    "66": {
+      "offering_id": 17,
+      "section_id": 6,
+      "batch_id": null,
+      "id": 66,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:30.966Z",
+      "updated_at": "2026-11-24T15:44:30.966Z"
+    },
+    "67": {
+      "offering_id": 17,
+      "section_id": 7,
+      "batch_id": null,
+      "id": 67,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.009Z",
+      "updated_at": "2026-11-24T15:44:31.009Z"
+    },
+    "68": {
+      "offering_id": 17,
+      "section_id": 8,
+      "batch_id": null,
+      "id": 68,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.054Z",
+      "updated_at": "2026-11-24T15:44:31.054Z"
+    },
+    "69": {
+      "offering_id": 18,
+      "section_id": 5,
+      "batch_id": null,
+      "id": 69,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.153Z",
+      "updated_at": "2026-11-24T15:44:31.153Z"
+    },
+    "70": {
+      "offering_id": 18,
+      "section_id": 6,
+      "batch_id": null,
+      "id": 70,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.190Z",
+      "updated_at": "2026-11-24T15:44:31.190Z"
+    },
+    "71": {
+      "offering_id": 18,
+      "section_id": 7,
+      "batch_id": null,
+      "id": 71,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.227Z",
+      "updated_at": "2026-11-24T15:44:31.227Z"
+    },
+    "72": {
+      "offering_id": 18,
+      "section_id": 8,
+      "batch_id": null,
+      "id": 72,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.264Z",
+      "updated_at": "2026-11-24T15:44:31.264Z"
+    },
+    "73": {
+      "offering_id": 19,
+      "section_id": 5,
+      "batch_id": null,
+      "id": 73,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.366Z",
+      "updated_at": "2026-11-24T15:44:31.366Z"
+    },
+    "74": {
+      "offering_id": 19,
+      "section_id": 6,
+      "batch_id": null,
+      "id": 74,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.412Z",
+      "updated_at": "2026-11-24T15:44:31.412Z"
+    },
+    "75": {
+      "offering_id": 19,
+      "section_id": 7,
+      "batch_id": null,
+      "id": 75,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.455Z",
+      "updated_at": "2026-11-24T15:44:31.455Z"
+    },
+    "76": {
+      "offering_id": 19,
+      "section_id": 8,
+      "batch_id": null,
+      "id": 76,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.495Z",
+      "updated_at": "2026-11-24T15:44:31.495Z"
+    },
+    "77": {
+      "offering_id": 20,
+      "section_id": 5,
+      "batch_id": null,
+      "id": 77,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.597Z",
+      "updated_at": "2026-11-24T15:44:31.597Z"
+    },
+    "78": {
+      "offering_id": 20,
+      "section_id": 6,
+      "batch_id": null,
+      "id": 78,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.637Z",
+      "updated_at": "2026-11-24T15:44:31.637Z"
+    },
+    "79": {
+      "offering_id": 20,
+      "section_id": 7,
+      "batch_id": null,
+      "id": 79,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.674Z",
+      "updated_at": "2026-11-24T15:44:31.674Z"
+    },
+    "80": {
+      "offering_id": 20,
+      "section_id": 8,
+      "batch_id": null,
+      "id": 80,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.714Z",
+      "updated_at": "2026-11-24T15:44:31.714Z"
+    },
+    "81": {
+      "offering_id": 21,
+      "section_id": 9,
+      "batch_id": null,
+      "id": 81,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.832Z",
+      "updated_at": "2026-11-24T15:44:31.832Z"
+    },
+    "82": {
+      "offering_id": 21,
+      "section_id": 10,
+      "batch_id": null,
+      "id": 82,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.878Z",
+      "updated_at": "2026-11-24T15:44:31.878Z"
+    },
+    "83": {
+      "offering_id": 21,
+      "section_id": 11,
+      "batch_id": null,
+      "id": 83,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.929Z",
+      "updated_at": "2026-11-24T15:44:31.929Z"
+    },
+    "84": {
+      "offering_id": 21,
+      "section_id": 12,
+      "batch_id": null,
+      "id": 84,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:31.979Z",
+      "updated_at": "2026-11-24T15:44:31.979Z"
+    },
+    "85": {
+      "offering_id": 22,
+      "section_id": 9,
+      "batch_id": null,
+      "id": 85,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.082Z",
+      "updated_at": "2026-11-24T15:44:32.082Z"
+    },
+    "86": {
+      "offering_id": 22,
+      "section_id": 10,
+      "batch_id": null,
+      "id": 86,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.130Z",
+      "updated_at": "2026-11-24T15:44:32.130Z"
+    },
+    "87": {
+      "offering_id": 22,
+      "section_id": 11,
+      "batch_id": null,
+      "id": 87,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.192Z",
+      "updated_at": "2026-11-24T15:44:32.192Z"
+    },
+    "88": {
+      "offering_id": 22,
+      "section_id": 12,
+      "batch_id": null,
+      "id": 88,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.232Z",
+      "updated_at": "2026-11-24T15:44:32.232Z"
+    },
+    "89": {
+      "offering_id": 23,
+      "section_id": 9,
+      "batch_id": null,
+      "id": 89,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.332Z",
+      "updated_at": "2026-11-24T15:44:32.332Z"
+    },
+    "90": {
+      "offering_id": 23,
+      "section_id": 10,
+      "batch_id": null,
+      "id": 90,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.385Z",
+      "updated_at": "2026-11-24T15:44:32.385Z"
+    },
+    "91": {
+      "offering_id": 23,
+      "section_id": 11,
+      "batch_id": null,
+      "id": 91,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.436Z",
+      "updated_at": "2026-11-24T15:44:32.436Z"
+    },
+    "92": {
+      "offering_id": 23,
+      "section_id": 12,
+      "batch_id": null,
+      "id": 92,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.479Z",
+      "updated_at": "2026-11-24T15:44:32.479Z"
+    },
+    "93": {
+      "offering_id": 24,
+      "section_id": 9,
+      "batch_id": null,
+      "id": 93,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.579Z",
+      "updated_at": "2026-11-24T15:44:32.579Z"
+    },
+    "94": {
+      "offering_id": 24,
+      "section_id": 10,
+      "batch_id": null,
+      "id": 94,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.629Z",
+      "updated_at": "2026-11-24T15:44:32.629Z"
+    },
+    "95": {
+      "offering_id": 24,
+      "section_id": 11,
+      "batch_id": null,
+      "id": 95,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.691Z",
+      "updated_at": "2026-11-24T15:44:32.691Z"
+    },
+    "96": {
+      "offering_id": 24,
+      "section_id": 12,
+      "batch_id": null,
+      "id": 96,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.731Z",
+      "updated_at": "2026-11-24T15:44:32.731Z"
+    },
+    "97": {
+      "offering_id": 25,
+      "section_id": 9,
+      "batch_id": null,
+      "id": 97,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.833Z",
+      "updated_at": "2026-11-24T15:44:32.833Z"
+    },
+    "98": {
+      "offering_id": 25,
+      "section_id": 10,
+      "batch_id": null,
+      "id": 98,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.892Z",
+      "updated_at": "2026-11-24T15:44:32.892Z"
+    },
+    "99": {
+      "offering_id": 25,
+      "section_id": 11,
+      "batch_id": null,
+      "id": 99,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.934Z",
+      "updated_at": "2026-11-24T15:44:32.934Z"
+    },
+    "100": {
+      "offering_id": 25,
+      "section_id": 12,
+      "batch_id": null,
+      "id": 100,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:32.975Z",
+      "updated_at": "2026-11-24T15:44:32.975Z"
+    },
+    "101": {
+      "offering_id": 26,
+      "section_id": 9,
+      "batch_id": null,
+      "id": 101,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:33.064Z",
+      "updated_at": "2026-11-24T15:44:33.064Z"
+    },
+    "102": {
+      "offering_id": 26,
+      "section_id": 10,
+      "batch_id": null,
+      "id": 102,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:33.110Z",
+      "updated_at": "2026-11-24T15:44:33.110Z"
+    },
+    "103": {
+      "offering_id": 26,
+      "section_id": 11,
+      "batch_id": null,
+      "id": 103,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:33.151Z",
+      "updated_at": "2026-11-24T15:44:33.151Z"
+    },
+    "104": {
+      "offering_id": 26,
+      "section_id": 12,
+      "batch_id": null,
+      "id": 104,
+      "version": 1,
+      "created_at": "2026-11-24T15:44:33.189Z",
+      "updated_at": "2026-11-24T15:44:33.189Z"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "table": "faculty_form_periods",
+  "seq": 1,
+  "rows": {
+    "1": {
+      "term_id": 1,
+      "dept_id": 1,
+      "opened_by": 1,
+      "opened_at": "2026-11-25T05:00:41.826Z",
+      "closed_by": null,
+      "closed_at": null,
+      "note": null,
+      "status": "OPEN",
+      "id": 1,
+      "version": 1,
+      "created_at": "2026-11-25T05:00:41.831Z",
+      "updated_at": "2026-11-25T05:00:41.831Z"
+    }
+  }
+}

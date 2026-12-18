@@ -1,0 +1,4 @@
+serial,course_code,course_name,category,printed_structure,credits,elective_group
+1,25ECSC404,Full Stack Web Development,PC,1-0-2,3,
+2,25ECSC405,Multicore Architecture and Programming,PC,3-0-0,3,
+3,20ECSW401,Senior Design Project,PW,0-0-6,6,
