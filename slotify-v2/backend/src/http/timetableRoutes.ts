@@ -8,6 +8,7 @@ import * as ed from '../timetable/edit.js';
 import * as pub from '../timetable/publish.js';
 import * as reference from '../timetable/reference.js';
 import { readContext } from '../identity/context.js';
+import { generateTimetableWorkbook } from '../reports/excel.js';
 
 const wrap = (fn: (req: AuthedRequest) => Promise<unknown> | unknown) =>
   (req: Request, res: Response, next: NextFunction) => Promise.resolve(fn(req as AuthedRequest)).then(out => {
@@ -96,5 +97,21 @@ export function timetableRouter(store: Store): Router {
   r.get('/terms/:id/published', viewPublished, wrap(req => pub.publishedView(store, req.auth!.user, pid(req.params.id),
     typeof req.query.date === 'string' ? req.query.date : null)));
   r.get('/compare', viewDrafts, wrap(req => ed.compareVersions(store, req.auth!.user, pid(String(req.query.a ?? '')), pid(String(req.query.b ?? '')))));
+  
+  // Excel export: applies same authorization as /versions/:id/sessions
+  r.get('/versions/:id/export/excel', viewDrafts, async (req: Request, res: Response, next: NextFunction) => {
+    try {
+      const versionId = pid(req.params.id);
+      const data = await tt.getVersionExportData(store, (req as AuthedRequest).auth!.user, versionId);
+      const buffer = generateTimetableWorkbook(data);
+      
+      res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      res.setHeader('Content-Disposition', `attachment; filename="timetable_v${versionId}.xlsx"`);
+      res.send(buffer);
+    } catch (err) {
+      next(err);
+    }
+  });
+  
   return r;
 }

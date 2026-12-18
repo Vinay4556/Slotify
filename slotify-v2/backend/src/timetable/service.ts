@@ -389,3 +389,89 @@ export async function versionSessions(store: Store, actor: PublicUser, versionId
   }
   return rows.filter(r => !scoped(actor) || deptOfSection.get(Number(r.section_id)) === actor.department_id);
 }
+
+/** Fetch timetable version data for Excel export. Applies same authorization as versionSessions. */
+export async function getVersionExportData(store: Store, actor: PublicUser, versionId: number) {
+  const v = await store.get('timetable_versions', versionId);
+  if (!v) throw notFound();
+  if (actor.role === 'STUDENT' || actor.role === 'FACULTY') throw forbidden('Drafts are not visible to students or faculty');
+  
+  // Load all reference data
+  const sections = new Map((await store.list('sections')).map(s => [Number(s.id), s]));
+  const batches = new Map((await store.list('batches')).map(b => [Number(b.id), b]));
+  const faculty = new Map((await store.list('faculty_profiles')).map(f => [Number(f.id), f]));
+  const rooms = new Map((await store.list('rooms')).map(r => [Number(r.id), r]));
+  const subjects = new Map((await store.list('subjects')).map(s => [Number(s.id), s]));
+  const terms = new Map((await store.list('terms')).map(t => [Number(t.id), t]));
+  const departments = new Map((await store.list('departments')).map(d => [Number(d.id), d]));
+  const schemes = await store.list('curriculum_schemes');
+  const programs = await store.list('programs');
+  
+  // Get sessions for this version
+  const rows = (await store.list('timetable_sessions')).filter(s => Number(s.version_id) === versionId);
+  
+  // Apply department scoping (same as versionSessions)
+  const deptOfSection = new Map<number, number | null>();
+  for (const sec of sections.values()) {
+    const sem = await store.get('semesters', Number(sec.semester_id));
+    deptOfSection.set(Number(sec.id), sem ? deptOfSemester({ schemes, programs }, Number(sem.scheme_id)) : null);
+  }
+  const filteredRows = rows.filter(r => !scoped(actor) || deptOfSection.get(Number(r.section_id)) === actor.department_id);
+  
+  // Build session export data
+  const sessions = filteredRows.map(s => ({
+    day_name: String(s.day_name),
+    start_time: String(s.start_time).slice(0, 5),
+    end_time: String(s.end_time).slice(0, 5),
+    subject_code: subjects.get(Number(s.subject_id))?.course_code ?? 'UNKNOWN',
+    section_name: sections.get(Number(s.section_id))?.section_name ?? 'UNKNOWN',
+    faculty_name: faculty.get(Number(s.faculty_id))?.name ?? 'UNKNOWN',
+    room_code: rooms.get(Number(s.room_id))?.room_code ?? 'UNKNOWN',
+    component: String(s.component),
+    batch_name: s.batch_id == null ? null : (batches.get(Number(s.batch_id))?.batch_name ?? null),
+  }));
+  
+  // Calculate faculty schedule
+  const facultyStats = new Map<number, { name: string; sessions: number; hours: number; days: Set<string> }>();
+  for (const s of filteredRows) {
+    const facultyId = Number(s.faculty_id);
+    if (!facultyStats.has(facultyId)) {
+      facultyStats.set(facultyId, {
+        name: faculty.get(facultyId)?.name ?? 'UNKNOWN',
+        sessions: 0,
+        hours: 0,
+        days: new Set(),
+      });
+    }
+    const stats = facultyStats.get(facultyId)!;
+    stats.sessions += 1;
+    stats.days.add(String(s.day_name));
+    
+    // Calculate duration in hours
+    const start = String(s.start_time).slice(0, 5);
+    const end = String(s.end_time).slice(0, 5);
+    const [startHour, startMin] = start.split(':').map(Number);
+    const [endHour, endMin] = end.split(':').map(Number);
+    const durationHours = ((endHour * 60 + endMin) - (startHour * 60 + startMin)) / 60;
+    stats.hours += durationHours;
+  }
+  
+  const faculty_schedule = Array.from(facultyStats.values()).map(f => ({
+    faculty_name: f.name,
+    total_hours: f.hours,
+    sessions_count: f.sessions,
+    days: Array.from(f.days).sort(),
+  }));
+  
+  // Get term and department info
+  const term = terms.get(Number(v.term_id));
+  const dept = departments.get(Number(v.dept_id));
+  
+  return {
+    sessions,
+    faculty_schedule,
+    term_name: term?.term_name ?? 'Unknown Term',
+    department_name: dept?.dept_name ?? 'Unknown Department',
+    version_status: String(v.status),
+  };
+}
